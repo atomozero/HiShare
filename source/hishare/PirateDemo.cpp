@@ -16,9 +16,22 @@
 #include <stdint.h>
 #include <string.h>
 
-// The chiptune waveform generator, hand-written in assembly.
+#if defined(__x86_64__)
+// The chiptune waveform generator, hand-written in assembly (pirate_asm.S).
 extern "C" void pirate_square_fill(int16_t * out, uint32_t frames,
                                    uint32_t * phase, uint32_t phaseInc, int16_t amp);
+#else
+// The same square wave for the other architectures.
+static void pirate_square_fill(int16_t * out, uint32_t frames,
+                               uint32_t * phase, uint32_t phaseInc, int16_t amp)
+{
+   while (frames-- > 0)
+   {
+      *phase += phaseInc;
+      *out++ = (*phase & 0x80000000UL) ? -amp : amp;
+   }
+}
+#endif
 
 namespace beshare {
 

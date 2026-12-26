@@ -10,6 +10,7 @@
  *  only through the caller's pointers), all scratch registers — SysV AMD64 ABI:
  *      rdi = out    esi = frames    rdx = &phase    ecx = phaseInc    r8w = amp
  */
+#if defined(__x86_64__)	/* the other architectures use the C++ version in PirateDemo.cpp */
 	.intel_syntax noprefix
 	.text
 	.globl	pirate_square_fill
@@ -38,3 +39,4 @@ pirate_square_fill:
 	/* Non-executable stack (Haiku/GNU convention). */
 	.section .note.GNU-stack, "", @progbits
 	.att_syntax prefix
+#endif
