@@ -222,8 +222,9 @@ void ReflowingTextView :: MouseDown(BPoint where)
 
 void ReflowingTextView :: FixTextRect()
 {
-   BRect t(Frame());
-   SetTextRect(t);
+   // The text rect is in our own coordinates: Frame() is in those of the parent,
+   // and gives an invalid rect (so a blank view) once the view is scrolled.
+   SetTextRect(Bounds());
 }
 
 void ReflowingTextView :: Clear()

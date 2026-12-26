@@ -1014,10 +1014,21 @@ DispatchMessage(BMessage * msg, BHandler * target)
       break;
    }
 
+   const uint32 what = msg ? msg->what : 0;
    if (msg) BWindow::DispatchMessage(msg, target);
 
    if (_isInitialized)
    {
+      // Resizing the text view moves its scroll bar too.  That isn't the user scrolling
+      // back, so if we were following the chat, keep following it.
+      const BRect chatBounds = _chatText->Bounds();
+      const BPoint chatSize(chatBounds.Width(), chatBounds.Height());
+      if ((chatSize != _lastChatSize)||(what == B_VIEW_RESIZED)||(what == B_WINDOW_RESIZED))
+      {
+         _lastChatSize = chatSize;
+         if ((_isScrolling == false)&&(IsScrollBarNearBottom() == false)) ScrollToBottom();
+      }
+
       bool isScrolling = (IsScrollBarNearBottom() == false);
       if (isScrolling != _isScrolling)
       {

@@ -144,6 +144,7 @@ private:
    int _chatHistoryPosition;    // -1, or index into (_chatHistory)
    bool _isInitialized;
    bool _isScrolling;           // don't ScrollToBottom() when user is scrolling
+   BPoint _lastChatSize;        // size of the chat text view after the last message we handled
 
    String _customWindowTitle;
    String _fontName;
