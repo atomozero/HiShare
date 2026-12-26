@@ -1593,14 +1593,14 @@ DrawItem(BView * lv, BRect itemRect, bool /*complete*/)
                      for (int32 i=_transferStamps.GetNumItems()-1; i>=0; i--) bytesInQueue += _transferStamps[i].GetNumBytes();
 
                      // Add performance info, e.g. (45%, 43KB/sec, 5:05)
-                     text += " (";
+                     String perf;
 
                      // Numeric percentage complete, alongside the progress bar.
                      if ((_currentFileSize > 0)&&(percent >= 0.0f))
                      {
                         char pbuf[12];
                         sprintf(pbuf, "%d%%, ", (int)(percent*100.0f + 0.5f));
-                        text += pbuf;
+                        perf += pbuf;
                      }
 
                      uint64 bytesPerSecond = (((bytesInQueue)*1000000LL)/elapsedTime);
@@ -1609,13 +1609,21 @@ DrawItem(BView * lv, BRect itemRect, bool /*complete*/)
 
                      char buf[32];
                      GetByteSizeString(bytesPerSecond, buf); 
-                     text += buf;
-                     text += str(STR_SEC);
+                     perf += buf;
+                     perf += str(STR_SEC);
                  
                      if (secondsToGo >= (60*60)) sprintf(buf, "%Lu:%02Lu:%02Lu", (unsigned long long) secondsToGo/(60*60), (unsigned long long) (secondsToGo/60)%60, (unsigned long long) secondsToGo%60);
                                             else sprintf(buf, "%Lu:%02Lu", (unsigned long long) secondsToGo/60, (unsigned long long) secondsToGo%60);
-                     text += buf;
-                     text += ")";
+                     perf += buf;
+                     
+                     String full = text;
+                     full += " (";
+                     full += perf;
+                     full += ")";
+
+                     // In a narrow pane, how far and how fast matters more than the sizes
+                     const float textWidth = colorRect.Width()-6.0f;
+                     text = (doubleBufferView->StringWidth(full()) <= textWidth) ? full : perf;
                   }
                }
             }

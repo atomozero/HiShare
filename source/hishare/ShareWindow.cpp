@@ -2201,7 +2201,7 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
 
    CLVContainerView* userContainerView;
 
-   _usersView = new UserListView(SHAREWINDOW_COMMAND_OPEN_PRIVATE_CHAT_WINDOW, BRect(0, 0, 10, 10),&userContainerView,NULL,B_FOLLOW_ALL_SIDES, B_WILL_DRAW|B_FRAME_EVENTS|B_NAVIGABLE,B_MULTIPLE_SELECTION_LIST,false,true,true,true,B_FANCY_BORDER);
+   _usersView = new UserListView(SHAREWINDOW_COMMAND_OPEN_PRIVATE_CHAT_WINDOW, BRect(0, 0, 100, 100),&userContainerView,NULL,B_FOLLOW_ALL_SIDES, B_WILL_DRAW|B_FRAME_EVENTS|B_NAVIGABLE,B_MULTIPLE_SELECTION_LIST,false,true,true,true,B_FANCY_BORDER);
    AddBorderView(userContainerView);
 
    _usersView->SetSortFunction((CLVCompareFuncPtr) UserCompareFunc);
@@ -2211,6 +2211,8 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
    // The users panel is nothing but the scrolled list, so the CLV container IS the pane:
    // hand it straight to the split view.  A single-child group layout would only grant
    // the scroll view its content-sized preferred height and leave a gap below the list;
+   // (the list must not start out smaller than its scroll bars and header, or the
+   // difference stays as a gap beside and below it, whatever size the pane gets)
    // a BScrollView resizes its target natively when the split resizes it, filling the pane.
    _chatUsersSplit = new SplitPane(bottomFrame, _chatView, userContainerView, B_FOLLOW_LEFT_RIGHT | B_FOLLOW_BOTTOM);
    _chatUsersSplit->SetResizeViewOne(true, true);
@@ -2222,9 +2224,22 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
    // bottom).  These coincided only while contentView started right below the menu
    // bar (~20px); with the header banner above it they differ by the banner height,
    // which otherwise pushes the chat/user-list split off the bottom edge.
-   _mainSplit = new SplitPane(BRect(contentFrame.left, UPPER_VIEW_HEIGHT+1.0f, contentFrame.right, contentFrame.Height()-20), _resultsTransferSplit, _chatUsersSplit, B_FOLLOW_ALL_SIDES);
+   _mainSplit = new SplitPane(BRect(contentFrame.left, UPPER_VIEW_HEIGHT+1.0f, contentFrame.right, contentFrame.Height()-vMargin), _resultsTransferSplit, _chatUsersSplit, B_FOLLOW_ALL_SIDES);
    AddBorderView(_mainSplit);
    _mainSplit->SetResizeViewOne(true, true);
+
+   // Neither pane may get narrower than its contents: the results would be drawn under
+   // the divider, and the transfers could disappear altogether.  The window has to be
+   // wide enough for both.
+   float minWidth = MIN_WIDTH;
+   {
+      const float resultsMin  = resultsView->MinSize().width;
+      const float transferMin = max_c(transferView->MinSize().width, be_plain_font->StringWidth("100%, 999.9KB/sec, 0:00:00")+B_V_SCROLL_BAR_WIDTH+20.0f);
+      _resultsTransferSplit->SetMinSizeOne(BPoint(resultsMin+3.0f, 0.0f));
+      _resultsTransferSplit->SetMinSizeTwo(BPoint(transferMin+3.0f, 0.0f));
+
+      minWidth = max_c(minWidth, resultsMin+transferMin+_resultsTransferSplit->GetBarThickness().x+16.0f);
+   }
 
    ResetLayout();
    RestoreSplitPane(settingsMsg, _resultsTransferSplit, "resultstransfersplit"); 
@@ -2232,6 +2247,7 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
    RestoreSplitPane(settingsMsg, _mainSplit, "mainsplit"); 
 
    contentView->AddChild(_mainSplit);
+   SetSizeLimits(minWidth, MAX_WIDTH, MIN_HEIGHT, MAX_HEIGHT);  // may widen the window, and with it the panes
 
    AddUserColumn(settingsMsg, STR_NAME,            0.43f, NULL, 0);
    AddUserColumn(settingsMsg, STR_STATUS,          0.33f, NULL, 0);
