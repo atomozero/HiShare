@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+### Interface
+- **The transfers no longer disappear** (#2). Dragging the divider to the right
+  edge hid the transfer list completely, and the position was saved, so it stayed
+  hidden. Both panes now keep the width of their contents, and so does the window;
+  a layout saved with the transfers hidden is corrected.
+- **The query and download buttons are no longer cut off** by the divider in the
+  default window.
+- **Percentage, speed and time left are always readable**: in a narrow transfer
+  list they replace the sizes, instead of being cut off.
+- **The chat survives a resize** (#3): it no longer goes blank, and keeps
+  following new lines.
+- The user list fills its pane.
+
+### Build
+- The waveform of the intro has a C++ version for processors other than x86-64.
+
 ## HiShare 1.2-2 (August 2026)
 
 Smoother startup.
