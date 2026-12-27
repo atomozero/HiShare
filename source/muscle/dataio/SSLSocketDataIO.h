@@ -120,6 +120,13 @@ private:
 
    ConstByteBufferRef _publicKey;
 
+   // OpenSSL wants an SSL_write() that couldn't be finished to be repeated with at least as many
+   // bytes.  Our caller may pass less the next time (e.g. because of a rate limit), so we keep them.
+   enum {MAX_WRITE_SIZE = 16*1024};   // what fits into one TLS record
+   uint8 _unfinishedWrite[MAX_WRITE_SIZE];
+   uint32 _unfinishedWriteSize;
+   uint32 _writtenAhead;   // how many bytes were sent that our caller hasn't passed again yet
+
    PeerCertificateCheck _peerCheck;
    void * _peerCheckCookie;
    static int VerifyCallback(void * storeContext, void * cookie);

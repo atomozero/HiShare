@@ -11,7 +11,19 @@ namespace muscle {
 #define CAST_SSL ((SSL*)_ssl)
 #define CAST_CTX ((SSL_CTX*)_ctx)
 
-SSLSocketDataIO :: SSLSocketDataIO(const ConstSocketRef & sockfd, bool blocking, bool accept) : TCPSocketDataIO(sockfd, blocking), _sslState(0), _forceReadReady(false), _peerCheck(NULL), _peerCheckCookie(NULL), _ctx(NULL), _ssl(NULL)
+// Returns false if AES would be calculated in software.  That is much slower than ChaCha20.
+static bool HasFastAES()
+{
+#if defined(__i386__) || defined(__x86_64__)
+   return (__builtin_cpu_supports("aes") != 0);
+#elif defined(__aarch64__)
+   return true;
+#else
+   return false;
+#endif
+}
+
+SSLSocketDataIO :: SSLSocketDataIO(const ConstSocketRef & sockfd, bool blocking, bool accept) : TCPSocketDataIO(sockfd, blocking), _sslState(0), _forceReadReady(false), _unfinishedWriteSize(0), _writtenAhead(0), _peerCheck(NULL), _peerCheckCookie(NULL), _ctx(NULL), _ssl(NULL)
 {
    bool ok = false;
    ConstSocketRef tempSocket;  // yes, it's intentional that this socket will be closed as soon as we live this scope
@@ -20,9 +32,14 @@ SSLSocketDataIO :: SSLSocketDataIO(const ConstSocketRef & sockfd, bool blocking,
       _ctx = SSL_CTX_new(TLS_method());  // OpenSSL 1.1+/3.x: SSLv3_method() was removed; TLS_method() negotiates the best available TLS version
       if (_ctx)
       {
-         // The gateways may continue a write from another address, when their buffer has moved
-         if (!blocking) SSL_CTX_set_mode(CAST_CTX, SSL_MODE_ENABLE_PARTIAL_WRITE|SSL_MODE_ACCEPT_MOVING_WRITE_BUFFER);
+         if (!blocking) SSL_CTX_set_mode(CAST_CTX, SSL_MODE_ENABLE_PARTIAL_WRITE);
          (void) SSL_CTX_set_min_proto_version(CAST_CTX, TLS1_2_VERSION);
+
+         // Use ChaCha20 if one of the two sides can't do AES fast:  Then it is the first choice of the
+         // client, that a server follows for this cipher only, or of the server.
+         (void) SSL_CTX_set_ciphersuites(CAST_CTX, HasFastAES() ? "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256"
+                                                                : "TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384");
+         (void) SSL_CTX_set_options(CAST_CTX, SSL_OP_CIPHER_SERVER_PREFERENCE|SSL_OP_PRIORITIZE_CHACHA);
 
          _ssl = SSL_new(CAST_CTX);
          if (_ssl)
@@ -184,9 +201,37 @@ int32 SSLSocketDataIO :: Write(const void *buffer, uint32 size)
 {
    if (_ssl == NULL) return -1;
 
+   if (size == 0) return 0;
+
+   if (_writtenAhead > 0)
+   {
+      // These have been sent already
+      const uint32 ret = muscleMin(size, _writtenAhead);
+      _writtenAhead -= ret;
+      return ret;
+   }
+
+   if (_unfinishedWriteSize == 0)
+   {
+      _unfinishedWriteSize = muscleMin(size, (uint32)MAX_WRITE_SIZE);
+      memcpy(_unfinishedWrite, buffer, _unfinishedWriteSize);
+   }
+
    ERR_clear_error();
-   int32 bytes = SSL_write(CAST_SSL, buffer, size);
-        if (bytes > 0) _sslState &= ~(SSL_STATE_WRITE_WANTS_READABLE_SOCKET | SSL_STATE_WRITE_WANTS_WRITEABLE_SOCKET);
+   int32 bytes = SSL_write(CAST_SSL, _unfinishedWrite, _unfinishedWriteSize);
+   if (bytes > 0)
+   {
+      _sslState &= ~(SSL_STATE_WRITE_WANTS_READABLE_SOCKET | SSL_STATE_WRITE_WANTS_WRITEABLE_SOCKET);
+
+      const uint32 written = bytes;
+      _unfinishedWriteSize -= written;
+      if (_unfinishedWriteSize > 0) memmove(_unfinishedWrite, _unfinishedWrite+written, _unfinishedWriteSize);
+      if (written > size)
+      {
+         _writtenAhead = written-size;
+         bytes = size;
+      }
+   }
    else if (bytes == 0) return -1;  // connection was terminated
    else
    {
