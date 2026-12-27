@@ -7,7 +7,7 @@ resource app_flags B_MULTIPLE_LAUNCH;
 
 resource app_version {
 	major  = 1,
-	middle = 2,
+	middle = 3,
 	minor  = 0,
 
 	variety = B_APPV_FINAL,
@@ -78,3 +78,4 @@ resource(101, "BEOS:ICON") #'VICN' import "hishare.hvif";
 resource(102, "toolbar_connect")  #'VICN' import "toolbar_connect.hvif";
 resource(103, "toolbar_settings") #'VICN' import "toolbar_settings.hvif";
 resource(104, "toolbar_colors")   #'VICN' import "toolbar_colors.hvif";
+resource(105, "toolbar_connect_off") #'VICN' import "toolbar_connect_off.hvif";

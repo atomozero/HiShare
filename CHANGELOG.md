@@ -1,6 +1,6 @@
 # Changelog
 
-## HiShare 1.3 (in development)
+## HiShare 1.3 (December 2026)
 
 ### Transfers
 - **Unfinished downloads are easy to tell apart.** A file is called
