@@ -127,6 +127,10 @@ protected:
    void SetCustomColorsEnabled(bool cce) {_customColorsEnabled = cce;}
    bool GetCustomColorsEnabled() const {return _customColorsEnabled;}
 
+   // (optDefaults) are the default colors at the time when (colors) were saved, if known.
+   void SetSavedColors(const rgb_color * colors, const rgb_color * optDefaults, bool customColorsEnabled);
+   const rgb_color & GetDefaultColor(uint32 which) const;
+
    BView * AddBorderView(BView * view);
    status_t GetAppSubdir(const char * subDirName, BDirectory & setSubDirRef, bool createIfNecessary) const;
    void CloseLogFile();

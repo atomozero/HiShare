@@ -91,37 +91,41 @@ static rgb_color EnsureContrast(rgb_color fg, const rgb_color & bg)
    return fg;
 }
 
-// Recompute _defaultColors from kBaseColors + the current system theme.  Called
-// at construction and whenever the system colours change (B_COLORS_UPDATED).
-static void ApplySystemColorsToDefaults()
+// Fills (colors) with the default colors for a system theme that has these three.
+static void MakeDefaultColors(const rgb_color & bg, const rgb_color & tx, const rgb_color & panel, rgb_color * colors)
 {
-   for (uint32 i = 0; i < NUM_COLORS; i++) _defaultColors[i] = kBaseColors[i];
+   for (uint32 i = 0; i < NUM_COLORS; i++) colors[i] = kBaseColors[i];
 
-   const rgb_color bg = ui_color(B_DOCUMENT_BACKGROUND_COLOR);
-   const rgb_color tx = ui_color(B_DOCUMENT_TEXT_COLOR);
    const bool dark = (ColorLuminance(bg) < 128.0f);
 
-   _defaultColors[COLOR_BG]      = bg;
-   _defaultColors[COLOR_TEXT]    = tx;
-   _defaultColors[COLOR_REMOTE]  = tx;   // remote chat is the main body text
-   _defaultColors[COLOR_BORDERS] = ui_color(B_PANEL_BACKGROUND_COLOR);
-   _defaultColors[COLOR_SCROLLBG] = tint_color(bg, dark ? 0.85f : 1.07f);
+   colors[COLOR_BG]      = bg;
+   colors[COLOR_TEXT]    = tx;
+   colors[COLOR_REMOTE]  = tx;   // remote chat is the main body text
+   colors[COLOR_BORDERS] = panel;
+   colors[COLOR_SCROLLBG] = tint_color(bg, dark ? 0.85f : 1.07f);
 
    // Keep the saturated text hues legible against the theme background.
    const uint32 hues[] = { COLOR_SYSTEM, COLOR_WARNING, COLOR_ERROR, COLOR_ACTION,
                            COLOR_PRIVATE, COLOR_NAMESAID, COLOR_PING, COLOR_LOCAL,
                            COLOR_URL, COLOR_WATCH };
    for (uint32 k = 0; k < sizeof(hues)/sizeof(hues[0]); k++)
-      _defaultColors[hues[k]] = EnsureContrast(kBaseColors[hues[k]], bg);
+      colors[hues[k]] = EnsureContrast(kBaseColors[hues[k]], bg);
 
    // The transfer-row background tints are pastels; blend them onto the theme
    // background so they read as a subtle tint in either light or dark mode.
    const uint32 rowBgs[] = { COLOR_DOWNLOAD, COLOR_UPLOAD, COLOR_PAUSEDUPLOAD, COLOR_SELECTION };
    for (uint32 k = 0; k < sizeof(rowBgs)/sizeof(rowBgs[0]); k++)
-      _defaultColors[rowBgs[k]] = BlendColors(bg, kBaseColors[rowBgs[k]], dark ? 0.28f : 0.85f);
+      colors[rowBgs[k]] = BlendColors(bg, kBaseColors[rowBgs[k]], dark ? 0.28f : 0.85f);
 }
-                                  
-ChatWindow :: ChatWindow(BRect defRect, const char * title, window_look look, window_feel feel, uint32 flags) : BWindow(defRect, title, look, feel, flags), _isInitialized(false), _isScrolling(false), _fontSize(0.0f), _chatText(NULL), _customColorsEnabled(true), _logFile(NULL)
+
+// Recompute _defaultColors from kBaseColors + the current system theme.  Called
+// at construction and whenever the system colours change (B_COLORS_UPDATED).
+static void ApplySystemColorsToDefaults()
+{
+   MakeDefaultColors(ui_color(B_DOCUMENT_BACKGROUND_COLOR), ui_color(B_DOCUMENT_TEXT_COLOR), ui_color(B_PANEL_BACKGROUND_COLOR), _defaultColors);
+}
+
+ChatWindow :: ChatWindow(BRect defRect, const char * title, window_look look, window_feel feel, uint32 flags) : BWindow(defRect, title, look, feel, flags), _isInitialized(false), _isScrolling(false), _fontSize(0.0f), _chatText(NULL), _customColorsEnabled(false), _logFile(NULL)
 {
    // Derive the default colours from the current system theme so BeShare
    // follows Haiku's light/dark mode out of the box.
@@ -1186,6 +1190,10 @@ void ChatWindow :: UpdateColors()
    SetViewColor(_chatText, GetColor(IsScrollBarNearBottom() ? COLOR_BG : COLOR_SCROLLBG));
 
    for (int32 i=_borderViews.GetNumItems()-1; i>=0; i--) SetViewColor(_borderViews[i], GetColor(COLOR_BORDERS));
+
+   // The label is drawn on the border's color, not on the panel color of the system
+   _textEntry->SetHighColor(GetColor(COLOR_BORDERS).IsDark() ? make_color(255, 255, 255) : make_color(0, 0, 0));
+   _textEntry->Invalidate();
 }
 
 void ChatWindow :: UpdateTextViewColors(BTextView * view)
@@ -1311,18 +1319,44 @@ ChatWindow ::
 SystemColorsChanged()
 {
    // The system light/dark theme changed: recompute the derived defaults and
-   // re-sync into the live palette only the structural colours the user never
-   // customised (still equal to the previous defaults) — a colour the user
-   // picked explicitly must survive theme changes, or it would also get
-   // persisted wrong on the next settings save.
+   // use them for the colours the user never customised (still equal to the
+   // previous defaults).  A colour the user picked explicitly must survive.
    rgb_color oldDefaults[NUM_COLORS];
    for (uint32 i=0; i<NUM_COLORS; i++) oldDefaults[i] = _defaultColors[i];
    ApplySystemColorsToDefaults();
-   const uint32 structural[] = { COLOR_BG, COLOR_TEXT, COLOR_REMOTE, COLOR_SCROLLBG, COLOR_BORDERS };
-   for (uint32 k = 0; k < sizeof(structural)/sizeof(structural[0]); k++)
-      if (ColorsDiffer(_colors[structural[k]], oldDefaults[structural[k]]) == false)
-         _colors[structural[k]] = _defaultColors[structural[k]];
+   for (uint32 i=0; i<NUM_COLORS; i++) if (ColorsDiffer(_colors[i], oldDefaults[i]) == false) _colors[i] = _defaultColors[i];
    UpdateColors();
+}
+
+void
+ChatWindow ::
+SetSavedColors(const rgb_color * colors, const rgb_color * optDefaults, bool customColorsEnabled)
+{
+   // The system's colors may have changed since then, so only take those that were chosen by the user.
+   rgb_color defaults[NUM_COLORS];
+   if (optDefaults) for (uint32 i=0; i<NUM_COLORS; i++) defaults[i] = optDefaults[i];
+   else
+   {
+      // Versions before 1.3 saved the system's colors as if the user had chosen them.
+      MakeDefaultColors(colors[COLOR_BG], colors[COLOR_TEXT], colors[COLOR_BORDERS], defaults);
+   }
+
+   bool chosen = false;
+   for (uint32 i=0; i<NUM_COLORS; i++) if (ColorsDiffer(colors[i], defaults[i])) chosen = true;
+   for (uint32 i=0; i<NUM_COLORS; i++)
+   {
+      // Without the defaults of that time we can't tell for these three
+      const bool unsure = ((optDefaults == NULL)&&(chosen)&&((i == COLOR_BG)||(i == COLOR_TEXT)||(i == COLOR_BORDERS)));
+      _colors[i] = ((unsure)||(ColorsDiffer(colors[i], defaults[i]))) ? colors[i] : _defaultColors[i];
+   }
+   SetCustomColorsEnabled((chosen)&&(customColorsEnabled));
+}
+
+const rgb_color &
+ChatWindow ::
+GetDefaultColor(uint32 which) const
+{
+   return _defaultColors[which];
 }
 
 };  // end namespace beshare

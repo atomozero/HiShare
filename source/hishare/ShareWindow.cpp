@@ -1008,7 +1008,7 @@ public:
          // Muted centered hint so the empty transfer panel isn't a blank box.
          BRect b = Bounds();
          rgb_color bg = ((ShareWindow*)Window())->GetColor(COLOR_BORDERS);
-         rgb_color tx = ((ShareWindow*)Window())->GetColor(COLOR_TEXT);
+         rgb_color tx = bg.IsDark() ? make_color(255, 255, 255) : make_color(0, 0, 0);
          BFont f(be_plain_font); SetFont(&f);
          font_height fh; f.GetHeight(&fh);
          SetHighColor(HeaderBanner::Blend(tx, bg, 0.5f));
@@ -1479,15 +1479,20 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
    BMessenger toMe(this);
 
    // load colors
-   for (int32 i = 0; i < NUM_COLORS; i++)
    {
-      rgb_color temp;
-      if (RestoreColorFromMessage("colors", temp, settingsMsg, i) == B_NO_ERROR) SetColor(i, temp);
+      rgb_color colors[NUM_COLORS], defaults[NUM_COLORS];
+      bool haveColors = true, haveDefaults = true;
+      for (int32 i = 0; i < NUM_COLORS; i++)
+      {
+         if (RestoreColorFromMessage("colors", colors[i], settingsMsg, i) != B_NO_ERROR) haveColors = false;
+         if (RestoreColorFromMessage("defaultcolors", defaults[i], settingsMsg, i) != B_NO_ERROR) haveDefaults = false;
+      }
+
+      bool cce;
+      if (settingsMsg.FindBool("customcolors", &cce) != B_NO_ERROR) cce = true;
+      if (haveColors) SetSavedColors(colors, haveDefaults ? defaults : NULL, cce);
    }
 
-   bool cce;
-   SetCustomColorsEnabled((settingsMsg.FindBool("customcolors", &cce) == B_NO_ERROR) ? cce : true);
-   
    (void) settingsMsg.FindInt32("maxdownloadrate", (int32*)&_maxDownloadRate);
    (void) settingsMsg.FindInt32("maxuploadrate",   (int32*)&_maxUploadRate);
 
@@ -1896,11 +1901,11 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
          _headerBanner->SetStatusMenu(sm);
       }
 
-      _connectToolButton = new ToolButton(BRect(bx, by, bx+bs, by+bs), ToolButton::GLYPH_CONNECT, 0, "Connect");
+      _connectToolButton = new ToolButton(BRect(bx, by, bx+bs, by+bs), ToolButton::GLYPH_CONNECT, 0, str(STR_ST_CONNECT_BTN));
       bx += bs + gap;
-      ToolButton * bSet = new ToolButton(BRect(bx, by, bx+bs, by+bs), ToolButton::GLYPH_SETTINGS, SHAREWINDOW_COMMAND_OPEN_SETTINGS, "Settings\xE2\x80\xA6");
+      ToolButton * bSet = new ToolButton(BRect(bx, by, bx+bs, by+bs), ToolButton::GLYPH_SETTINGS, SHAREWINDOW_COMMAND_OPEN_SETTINGS, str(STR_SETTINGS_MENU));
       bx += bs + gap;
-      ToolButton * bCol = new ToolButton(BRect(bx, by, bx+bs, by+bs), ToolButton::GLYPH_COLORS, SHAREWINDOW_COMMAND_SHOW_COLOR_PICKER, "Colours\xE2\x80\xA6");
+      ToolButton * bCol = new ToolButton(BRect(bx, by, bx+bs, by+bs), ToolButton::GLYPH_COLORS, SHAREWINDOW_COMMAND_SHOW_COLOR_PICKER, str(STR_ST_COLORS_BTN));
       _connectToolButton->SetResizingMode(B_FOLLOW_RIGHT | B_FOLLOW_TOP);
       bSet->SetResizingMode(B_FOLLOW_RIGHT | B_FOLLOW_TOP);
       bCol->SetResizingMode(B_FOLLOW_RIGHT | B_FOLLOW_TOP);
@@ -2830,6 +2835,7 @@ GenerateSettingsMessage(BMessage & settingsMsg)
    
    // Save our colors
    for (int32 i = 0; i < NUM_COLORS; i++) SaveColorToMessage("colors", GetColor(i, -1), settingsMsg);
+   for (int32 i = 0; i < NUM_COLORS; i++) SaveColorToMessage("defaultcolors", GetDefaultColor(i), settingsMsg);
 
    settingsMsg.AddBool("customcolors", GetCustomColorsEnabled());
 }
@@ -5244,7 +5250,7 @@ UpdateTitleBar()
    }
    if (_connectToolButton)
       _connectToolButton->SetConnected(IsConnected() || IsConnecting(),
-                                       (IsConnected() || IsConnecting()) ? "Disconnect" : "Connect");
+                                       (IsConnected() || IsConnecting()) ? str(STR_DISCONNECT) : str(STR_ST_CONNECT_BTN));
 
    UpdatePagingButtons();
 }

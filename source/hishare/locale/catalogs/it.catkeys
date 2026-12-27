@@ -336,7 +336,7 @@ shell command	ShareStrings		shell command
 Offline	ShareStrings		Non connesso
 Error, unknown command	ShareStrings		Errore, comando ignoto
 Share files with others	ShareStrings		Condividi file con gli altri
-Added server: %s	ShareStrings		Added server: %s
+Added server: %s	ShareStrings		Aggiunto il server: %s
 Clear Chat Log	ShareStrings		Cancella il Chat Log
 Display	ShareStrings		Visualizza
 Removed the connection to 	ShareStrings		Rimossa la connessione a 

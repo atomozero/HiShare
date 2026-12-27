@@ -2448,7 +2448,7 @@ static const char * _italianStrings[NUM_STRINGS] = {
    "set custom window title",
    "Custom window title is now",
    "AutoUpdate Server List",
-   "Added server: %s",
+   "Aggiunto il server: %s",
    "Removed server: %s",
    "HiShare v%s is now available for download.  You can upgrade at %s",
    "execute shell command",

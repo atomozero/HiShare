@@ -61,6 +61,9 @@
 - New users connect to beshare.tycomsystems.com first; coquilletkd.com didn't answer
   anymore. It is still in the list.
 - The window with a file's information says HiShare now, not BeShare.
+- Fixed: HiShare kept the colors that the system had when it was first started. Now it
+  follows the system, except for colors that you have chosen yourself.
+- Fixed: "Chat:" and "No transfers" were hard to read on some backgrounds.
 - With a data directory of its own (`BESHARE_HOME`) a copy of HiShare now has its own
   install ID too. Before, others took such copies for one and the same.
 
