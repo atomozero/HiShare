@@ -1,301 +1,412 @@
-1	Hungarian	application/x-vnd.HiShare	2764403860
-Auto-away tag set to: 	ShareStrings		Az 'Auto-away' ('Elment / Itt van') átállítva: 
-Server uptime	ShareStrings		Szerverüzemidõ
-Color prefs by	ShareStrings		Színbeállítások
- is now 	ShareStrings		 jelenleg 
-Language %s selected.  Change will take effect after you restart HiShare.	ShareStrings		A %s nyelv lett kiválasztva. A változásokhoz újra kell indítani a HiShare-t.
+1	Hungarian	application/x-vnd.HiShare	4117287388
+HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Felhasználó kitiltása
+%s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
 Can't download from user 	ShareStrings		Nem tudok letölteni tõle: 
-Scrolled Text Background	ShareStrings		Görgetett szöveg háttere
 toggle custom coloring	ShareStrings		Átkapcsolás saját színekre
-Bulgarian	ShareStrings		Bolgár
-remove an alias	ShareStrings		Az álnév eltávolítása
-Esperanto	ShareStrings		Eszperantó
 Finnish	ShareStrings		Finnish
-File Size	ShareStrings		Fájl méret
 Server memory usage	ShareStrings		Szervermemória használat
 Restart Transfer	ShareStrings		Átvitel újraindítása
-Revert	ShareStrings		Vissza
 Romanian	ShareStrings		Román
 Warning Messages	ShareStrings		Figyelmeztetõ üzenet
 synonym for /action	ShareStrings		szinonima az /action parancshoz
 Your name has been changed to 	ShareStrings		A nevedet erre változtattad: 
-Auto Away	ShareStrings		'Auto Away' beállítása ('Elment / Itt van')
-Disabled	ShareStrings		Letiltva
+Transfers & sharing	ShareStrings		Transfers & sharing
 <name or session id> <text>	ShareStrings		<név vagy folyamat id> <szöveg>
-An Error Occurred.	ShareStrings		Le lett állítva a letöltés, vagy valami hiba történt...
-Switch to Page	ShareStrings		Lapozás
-Connecting to server...	ShareStrings		Csatlakozás a szerverhez...
-Connection established.	ShareStrings		Csatlakozás elfogadva.
 Server status requested.	ShareStrings		Szerverállapot kérése
-Clear Finished/Failed Transfers	ShareStrings		Befejezett és sikertelen átvitelek törlése
-bytes/second	ShareStrings		bájt/másodperc
-Results Per Page	ShareStrings		Keresési eredmény oldalanként
 set custom window title	ShareStrings		A megszokott ablakfejléc beállíítása
 Chinese (Simplified)	ShareStrings		Kínai
-Unknown user 	ShareStrings		Ismeretlen felhasználó
 Private Messages	ShareStrings		Privát üzenet
-Ignore pattern set to: 	ShareStrings		Ignore pattern set to: 
-Serbian	ShareStrings		Szerb
+Unknown user 	ShareStrings		Ismeretlen felhasználó
 Open Shared Folder	ShareStrings		Megosztott könyvtár ('shared') megnyitása
-Open Downloads Folder	ShareStrings		Letöltött fájlok könyvtára
-set user status string	ShareStrings		felhasználó állapotának beállítása
-Current /ignore pattern is: 	ShareStrings		Current /ignore pattern is: 
+The name other users see in chat and file listings.	ShareStrings		The name other users see in chat and file listings.
 Error, couldn't create connect thread! (Try quitting HiShare, then Restarting Networking)	ShareStrings		Hiba, nem lehet kapcsolódni. Próbálkozz azzal, hogy kilépsz a HiShare programból és újraindítod a hálózatot
+Not connected	ShareStrings		Not connected
 Max Simultaneous Uploads	ShareStrings		Max. egyidejû fájlküldés
-Dutch	ShareStrings		Holland
 Hours	ShareStrings		óra
-Name	ShareStrings		Név
-ping other clients	ShareStrings		Többi felhasználó jelzése
 away	ShareStrings		nincs itt
-Queued (Remote machine too busy)	ShareStrings		Sorbanállás (A távoli gép túlterhelt)
-Max Simultaneous Downloads	ShareStrings		Max. egyidejû letöltés
+ping other clients	ShareStrings		Többi felhasználó jelzése
 Rcvd: 	ShareStrings		Fogadás: 
-Removing %lu upload bans	ShareStrings		%lu feltöltési tiltásának megszüntetése
-User Events	ShareStrings		Felhasználói események
-stop the current query	ShareStrings		jelenlegi keresés megállítása
 [serverName]	ShareStrings		[szervernév]
+User Events	ShareStrings		Felhasználói események
+Refused to send files without encryption to 	ShareStrings		Refused to send files without encryption to 
 Open Folder	ShareStrings		Könyvtár megnyitása
-File download session to 	ShareStrings		Letöltési szakasz: 
-, because both of us are behind firewalls.	ShareStrings		, mert mindegyikünk tûzfalat használ
 Queued (Local machine too busy)	ShareStrings		Sorbanállás (A géped túlterhelt)
-Connect to 	ShareStrings		Csatlakozás:
-Logging Enabled	ShareStrings		Naplózás engedélyezve
-font size in points	ShareStrings		betûméret pontokban
-Connecting...	ShareStrings		Csatlakozás...
+, because both of us are behind firewalls.	ShareStrings		, mert mindegyikünk tûzfalat használ
+File download session to 	ShareStrings		Letöltési szakasz: 
+Connections	ShareStrings		Connections
 Force away state	ShareStrings		Az 'Auto-away' ('Elment / Itt van') beállítása tetszőleges szövegre pl.: /away alszom
- - Connected to 	ShareStrings		Csatlakozva:
-send a private message	ShareStrings		küld egy privát üzenetet
-Paused Upload Progress	ShareStrings		Küldési folyamat megállítása (Pause)
-Watch pattern set to: 	ShareStrings		Figyelés beállítva: 
-Your status has been changed to: 	ShareStrings		Az állapotod erre változott: 
+Not reachable (behind NAT)	ShareStrings		Not reachable (behind NAT)
 Couldn't start file-sharing server thread!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Nem lehet indítani a fájlmegosztást! (Próbálkozz azzal, hogy kilépsz a HiShare programból és újraindítod a hálózatot)
-Beep When Mentioned	ShareStrings		Hangjelzés, amikor engem érintõ dolog van
-French	ShareStrings		Francia
-Move to Bottom	ShareStrings		Lista végére helyezés
-clear startup commands	ShareStrings		indítási parancs törlése
+Your status has been changed to: 	ShareStrings		Az állapotod erre változott: 
+Reachability unknown	ShareStrings		Reachability unknown
+Finished downloads, private messages and name mentions.	ShareStrings		Finished downloads, private messages and name mentions.
+Test external reachability	ShareStrings		Test external reachability
 Forever	ShareStrings		Véglegesen
-, message \"	ShareStrings		, az üzenet "
 Portuguese	ShareStrings		Portugál
-User at IP %s banned for	ShareStrings		%s IP -jû felhasználó kitiltva.
+, message \"	ShareStrings		, az üzenet "
 change your user name	ShareStrings		neved megváltoztatása
-[queryString]	ShareStrings		[keresendõ szó]
 Max Simultaneous Downloads Per User	ShareStrings		Max. egyidejû letöltés felhasználónként
-Error starting download--no accept port!	ShareStrings		Letöltési hiba, nincs elfogadva a port.
+Network	ShareStrings		Network
+part of the file, from 	ShareStrings		part of the file, from 
 Timestamps	ShareStrings		Idõegység
-Sent: 	ShareStrings		Küldés: 
-set command for when transfers cease	ShareStrings		Parancsmegadás, amikor az átvitel megszûnik
-Stopped Query	ShareStrings		Keresés megállítva
-Error writing to file 	ShareStrings		Hiba a fájl írásakor
+Error starting download--no accept port!	ShareStrings		Letöltési hiba, nincs elfogadva a port.
 Current /watch pattern is: 	ShareStrings		Jelenleg figyelve: 
+Error writing to file 	ShareStrings		Hiba a fájl írásakor
+Stopped Query	ShareStrings		Keresés megállítva
 Selection	ShareStrings		Kijelölés
 Stop Query	ShareStrings		Keresést leállít
 Error starting delayed connect--no transceiver thread!	ShareStrings		Indítási hiba, késleltetett csatlakozás, nincs adó-vevõ lánc
-Shortest Uploads First	ShareStrings		Shortest Uploads First
-Banned	ShareStrings		Kijelzés
+Added one item to your shared folder.	ShareStrings		Added one item to your shared folder.
 Unknown	ShareStrings		Ismeretlen
-change the auto-away tag	ShareStrings		Az 'auto-away' ('Elment / Itt van') változtatása
-Korean	ShareStrings		Koreai
-create an alias	ShareStrings		egy álnevet alkot
-Name Said	ShareStrings		Kimondott név
-There are %i transfers in progress, are you sure you want to quit?	ShareStrings		Most %i átvitel van folyamatban. Kilépéskor ezek megszakadnak. Biztos ki akarsz lépni ?
+Shortest Uploads First	ShareStrings		Shortest Uploads First
+OK	ShareStrings		OK
+%lu files shared	ShareStrings		%lu files shared
 Query:	ShareStrings		Keresés.
-Move to Top	ShareStrings		Lista elejére helyezés
 Error starting delayed connect!	ShareStrings		Indítási hiba, késleltetett csatlakozás,
-Log	ShareStrings		Naplózás
+Move to Top	ShareStrings		Lista elejére helyezés
 Local Nick	ShareStrings		Saját becenév
-Modification Time	ShareStrings		Módosítva
-Retain File Paths	ShareStrings		File elérési útvonalának megjegyzése
-add startup command	ShareStrings		indítási parancs hozzáadása
-Download Selected Files	ShareStrings		Kijelölt fájlok letöltése
-show some miscellaneous info	ShareStrings		mutat mindenféle vegyes információt
-Removed server: %s	ShareStrings		Szerver eltávolítása: %s
 false	ShareStrings		hamis
 Recorded startup command: 	ShareStrings		indítási parancs felvétele
-Preparing to Download	ShareStrings		Felkészülés a letöltéshez
+You received a private message in HiShare.	ShareStrings		You received a private message in HiShare.
+Maximum	ShareStrings		Maximum
  - (%lu-%lu) of %lu results shown (	ShareStrings		 - (%lu-%lu) of %lu találat van (
-Couldn't start ShareFileTransfer session to serve remote transfer request!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Nem lehet elindítani a megosztott fájlok szakaszainak átvitelét a távoli géprõl. (Próbálkozz azzal, hogy kilépsz a HiShare programból és újraindítod a hálózatot)
-Couldn't connect	ShareStrings		Nem lehet csatlakozni
 /sec, 	ShareStrings		/sec. 
-Choose Colors	ShareStrings		Színek kiválasztása
+Couldn't start ShareFileTransfer session to serve remote transfer request!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Nem lehet elindítani a megosztott fájlok szakaszainak átvitelét a távoli géprõl. (Próbálkozz azzal, hogy kilépsz a HiShare programból és újraindítod a hálózatot)
 command	ShareStrings		parancs
-AutoPriv pattern set to: 	ShareStrings		Automatikus magánbeszélgetés beállítva: 
+Choose Colors	ShareStrings		Színek kiválasztása
 Anonymous	ShareStrings		Névtelen
-Available irc-style commands:	ShareStrings		Elérhetõ IRC-stílusú parancsok: 
-User 	ShareStrings		Felhasználó 
-Couldn't find font	ShareStrings		Couldn't find font
-until	ShareStrings		ameddig
+AutoPriv pattern set to: 	ShareStrings		Automatikus magánbeszélgetés beállítva: 
 <action>	ShareStrings		<akció>
-Load	ShareStrings		Betöltés
-Server version	ShareStrings		Szerver verzió
+Couldn't find font	ShareStrings		Couldn't find font
+Remember original file paths	ShareStrings		Remember original file paths
+Added %ld items to your shared folder.	ShareStrings		Added %ld items to your shared folder.
 Changed Query to	ShareStrings		Keresés változtatása: 
 Move Up	ShareStrings		Feljebb rak
-Set max download rate (per transfer)	ShareStrings		Max. letöltési arány beállítása (átvitelenként)
-Full User Queries	ShareStrings		Keresés mindenkinél egyszerre
-URL	ShareStrings		URL
+Connected to %lu servers	ShareStrings		Connected to %lu servers
 Auto-reconnect sequence terminated.	ShareStrings		Megszakításkor újracsatlakozás.
+URL	ShareStrings		URL
+None	ShareStrings		None
 Text Background	ShareStrings		Szöveg háttere
-Client	ShareStrings		Kliens
+Connect on startup	ShareStrings		Connect on startup
  (a.k.a. 	ShareStrings		 (--név: 
 tag	ShareStrings		cimke
 Watch	ShareStrings		Figyelés beállítása : 
 Removed alias	ShareStrings		Álnév eltávolítása
-Private	ShareStrings		Privát
-Restore Preset	ShareStrings		Beállítások (-preset) visszaállítása
+Profile	ShareStrings		Profile
+PRIVACY & ACCOUNT	ShareStrings		PRIVACY & ACCOUNT
+Remove	ShareStrings		Remove
 You are no longer connected to the MUSCLE server.	ShareStrings		Nem sokáig voltál csatlakozva a MUSCLE szerverhez...
-Remove Selected	ShareStrings		Kijelöltek eltávolítása
-Halt Transfer	ShareStrings		Átvitel megállítása
 Path	ShareStrings		Útvonal
-Language	ShareStrings		Nyelv
-Set alias	ShareStrings		Álnéven beállít
-User Name:	ShareStrings		Felhasználónév:
 disconnect from the server	ShareStrings		Csatlakozás bontása
-%.1fMB used (%.1fMB available)	ShareStrings		%.1fMB felhasznált (%.1fMB rendelkezésre áll)
-Italian	ShareStrings		Olasz
-show this help text	ShareStrings		ennek a súgó szövegnek a mutatása
-[font name]	ShareStrings		[font name]
 HiShare is listening on port %u.  Select Connect from the File menu to begin!	ShareStrings		HiShare kilistázza a  %u portot. A továbbiakban (ha nincs beállítva az azonnali csatlakozás) válaszd a Fájl menüben a 'Csatlakozás' parancsot!
-Connect to server	ShareStrings		Csatlakozás a szerverhez
+[font name]	ShareStrings		[font name]
+Connect to additional server	ShareStrings		Connect to additional server
 HiShare v%s is now available for download.  You can upgrade at %s	ShareStrings		HiShare v%s most elérhetõ a letöltéshez. Innen frissítheted: %s
-Russian	ShareStrings		Orosz
-Ping	ShareStrings		Ping
+Test now	ShareStrings		Test now
 Error	ShareStrings		Hiba
-Files	ShareStrings		Fájlok
 quit HiShare	ShareStrings		Kilépés a programból
-Default	ShareStrings		Alapértelmezett
+Files	ShareStrings		Fájlok
 Text	ShareStrings		Szöveg
+Default	ShareStrings		Alapértelmezett
 Preparing to Upload	ShareStrings		Felkészülés a feltöltéshez
-Settings	ShareStrings		Beállítások
 Font reset to default	ShareStrings		Font reset to default
-shell command	ShareStrings		Shell parancs
-Awaiting callback...	ShareStrings		Várakozás a visszajelzésre...
+Log chat to a file	ShareStrings		Log chat to a file
 I'm Firewalled	ShareStrings		Tûzfalazás
-Error, unknown command	ShareStrings		Hiba, ismeretlen parancs
-Added server: %s	ShareStrings		Szerver hozzásadása: %s
-Clear Chat Log	ShareStrings		Társalgási napló törlése
 Kind	ShareStrings		Típus
 Download complete	ShareStrings		Letöltés teljesítve.
-Display	ShareStrings		Megjelenítés
 User #	ShareStrings		Felhasználó # 
-Font size reset to default	ShareStrings		Betûméret alapértelmezettre állítása
-Turkish	ShareStrings		Turkish
+Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned in HiShare chat.
+Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		Akció
- failed to initialize!	ShareStrings		 sikertelen inicializálás
 Startup commands cleared.	ShareStrings		Indítási parancs törölve.
-Max Simultaneous Uploads Per User	ShareStrings		Max. egyidejû fájlküldés felhasználónként
-Error, no user specified!	ShareStrings		Hiba, nincs megadva felhasználó
-Server status:	ShareStrings		Szerver állapot
 Transferred this session:  %s down, %s up.	ShareStrings		Az átviteli folyamat:  %s lent, %s fent.
 set font	ShareStrings		set font
-ID	ShareStrings		ID
-Couldn't find 'shared' subdirectory, file sharing disabled!	ShareStrings		Nem található a 'shared' alkönyvtár, a fájlmegosztás így letiltásra kerül.
+Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
 specify AutoPriv users	ShareStrings		Automatikus magánbeszélgetésre kijelölt felhasználók
 idle command set to	ShareStrings		üresjárati parancs beállítása
-Local session root	ShareStrings		Helyi fõ munkafolyamat
 System Uptime	ShareStrings		Rendszerüzemidõ
-by	ShareStrings		by
 Unknown data format!	ShareStrings		Ismeretlen adatformátum
-Request server status	ShareStrings		Kért szerverállapot
 Open Private Chat Window	ShareStrings		Privát társalgó ablak megnyitása
 Ping returned in %Li milliseconds	ShareStrings		Visszajelzés %Li ezredmásodpercenként
 Limit Bandwidth	ShareStrings		Sávszélesség határa
-minutes	ShareStrings		perc
-Will attempt auto-reconnect in %lu minutes.	ShareStrings		%lu perc múlva megint megpróbálunk csatlakozni.
-Status	ShareStrings		Állapot
+Query results per page:	ShareStrings		Query results per page:
+When off, windows follow the Haiku system theme. Picking a colour turns this back on.	ShareStrings		When off, windows follow the Haiku system theme. Picking a colour turns this back on.
  - %lu results shown (	ShareStrings		 - %lu darab keresési eredmény  (
-Server:	ShareStrings		Szerver:
 clear the chat log	ShareStrings		társalgási napló törlése
-Max download rate is	ShareStrings		Max. letöltési arány: 
- is downloading 	ShareStrings		 letöltést indít: 
 Ignore pattern removed.	ShareStrings		Ignore pattern removed.
-to	ShareStrings		Cél: 
+ is downloading 	ShareStrings		 letöltést indít: 
+Max download rate is	ShareStrings		Max. letöltési arány: 
+Reachability not tested yet.	ShareStrings		Reachability not tested yet.
 Open File	ShareStrings		Fájl megnyitása
 Medium	ShareStrings		Közepes
- is now connected.	ShareStrings		 jelenleg kapcsolatban van.
-\" not sent.	ShareStrings		" nem lett elküldve.
 Logging Disabled	ShareStrings		Naplózás letiltva
-Download Progress	ShareStrings		Letöltési folyamat
-File download accept session for 	ShareStrings		File letöltés elfogadva ehhez a szakaszhoz: 
-No Limit	ShareStrings		Határok nélkül
 System	ShareStrings		Rendszer
-execute shell command	ShareStrings		Shell parancs indítása
+Putting the parts together	ShareStrings		Putting the parts together
 Set max upload rate (per transfer)	ShareStrings		Max. feltöltési arány beállítása (átvitelenként)
+Those items are already in your shared folder.	ShareStrings		Those items are already in your shared folder.
 Move Down	ShareStrings		Lejjebb rak
 Error sharing screenshot	ShareStrings		Hiba a megosztott képernyőmentésben
-Login on Startup	ShareStrings		Bejelentkezés a programindításkor
 Warning	ShareStrings		Figyelmeztetés
 weeks	ShareStrings		hét
-Type /help for a list of available commands.	ShareStrings		Írd le:  /help  --és kapsz egy listát az elérhetõ parancsokról 
-Low	ShareStrings		Kicsiny
-remove all upload bans	ShareStrings		minden feltöltési tiltás megszüntetése
-, no connection information available.	ShareStrings		, nincs a kapcsolatról hozzáférhetõ információ
-Sent ping request to: 	ShareStrings		Kért jelzés küldése: 
-Upload Progress	ShareStrings		Küldési folyamat
+Max simultaneous downloads:	ShareStrings		Max simultaneous downloads:
+Reachable: %s:%ld is open to the internet.	ShareStrings		Reachable: %s:%ld is open to the internet.
+Show desktop notifications	ShareStrings		Show desktop notifications
 Error Messages	ShareStrings		Hibaüzenet
-Quit	ShareStrings		Kilépés
+Upload Progress	ShareStrings		Küldési folyamat
 specify users to watch	ShareStrings		megnevezett felhasználók figyelése
  has finished downloading 	ShareStrings		 ezt a letöltést befejezte: 
 Started Query	ShareStrings		Keresés indítása
-High	ShareStrings		Tömény
-Hungarian	ShareStrings		Magyar
+Open the router port automatically (UPnP / NAT-PMP / PCP)	ShareStrings		Open the router port automatically (UPnP / NAT-PMP / PCP)
 Watch pattern removed.	ShareStrings		Figyelés megszüntetve.
+Data compression:	ShareStrings		Data compression:
 Japanese	ShareStrings		Japanese
 Examining Files...	ShareStrings		File vizsgálata...
 Save Preset	ShareStrings		Beállítások (-preset) mentése
-Query Changes	ShareStrings		Keresés módosítása
-Don't Quit	ShareStrings		Nem akarok kilépni
 specify users to ignore	ShareStrings		felhasználók jellemzõi figyelmen kívül hagyva
 Connection to server failed.	ShareStrings		A szerverhez történõ csatlakozás problémába ütközött...
+Auto-detect my connection speed	ShareStrings		Auto-detect my connection speed
 Executing shell command	ShareStrings		Shell parancs indítása
-Attributes	ShareStrings		Tulajdonságok
-Swedish	ShareStrings		Svéd
 AutoClear Finished Downloads	ShareStrings		Befejezett letöltések törlése a listából
-Chat	ShareStrings		Társalgás
-Border Areas	ShareStrings		Keret területe
+Interface	ShareStrings		Interface
 is now sharing a screenshot	ShareStrings		a képernyőmentés megosztva 
 (Sharing %i files)	ShareStrings		(Megosztva %i helyi fájl)
-Font size set to:	ShareStrings		Betûméret átállítva :
-connect to a server	ShareStrings		Csatlakozás egy szerverhez
-German	ShareStrings		Német
 true	ShareStrings		létezõ
-Remote Nick	ShareStrings		A távoli személy neve
- - Connecting to 	ShareStrings		 - Csatlakozás :
+Auto-update the server list	ShareStrings		Auto-update the server list
 from	ShareStrings		Forrás: 
 start a new query	ShareStrings		egy új keresés indítása
-HiShare Private Chat Window	ShareStrings		HiShare társalgó ablak
+Automatic port forwarding skipped: no local port is available for incoming transfers.	ShareStrings		Automatic port forwarding skipped: no local port is available for incoming transfers.
+Not reachable from the internet (NAT). Public IP %s.	ShareStrings		Not reachable from the internet (NAT). Public IP %s.
 Info Messages	ShareStrings		Információközlés
-Custom window title is now	ShareStrings		A megszokott ablakfejléc jelenleg 
+Never	ShareStrings		Never
  has disconnected.	ShareStrings		 kapcsolatot bontott.
+Custom window title is now	ShareStrings		A megszokott ablakfejléc jelenleg 
 Upload Bandwidth	ShareStrings		Feltöltési sávszélesség
-AutoUpdate Server List	ShareStrings		Szerverlista automatikus frissítése
 do something	ShareStrings		csinálni valamit
-English	ShareStrings		Angol
-Disconnect	ShareStrings		Kapcsolatbontás
+Set your status	ShareStrings		Set your status
 days	ShareStrings		nap
-set font size	ShareStrings		betûméret megállapítása
-Open Logs Folder	ShareStrings		A naplókönyvtár megnyitása
-About HiShare	ShareStrings		HiShare névjegy
 Uploads	ShareStrings		Feltöltés
  is now known as 	ShareStrings		 ezen a néven ismert:  
 Spanish	ShareStrings		Spanyol
+Could not start the reachability test.	ShareStrings		Could not start the reachability test.
 Download aborted	ShareStrings		Letöltés megszakítva.
-Attempting auto-reconnect.	ShareStrings		Kísérlet az újracsatlakozásra..
-Chat With:	ShareStrings		Társalgás vele :
-Font set to	ShareStrings		Font set to
+There is already a connection to that server.	ShareStrings		There is already a connection to that server.
 File Sharing Enabled	ShareStrings		Fájlmegosztás engedélyezve
-<name>	ShareStrings		<név>
-AutoPriv pattern removed.	ShareStrings		Automatikus magánbeszélgetés eltávolítva.
 <names or session ids>	ShareStrings		<név vagy folyamat ids>
 Current /autopriv pattern is: 	ShareStrings		Automatikus magánbeszélgetésre kijelölve: 
-Max upload rate is	ShareStrings		Max. feltöltési arány: 
-[name and value]	ShareStrings		[név és érték]
+The unfinished download has changed on the disk, please start it again: 	ShareStrings		The unfinished download has changed on the disk, please start it again: 
 Reset Layout	ShareStrings		Alapértelmezett beállítások
+[name and value]	ShareStrings		[név és érték]
 Norwegian	ShareStrings		Norvég
-Data Compression	ShareStrings		Adat tömörítése
 No target user specified in /msg	ShareStrings		Nincs meghatározott felhasználói feladat /msg
-Can't download files from 	ShareStrings		Nem lehet letölteni a fájlokat innen: 
-logged in for	ShareStrings		Naplózva :
+\"I'm behind a firewall\" was switched on again: the router doesn't forward the port anymore, so direct downloads may not work.	ShareStrings		"I'm behind a firewall" was switched on again: the router doesn't forward the port anymore, so direct downloads may not work.
 <unknown type>	ShareStrings		<ismeretlen típus>
-Start Query	ShareStrings		Keresés indítása
+logged in for	ShareStrings		Naplózva :
+Coloursâ¦	ShareStrings		Coloursâ¦
 File	ShareStrings		Fájl
+Start Query	ShareStrings		Keresés indítása
 share screenshot	ShareStrings		képernyőmentés megosztása
+No transfers	ShareStrings		No transfers
+Auto-away tag set to: 	ShareStrings		Az 'Auto-away' ('Elment / Itt van') átállítva: 
+Your name:	ShareStrings		Your name:
+Server uptime	ShareStrings		Szerverüzemidõ
+Download large files from several users at once	ShareStrings		Download large files from several users at once
+Color prefs by	ShareStrings		Színbeállítások
+ is now 	ShareStrings		 jelenleg 
+Language %s selected.  Change will take effect after you restart HiShare.	ShareStrings		A %s nyelv lett kiválasztva. A változásokhoz újra kell indítani a HiShare-t.
+Close	ShareStrings		Close
+Scrolled Text Background	ShareStrings		Görgetett szöveg háttere
+Bulgarian	ShareStrings		Bolgár
+remove an alias	ShareStrings		Az álnév eltávolítása
+Esperanto	ShareStrings		Eszperantó
+File Size	ShareStrings		Fájl méret
+ because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
+Revert	ShareStrings		Vissza
+Auto Away	ShareStrings		'Auto Away' beállítása ('Elment / Itt van')
+Network & reachability	ShareStrings		Network & reachability
+Disabled	ShareStrings		Letiltva
+No information about 	ShareStrings		No information about 
+Switch to Page	ShareStrings		Lapozás
+An Error Occurred.	ShareStrings		Le lett állítva a letöltés, vagy valami hiba történt...
+Connecting to server...	ShareStrings		Csatlakozás a szerverhez...
+Connection established.	ShareStrings		Csatlakozás elfogadva.
+Clear Finished/Failed Transfers	ShareStrings		Befejezett és sikertelen átvitelek törlése
+bytes/second	ShareStrings		bájt/másodperc
+Couldn't start the automatic port forwarding.	ShareStrings		Couldn't start the automatic port forwarding.
+Not enough disk space for 	ShareStrings		Not enough disk space for 
+Results Per Page	ShareStrings		Keresési eredmény oldalanként
+  - offline	ShareStrings		  - offline
+Ignore pattern set to: 	ShareStrings		Ignore pattern set to: 
+Serbian	ShareStrings		Szerb
+Open Downloads Folder	ShareStrings		Letöltött fájlok könyvtára
+Current /ignore pattern is: 	ShareStrings		Current /ignore pattern is: 
+set user status string	ShareStrings		felhasználó állapotának beállítása
+Dutch	ShareStrings		Holland
+Name	ShareStrings		Név
+Queued (Remote machine too busy)	ShareStrings		Sorbanállás (A távoli gép túlterhelt)
+Max Simultaneous Downloads	ShareStrings		Max. egyidejû letöltés
+Removing %lu upload bans	ShareStrings		%lu feltöltési tiltásának megszüntetése
+stop the current query	ShareStrings		jelenlegi keresés megállítása
+Connect to 	ShareStrings		Csatlakozás:
+Logging Enabled	ShareStrings		Naplózás engedélyezve
+Download stopped, the encryption key is not the one that belongs to 	ShareStrings		Download stopped, the encryption key is not the one that belongs to 
+Show full user queries	ShareStrings		Show full user queries
+Connecting...	ShareStrings		Csatlakozás...
+font size in points	ShareStrings		betûméret pontokban
+send a private message	ShareStrings		küld egy privát üzenetet
+ - Connected to 	ShareStrings		Csatlakozva:
+Paused Upload Progress	ShareStrings		Küldési folyamat megállítása (Pause)
+Max downloads per user:	ShareStrings		Max downloads per user:
+Watch pattern set to: 	ShareStrings		Figyelés beállítva: 
+You were mentioned	ShareStrings		You were mentioned
+I'm behind a firewall	ShareStrings		I'm behind a firewall
+Beep When Mentioned	ShareStrings		Hangjelzés, amikor engem érintõ dolog van
+French	ShareStrings		Francia
+Move to Bottom	ShareStrings		Lista végére helyezés
+HiShare Chat	ShareStrings		HiShare Chat
+clear startup commands	ShareStrings		indítási parancs törlése
+User at IP %s banned for	ShareStrings		%s IP -jû felhasználó kitiltva.
+[queryString]	ShareStrings		[keresendõ szó]
+Connectingâ¦	ShareStrings		Connectingâ¦
+Sent: 	ShareStrings		Küldés: 
+set command for when transfers cease	ShareStrings		Parancsmegadás, amikor az átvitel megszûnik
+Banned	ShareStrings		Kijelzés
+change the auto-away tag	ShareStrings		Az 'auto-away' ('Elment / Itt van') változtatása
+Korean	ShareStrings		Koreai
+create an alias	ShareStrings		egy álnevet alkot
+There are %i transfers in progress, are you sure you want to quit?	ShareStrings		Most %i átvitel van folyamatban. Kilépéskor ezek megszakadnak. Biztos ki akarsz lépni ?
+Name Said	ShareStrings		Kimondott név
+Log	ShareStrings		Naplózás
+Use custom colours	ShareStrings		Use custom colours
+Modification Time	ShareStrings		Módosítva
+add startup command	ShareStrings		indítási parancs hozzáadása
+Retain File Paths	ShareStrings		File elérési útvonalának megjegyzése
+Your presence line, e.g. \"here\" or \"away\". Press Enter to apply.	ShareStrings		Your presence line, e.g. "here" or "away". Press Enter to apply.
+Download Selected Files	ShareStrings		Kijelölt fájlok letöltése
+show some miscellaneous info	ShareStrings		mutat mindenféle vegyes információt
+Removed server: %s	ShareStrings		Szerver eltávolítása: %s
+Connect to all known servers	ShareStrings		Connect to all known servers
+Preparing to Download	ShareStrings		Felkészülés a letöltéshez
+%lu file shared	ShareStrings		%lu file shared
+Couldn't connect	ShareStrings		Nem lehet csatlakozni
+Cancel	ShareStrings		Cancel
+Available irc-style commands:	ShareStrings		Elérhetõ IRC-stílusú parancsok: 
+User 	ShareStrings		Felhasználó 
+IDENTITY ON THE SERVER	ShareStrings		IDENTITY ON THE SERVER
+until	ShareStrings		ameddig
+Testing whether you are reachable from the internet...	ShareStrings		Testing whether you are reachable from the internet...
+Load	ShareStrings		Betöltés
+Couldn't connect directly to 	ShareStrings		Couldn't connect directly to 
+Server version	ShareStrings		Szerver verzió
+Set max download rate (per transfer)	ShareStrings		Max. letöltési arány beállítása (átvitelenként)
+Full User Queries	ShareStrings		Keresés mindenkinél egyszerre
+Makes you reachable from outside your home NAT without manual configuration.	ShareStrings		Makes you reachable from outside your home NAT without manual configuration.
+Client	ShareStrings		Kliens
+Restore Preset	ShareStrings		Beállítások (-preset) visszaállítása
+Private	ShareStrings		Privát
+Remove Selected	ShareStrings		Kijelöltek eltávolítása
+Halt Transfer	ShareStrings		Átvitel megállítása
+Auto-clear completed downloads	ShareStrings		Auto-clear completed downloads
+Language	ShareStrings		Nyelv
+Set alias	ShareStrings		Álnéven beállít
+User Name:	ShareStrings		Felhasználónév:
+%.1fMB used (%.1fMB available)	ShareStrings		%.1fMB felhasznált (%.1fMB rendelkezésre áll)
+Italian	ShareStrings		Olasz
+show this help text	ShareStrings		ennek a súgó szövegnek a mutatása
+Connect to server	ShareStrings		Csatlakozás a szerverhez
+Russian	ShareStrings		Orosz
+The parts from different users didn't fit together, starting again: 	ShareStrings		The parts from different users didn't fit together, starting again: 
+  - connecting	ShareStrings		  - connecting
+Ping	ShareStrings		Ping
+Settings	ShareStrings		Beállítások
+Awaiting callback...	ShareStrings		Várakozás a visszajelzésre...
+shell command	ShareStrings		Shell parancs
+Offline	ShareStrings		Offline
+Error, unknown command	ShareStrings		Hiba, ismeretlen parancs
+Share files with others	ShareStrings		Share files with others
+Added server: %s	ShareStrings		Szerver hozzásadása: %s
+Clear Chat Log	ShareStrings		Társalgási napló törlése
+Display	ShareStrings		Megjelenítés
+Removed the connection to 	ShareStrings		Removed the connection to 
+Settingsâ¦	ShareStrings		Settingsâ¦
+Font size reset to default	ShareStrings		Betûméret alapértelmezettre állítása
+Turkish	ShareStrings		Turkish
+ failed to initialize!	ShareStrings		 sikertelen inicializálás
+Max Simultaneous Uploads Per User	ShareStrings		Max. egyidejû fájlküldés felhasználónként
+Error, no user specified!	ShareStrings		Hiba, nincs megadva felhasználó
+Server status:	ShareStrings		Szerver állapot
+unknown	ShareStrings		unknown
+\"I'm behind a firewall\" was switched on automatically: you are not reachable from the internet. Users who are not behind a firewall can still download from you.	ShareStrings		"I'm behind a firewall" was switched on automatically: you are not reachable from the internet. Users who are not behind a firewall can still download from you.
+ID	ShareStrings		ID
+Couldn't find 'shared' subdirectory, file sharing disabled!	ShareStrings		Nem található a 'shared' alkönyvtár, a fájlmegosztás így letiltásra kerül.
+Local session root	ShareStrings		Helyi fõ munkafolyamat
+by	ShareStrings		by
+Request server status	ShareStrings		Kért szerverállapot
+Transfers between HiShare 1.3 or later are always encrypted; others cannot do it.	ShareStrings		Transfers between HiShare 1.3 or later are always encrypted; others cannot do it.
+Connected to %s	ShareStrings		Connected to %s
+minutes	ShareStrings		perc
+Will attempt auto-reconnect in %lu minutes.	ShareStrings		%lu perc múlva megint megpróbálunk csatlakozni.
+Status	ShareStrings		Állapot
+Connection limit reached (%d): %d more known server(s) were not connected.	ShareStrings		Connection limit reached (%d): %d more known server(s) were not connected.
+Server:	ShareStrings		Szerver:
+Max uploads per user:	ShareStrings		Max uploads per user:
+to	ShareStrings		Cél: 
+, asking for a connection from the other side instead.	ShareStrings		, asking for a connection from the other side instead.
+HiShare: file information	ShareStrings		HiShare: file information
+ is now connected.	ShareStrings		 jelenleg kapcsolatban van.
+\" not sent.	ShareStrings		" nem lett elküldve.
+Download Progress	ShareStrings		Letöltési folyamat
+File download accept session for 	ShareStrings		File letöltés elfogadva ehhez a szakaszhoz: 
+No Limit	ShareStrings		Határok nélkül
+execute shell command	ShareStrings		Shell parancs indítása
+(no server)	ShareStrings		(no server)
+Login on Startup	ShareStrings		Bejelentkezés a programindításkor
+encrypted	ShareStrings		encrypted
+Type /help for a list of available commands.	ShareStrings		Írd le:  /help  --és kapsz egy listát az elérhetõ parancsokról 
+Low	ShareStrings		Kicsiny
+Only allow encrypted transfers	ShareStrings		Only allow encrypted transfers
+remove all upload bans	ShareStrings		minden feltöltési tiltás megszüntetése
+Sent ping request to: 	ShareStrings		Kért jelzés küldése: 
+, no connection information available.	ShareStrings		, nincs a kapcsolatról hozzáférhetõ információ
+Quit	ShareStrings		Kilépés
+Status:	ShareStrings		Status:
+High	ShareStrings		Tömény
+Hungarian	ShareStrings		Magyar
+Information	ShareStrings		Information
+Don't Quit	ShareStrings		Nem akarok kilépni
+Query Changes	ShareStrings		Keresés módosítása
+Swedish	ShareStrings		Svéd
+Attributes	ShareStrings		Tulajdonságok
+Mark me away after:	ShareStrings		Mark me away after:
+Chat	ShareStrings		Társalgás
+Border Areas	ShareStrings		Keret területe
+Private message	ShareStrings		Private message
+Font size set to:	ShareStrings		Betûméret átállítva :
+connect to a server	ShareStrings		Csatlakozás egy szerverhez
+German	ShareStrings		Német
+Remote Nick	ShareStrings		A távoli személy neve
+ - Connecting to 	ShareStrings		 - Csatlakozás :
+HiShare Private Chat Window	ShareStrings		HiShare társalgó ablak
+AutoUpdate Server List	ShareStrings		Szerverlista automatikus frissítése
+Reachable from the internet	ShareStrings		Reachable from the internet
+Disconnect	ShareStrings		Kapcsolatbontás
+English	ShareStrings		Angol
+set font size	ShareStrings		betûméret megállapítása
+About HiShare	ShareStrings		HiShare névjegy
+Open Logs Folder	ShareStrings		A naplókönyvtár megnyitása
+Connected	ShareStrings		Connected
+Unlimited	ShareStrings		Unlimited
+ (primary)	ShareStrings		 (primary)
+Transfers	ShareStrings		Transfers
+Chat With:	ShareStrings		Társalgás vele :
+Attempting auto-reconnect.	ShareStrings		Kísérlet az újracsatlakozásra..
+Connect	ShareStrings		Connect
+Customâ¦	ShareStrings		Customâ¦
+\"I'm behind a firewall\" was switched off automatically: you are reachable from the internet, so others can download from you directly.	ShareStrings		"I'm behind a firewall" was switched off automatically: you are reachable from the internet, so others can download from you directly.
+Font set to	ShareStrings		Font set to
+<name>	ShareStrings		<név>
+AutoPriv pattern removed.	ShareStrings		Automatikus magánbeszélgetés eltávolítva.
+Max upload rate is	ShareStrings		Max. feltöltési arány: 
+Can't download files from 	ShareStrings		Nem lehet letölteni a fájlokat innen: 
+Data Compression	ShareStrings		Adat tömörítése
+Hide my own messages echoed back by servers	ShareStrings		Hide my own messages echoed back by servers

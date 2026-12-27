@@ -1,301 +1,412 @@
-1	Norwegian	application/x-vnd.HiShare	2764403860
-Auto-away tag set to: 	ShareStrings		Meldinga som kjem opp når du er borte er no: 
-Server uptime	ShareStrings		Tenaren har vore i drift
-Color prefs by	ShareStrings		Fargeinnstillingar av
- is now 	ShareStrings		 er 
-Language %s selected.  Change will take effect after you restart HiShare.	ShareStrings		Språket %s er valt.  Endringane vil synast når du startar HiShare på nytt att.
+1	Norwegian	application/x-vnd.HiShare	4117287388
+HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Steng ute brukar i
+%s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
 Can't download from user 	ShareStrings		Kan ikkje lasta ned frå brukar 
-Scrolled Text Background	ShareStrings		Opprulla tekstbakgrunn
 toggle custom coloring	ShareStrings		Slå på eige fargeval
-Bulgarian	ShareStrings		Bulgarsk
-remove an alias	ShareStrings		fjern eit alias
-Esperanto	ShareStrings		Esperanto
 Finnish	ShareStrings		Finnish
-File Size	ShareStrings		Storleik
 Server memory usage	ShareStrings		Minnebruk hjå tenaren
 Restart Transfer	ShareStrings		Start nedlasting på nytt
-Revert	ShareStrings		Gjer om fargeendringar
 Romanian	ShareStrings		Rumensk
 Warning Messages	ShareStrings		Åtvaringar
 synonym for /action	ShareStrings		synonym for /action
 Your name has been changed to 	ShareStrings		Namnet ditt er endra til 
-Auto Away	ShareStrings		Autovarsling om fråver
-Disabled	ShareStrings		Avslegen
+Transfers & sharing	ShareStrings		Transfers & sharing
 <name or session id> <text>	ShareStrings		<namn eller brukarnummer> <tekst>
-An Error Occurred.	ShareStrings		Det vart ein feil.
-Switch to Page	ShareStrings		Byt til side
-Connecting to server...	ShareStrings		Koplar til tenar...
-Connection established.	ShareStrings		Har sett opp tilkopling.
 Server status requested.	ShareStrings		Spør etter tenarstatus.
-Clear Finished/Failed Transfers	ShareStrings		Slett ferdige/feilslegne nedlastingar
-bytes/second	ShareStrings		bitar i sekundet
-Results Per Page	ShareStrings		Resultat for kvar side
 set custom window title	ShareStrings		Gje vindauget ein eigen tittel
 Chinese (Simplified)	ShareStrings		Kinesisk
-Unknown user 	ShareStrings		Ukjend brukar 
 Private Messages	ShareStrings		Private meldingar
-Ignore pattern set to: 	ShareStrings		Oversjå-filteret er sett til: 
-Serbian	ShareStrings		Serbisk
+Unknown user 	ShareStrings		Ukjend brukar 
 Open Shared Folder	ShareStrings		Opna Shared-mappa
-Open Downloads Folder	ShareStrings		Opna Downloads-mappa
-set user status string	ShareStrings		endrar brukarstatusen
-Current /ignore pattern is: 	ShareStrings		Noverande /ignore-mønster er: 
+The name other users see in chat and file listings.	ShareStrings		The name other users see in chat and file listings.
 Error, couldn't create connect thread! (Try quitting HiShare, then Restarting Networking)	ShareStrings		Feil, kan ikkje laga tilkoplingstråd! (Prøv å avslutta HiShare og starta Netverkstenester på nytt)
+Not connected	ShareStrings		Not connected
 Max Simultaneous Uploads	ShareStrings		Flest opplastingar samstundes
-Dutch	ShareStrings		Nederlandsk
 Hours	ShareStrings		Timar
-Name	ShareStrings		Namn
-ping other clients	ShareStrings		ping andre brukarar
 away	ShareStrings		borte
-Queued (Remote machine too busy)	ShareStrings		I kø (vertsmaskina er oppteken)
-Max Simultaneous Downloads	ShareStrings		Flest nedlastingar samstundes
+ping other clients	ShareStrings		ping andre brukarar
 Rcvd: 	ShareStrings		Motteke: 
-Removing %lu upload bans	ShareStrings		Fjernar %lu opplastingsstengsel
-User Events	ShareStrings		Brukarhendingar
-stop the current query	ShareStrings		stogg den aktive førespurnaden
 [serverName]	ShareStrings		[tenarNamn]
+User Events	ShareStrings		Brukarhendingar
+Refused to send files without encryption to 	ShareStrings		Refused to send files without encryption to 
 Open Folder	ShareStrings		Opna mappa
-File download session to 	ShareStrings		Filnedlasting for 
-, because both of us are behind firewalls.	ShareStrings		, fordi me er bak brannmurar båe to.
 Queued (Local machine too busy)	ShareStrings		I kø (maskina di er oppteken)
-Connect to 	ShareStrings		Kopla til 
-Logging Enabled	ShareStrings		Logging på
-font size in points	ShareStrings		skriftstorleik i punkt
-Connecting...	ShareStrings		Koplar til...
+, because both of us are behind firewalls.	ShareStrings		, fordi me er bak brannmurar båe to.
+File download session to 	ShareStrings		Filnedlasting for 
+Connections	ShareStrings		Connections
 Force away state	ShareStrings		Bruk fråversmelding uansett
- - Connected to 	ShareStrings		 - Kopla til 
-send a private message	ShareStrings		send ei privat melding
-Paused Upload Progress	ShareStrings		Stogga opplasting
-Watch pattern set to: 	ShareStrings		Fylgjefilteret er sett til: 
-Your status has been changed to: 	ShareStrings		Statusen din erendra til: 
+Not reachable (behind NAT)	ShareStrings		Not reachable (behind NAT)
 Couldn't start file-sharing server thread!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Kan ikkje starta tenartråd for fildeling!  (Prøv å starta Netverkstenester på nytt, så HiShare)
-Beep When Mentioned	ShareStrings		Pip når nemnd
-French	ShareStrings		Fransk
-Move to Bottom	ShareStrings		Flytt nedst
-clear startup commands	ShareStrings		slett oppstartskommandoane
+Your status has been changed to: 	ShareStrings		Statusen din erendra til: 
+Reachability unknown	ShareStrings		Reachability unknown
+Finished downloads, private messages and name mentions.	ShareStrings		Finished downloads, private messages and name mentions.
+Test external reachability	ShareStrings		Test external reachability
 Forever	ShareStrings		For alltid
-, message \"	ShareStrings		, melding "
 Portuguese	ShareStrings		Portugisisk
-User at IP %s banned for	ShareStrings		Brukaren med IP %s er stengt ute i
+, message \"	ShareStrings		, melding "
 change your user name	ShareStrings		endra brukarnamnet ditt
-[queryString]	ShareStrings		[søkjeStreng]
 Max Simultaneous Downloads Per User	ShareStrings		Flest samstundes nedlastingar for kvar brukar
-Error starting download--no accept port!	ShareStrings		Kan ikkje lasta ned--ingen mottakarport!
+Network	ShareStrings		Network
+part of the file, from 	ShareStrings		part of the file, from 
 Timestamps	ShareStrings		Tidsstempel
-Sent: 	ShareStrings		Sendt: 
-set command for when transfers cease	ShareStrings		set kommandoar til bruk når overføringane er avslutta (ledig-kommandoar)
-Stopped Query	ShareStrings		Stogga førespurnad
-Error writing to file 	ShareStrings		Feil ved filskriving 
+Error starting download--no accept port!	ShareStrings		Kan ikkje lasta ned--ingen mottakarport!
 Current /watch pattern is: 	ShareStrings		Fylgjefilteret /watch er no: 
+Error writing to file 	ShareStrings		Feil ved filskriving 
+Stopped Query	ShareStrings		Stogga førespurnad
 Selection	ShareStrings		Vald tekst
 Stop Query	ShareStrings		Stogg førespurnad
 Error starting delayed connect--no transceiver thread!	ShareStrings		Kan ikkje starta forseinka tilkopling--ingen overføringstråd!
-Shortest Uploads First	ShareStrings		Shortest Uploads First
-Banned	ShareStrings		Bannsett
+Added one item to your shared folder.	ShareStrings		Added one item to your shared folder.
 Unknown	ShareStrings		Ukjent
-change the auto-away tag	ShareStrings		endrar meldinga som kjem opp automatisk når du er borte
-Korean	ShareStrings		Koreansk
-create an alias	ShareStrings		lag eit alias
-Name Said	ShareStrings		Når andre skriv namnet ditt
-There are %i transfers in progress, are you sure you want to quit?	ShareStrings		Der er %i overføringar no, er du viss på at du vil avslutta?
+Shortest Uploads First	ShareStrings		Shortest Uploads First
+OK	ShareStrings		OK
+%lu files shared	ShareStrings		%lu files shared
 Query:	ShareStrings		Førespurnad:
-Move to Top	ShareStrings		Flytt øvst
 Error starting delayed connect!	ShareStrings		Kan ikkje starta forseinka tilkopling!
-Log	ShareStrings		Logg
+Move to Top	ShareStrings		Flytt øvst
 Local Nick	ShareStrings		Kallenamnet ditt
-Modification Time	ShareStrings		Siste endring
-Retain File Paths	ShareStrings		Bruk filplasseringane
-add startup command	ShareStrings		legg til ein oppstartskommando
-Download Selected Files	ShareStrings		Last ned desse filene
-show some miscellaneous info	ShareStrings		vis ymse informasjon
-Removed server: %s	ShareStrings		Har fjerna tenar: %s
 false	ShareStrings		usann
 Recorded startup command: 	ShareStrings		Har lagt til oppstartskommando: 
-Preparing to Download	ShareStrings		Gjer klar til å lasta ned
+You received a private message in HiShare.	ShareStrings		You received a private message in HiShare.
+Maximum	ShareStrings		Maximum
  - (%lu-%lu) of %lu results shown (	ShareStrings		 - (%lu-%lu) av %lu synte resultat (
-Couldn't start ShareFileTransfer session to serve remote transfer request!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Kan ikkje starta ShareFileTransfer-omgang for å svara på førespurnad frå ein annan brukar!  (Prøv å starta Netverkstenester på nytt, så HiShare)
-Couldn't connect	ShareStrings		Kunne ikkje kopla til
 /sec, 	ShareStrings		/sek, 
-Choose Colors	ShareStrings		Vel farger
+Couldn't start ShareFileTransfer session to serve remote transfer request!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Kan ikkje starta ShareFileTransfer-omgang for å svara på førespurnad frå ein annan brukar!  (Prøv å starta Netverkstenester på nytt, så HiShare)
 command	ShareStrings		kommando
-AutoPriv pattern set to: 	ShareStrings		AutoPriv-mønsteret er sett til: 
+Choose Colors	ShareStrings		Vel farger
 Anonymous	ShareStrings		Anonym
-Available irc-style commands:	ShareStrings		Kommandoar i irc-stil som finst:
-User 	ShareStrings		Brukar 
-Couldn't find font	ShareStrings		Couldn't find font
-until	ShareStrings		til
+AutoPriv pattern set to: 	ShareStrings		AutoPriv-mønsteret er sett til: 
 <action>	ShareStrings		<handling>
-Load	ShareStrings		Last
-Server version	ShareStrings		Tenarversjon
+Couldn't find font	ShareStrings		Couldn't find font
+Remember original file paths	ShareStrings		Remember original file paths
+Added %ld items to your shared folder.	ShareStrings		Added %ld items to your shared folder.
 Changed Query to	ShareStrings		Endra førespurnad til
 Move Up	ShareStrings		Flytt opp
-Set max download rate (per transfer)	ShareStrings		Set fast største nedlastingsfart (per overføring)
-Full User Queries	ShareStrings		Fulle brukarførespurnader
-URL	ShareStrings		Netadresse
+Connected to %lu servers	ShareStrings		Connected to %lu servers
 Auto-reconnect sequence terminated.	ShareStrings		Auto-oppkopling er avbroten 
+URL	ShareStrings		Netadresse
+None	ShareStrings		None
 Text Background	ShareStrings		Tekstbakgrunn
-Client	ShareStrings		Klient
+Connect on startup	ShareStrings		Connect on startup
  (a.k.a. 	ShareStrings		 (kjend som 
 tag	ShareStrings		melding
 Watch	ShareStrings		Fylg med
 Removed alias	ShareStrings		Fjerna alias
-Private	ShareStrings		Private meldingar
-Restore Preset	ShareStrings		Hent fram att innstilling
+Profile	ShareStrings		Profile
+PRIVACY & ACCOUNT	ShareStrings		PRIVACY & ACCOUNT
+Remove	ShareStrings		Remove
 You are no longer connected to the MUSCLE server.	ShareStrings		Du er ikkje lenger kopla til MUSCLE-tenaren.
-Remove Selected	ShareStrings		Slett utvalde
-Halt Transfer	ShareStrings		Stogg nedlasting
 Path	ShareStrings		Filplassering
-Language	ShareStrings		Språk
-Set alias	ShareStrings		Bruk alias
-User Name:	ShareStrings		Brukarnamn:
 disconnect from the server	ShareStrings		kopla frå tenaren
-%.1fMB used (%.1fMB available)	ShareStrings		%.1fMB  brukt (%.1fMB tilgjengeleg)
-Italian	ShareStrings		Italiensk
-show this help text	ShareStrings		syn meg denne hjelpeteksten
-[font name]	ShareStrings		[font name]
 HiShare is listening on port %u.  Select Connect from the File menu to begin!	ShareStrings		HiShare lyttar på port %u.  Vel Kopla til frå Fil-menyen for å byrja!
-Connect to server	ShareStrings		Kopla til tenar
+[font name]	ShareStrings		[font name]
+Connect to additional server	ShareStrings		Connect to additional server
 HiShare v%s is now available for download.  You can upgrade at %s	ShareStrings		No kan du få HiShare v%s. Du kan laste han ned frå %s.
-Russian	ShareStrings		Russisk
-Ping	ShareStrings		Ping
+Test now	ShareStrings		Test now
 Error	ShareStrings		Feil
-Files	ShareStrings		Filer
 quit HiShare	ShareStrings		avslutt HiShare
-Default	ShareStrings		Vanleg innstilling
+Files	ShareStrings		Filer
 Text	ShareStrings		Tekst
+Default	ShareStrings		Vanleg innstilling
 Preparing to Upload	ShareStrings		Gjer klar til å senda
-Settings	ShareStrings		Innstillingar
 Font reset to default	ShareStrings		Font reset to default
-shell command	ShareStrings		skall-kommando
-Awaiting callback...	ShareStrings		Ventar på svar...
+Log chat to a file	ShareStrings		Log chat to a file
 I'm Firewalled	ShareStrings		Eg er bak ein brannmur
-Error, unknown command	ShareStrings		Feil, ukjend kommando
-Added server: %s	ShareStrings		Har lagt til tenar: %s
-Clear Chat Log	ShareStrings		Slett pratelogg
 Kind	ShareStrings		Type
 Download complete	ShareStrings		Nedlasting ferdig
-Display	ShareStrings		Syn
 User #	ShareStrings		Brukar #
-Font size reset to default	ShareStrings		Har sett skrifta til vanleg storleik
-Turkish	ShareStrings		Turkish
+Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned in HiShare chat.
+Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		Handling
- failed to initialize!	ShareStrings		 vart feil
 Startup commands cleared.	ShareStrings		Oppstartskommandoane er sletta.
-Max Simultaneous Uploads Per User	ShareStrings		Flest samstundes opplastingar for kvar brukar
-Error, no user specified!	ShareStrings		Feil, du har ikkje valt brukar!
-Server status:	ShareStrings		Tenarstatus:
 Transferred this session:  %s down, %s up.	ShareStrings		Overført denne økta:  %s ned, %s opp. 
 set font	ShareStrings		set font
-ID	ShareStrings		Nummer
-Couldn't find 'shared' subdirectory, file sharing disabled!	ShareStrings		Kan ikkje finna 'shared'-mappa, fildeling er avslegen!
+Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
 specify AutoPriv users	ShareStrings		oppgje AutoPriv-brukarar
 idle command set to	ShareStrings		ledig-kommandoen er sett til
-Local session root	ShareStrings		Tenar-rota åt klienten din denne omgangen
 System Uptime	ShareStrings		Maskina di har vore i drift
-by	ShareStrings		av
 Unknown data format!	ShareStrings		Ukjent dataformat!
-Request server status	ShareStrings		Spør etter tenarstatus
 Open Private Chat Window	ShareStrings		Opna privat praterute
 Ping returned in %Li milliseconds	ShareStrings		Ping kom att på %Li millisekund
 Limit Bandwidth	ShareStrings		Avgrens bandbreidda
-minutes	ShareStrings		minutt
-Will attempt auto-reconnect in %lu minutes.	ShareStrings		Skal prøva å kopla opp att om %lu minutt 
-Status	ShareStrings		Status
+Query results per page:	ShareStrings		Query results per page:
+When off, windows follow the Haiku system theme. Picking a colour turns this back on.	ShareStrings		When off, windows follow the Haiku system theme. Picking a colour turns this back on.
  - %lu results shown (	ShareStrings		 - %lu resultat synte (
-Server:	ShareStrings		Tenar:
 clear the chat log	ShareStrings		slett prateloggen
-Max download rate is	ShareStrings		Største nedlastingsfart er
- is downloading 	ShareStrings		 lastar ned 
 Ignore pattern removed.	ShareStrings		Ta bort oversjå-filter.
-to	ShareStrings		til
+ is downloading 	ShareStrings		 lastar ned 
+Max download rate is	ShareStrings		Største nedlastingsfart er
+Reachability not tested yet.	ShareStrings		Reachability not tested yet.
 Open File	ShareStrings		Opna fil
 Medium	ShareStrings		Middels
- is now connected.	ShareStrings		 er no tilkopla.
-\" not sent.	ShareStrings		" ikkje sendt.
 Logging Disabled	ShareStrings		Logging av
-Download Progress	ShareStrings		Nedlasting
-File download accept session for 	ShareStrings		Godkjenninga av filnedlasting for 
-No Limit	ShareStrings		Ikkje nokor grense
 System	ShareStrings		System
-execute shell command	ShareStrings		utfør skall-kommando
+Putting the parts together	ShareStrings		Putting the parts together
 Set max upload rate (per transfer)	ShareStrings		Set fast største opplastingsfart (per overføring)
+Those items are already in your shared folder.	ShareStrings		Those items are already in your shared folder.
 Move Down	ShareStrings		Flytt ned
 Error sharing screenshot	ShareStrings		Feil: Greidde ikkje å dela skjermbilete
-Login on Startup	ShareStrings		Logg inn ved oppstart
 Warning	ShareStrings		Åtvaring
 weeks	ShareStrings		veker
-Type /help for a list of available commands.	ShareStrings		Skriv /help for eit oversyn over mogelege kommandoar.
-Low	ShareStrings		Låg
-remove all upload bans	ShareStrings		fjern alle opplastingsstengsel
-, no connection information available.	ShareStrings		, det finst ikkje opplysningar om tilkoplinga.
-Sent ping request to: 	ShareStrings		Sent ping-førespurnad til: 
-Upload Progress	ShareStrings		Opplasting
+Max simultaneous downloads:	ShareStrings		Max simultaneous downloads:
+Reachable: %s:%ld is open to the internet.	ShareStrings		Reachable: %s:%ld is open to the internet.
+Show desktop notifications	ShareStrings		Show desktop notifications
 Error Messages	ShareStrings		Feilmeldingar
-Quit	ShareStrings		Avslutt
+Upload Progress	ShareStrings		Opplasting
 specify users to watch	ShareStrings		Skriv inn kva brukarar du vil fylgja med
  has finished downloading 	ShareStrings		 har lasta ned 
 Started Query	ShareStrings		Starta førespurnad
-High	ShareStrings		Hog
-Hungarian	ShareStrings		Ungarsk
+Open the router port automatically (UPnP / NAT-PMP / PCP)	ShareStrings		Open the router port automatically (UPnP / NAT-PMP / PCP)
 Watch pattern removed.	ShareStrings		Fylgjefilteret er fjerna.
+Data compression:	ShareStrings		Data compression:
 Japanese	ShareStrings		Japanese
 Examining Files...	ShareStrings		Undersøkjer filer...
 Save Preset	ShareStrings		Lagra innstilling
-Query Changes	ShareStrings		Endringar i førespurnader
-Don't Quit	ShareStrings		Ikkje avslutt
 specify users to ignore	ShareStrings		sjå bort frå brukarar
 Connection to server failed.	ShareStrings		Greidde ikkje å kopla til tenar.
+Auto-detect my connection speed	ShareStrings		Auto-detect my connection speed
 Executing shell command	ShareStrings		Utfører skall-kommando
-Attributes	ShareStrings		Eigenskapar
-Swedish	ShareStrings		Svensk
 AutoClear Finished Downloads	ShareStrings		AutoSlett ferdige nedlastingar
-Chat	ShareStrings		Prat
-Border Areas	ShareStrings		Rammeareal
+Interface	ShareStrings		Interface
 is now sharing a screenshot	ShareStrings		Deler no eit skjermbilete
 (Sharing %i files)	ShareStrings		(Deler %i filer på maskina di)
-Font size set to:	ShareStrings		Skriftstorleiken er no:
-connect to a server	ShareStrings		kopla til ein tenar
-German	ShareStrings		Tysk
 true	ShareStrings		sann
-Remote Nick	ShareStrings		Andre sine kallenamn
- - Connecting to 	ShareStrings		 - Koplar til 
+Auto-update the server list	ShareStrings		Auto-update the server list
 from	ShareStrings		frå
 start a new query	ShareStrings		start ein ny førespurnad
-HiShare Private Chat Window	ShareStrings		HiShare privat praterute
+Automatic port forwarding skipped: no local port is available for incoming transfers.	ShareStrings		Automatic port forwarding skipped: no local port is available for incoming transfers.
+Not reachable from the internet (NAT). Public IP %s.	ShareStrings		Not reachable from the internet (NAT). Public IP %s.
 Info Messages	ShareStrings		Info-meldingar
-Custom window title is now	ShareStrings		Vindaugstittelen er no
+Never	ShareStrings		Never
  has disconnected.	ShareStrings		 har kopla frå.
+Custom window title is now	ShareStrings		Vindaugstittelen er no
 Upload Bandwidth	ShareStrings		Opplastingsbandbreidd
-AutoUpdate Server List	ShareStrings		Auto-oppdater tenarlista
 do something	ShareStrings		gjer noko
-English	ShareStrings		Engelsk
-Disconnect	ShareStrings		Kopla frå
+Set your status	ShareStrings		Set your status
 days	ShareStrings		dagar
-set font size	ShareStrings		set skriftstorleik
-Open Logs Folder	ShareStrings		Opna loggmappa
-About HiShare	ShareStrings		Om HiShare
 Uploads	ShareStrings		Opplastingar
  is now known as 	ShareStrings		 er no kjend som 
 Spanish	ShareStrings		Spansk
+Could not start the reachability test.	ShareStrings		Could not start the reachability test.
 Download aborted	ShareStrings		Nedlasting avbrote
-Attempting auto-reconnect.	ShareStrings		Prøver å kopla opp att 
-Chat With:	ShareStrings		Prat med:
-Font set to	ShareStrings		Font set to
+There is already a connection to that server.	ShareStrings		There is already a connection to that server.
 File Sharing Enabled	ShareStrings		Fildeling på
-<name>	ShareStrings		<namn>
-AutoPriv pattern removed.	ShareStrings		Har fjerna AutoPriv-mønsteret.
 <names or session ids>	ShareStrings		<namn eller brukarnummer>
 Current /autopriv pattern is: 	ShareStrings		Det noverande /autopriv-mønsteret er: 
-Max upload rate is	ShareStrings		Største opplastingsfart er
-[name and value]	ShareStrings		[namn og verdi]
+The unfinished download has changed on the disk, please start it again: 	ShareStrings		The unfinished download has changed on the disk, please start it again: 
 Reset Layout	ShareStrings		Start omatt oppsett
+[name and value]	ShareStrings		[namn og verdi]
 Norwegian	ShareStrings		Norsk (nynorsk)
-Data Compression	ShareStrings		Datakomprimering
 No target user specified in /msg	ShareStrings		Ingen målbrukar gjeven i /msg
-Can't download files from 	ShareStrings		Kan ikkje lasta ned filer frå 
-logged in for	ShareStrings		Du har vore logga på i
+\"I'm behind a firewall\" was switched on again: the router doesn't forward the port anymore, so direct downloads may not work.	ShareStrings		"I'm behind a firewall" was switched on again: the router doesn't forward the port anymore, so direct downloads may not work.
 <unknown type>	ShareStrings		<ukjend type>
-Start Query	ShareStrings		Finn!
+logged in for	ShareStrings		Du har vore logga på i
+Coloursâ¦	ShareStrings		Coloursâ¦
 File	ShareStrings		Fil
+Start Query	ShareStrings		Finn!
 share screenshot	ShareStrings		Del skjermbilete
+No transfers	ShareStrings		No transfers
+Auto-away tag set to: 	ShareStrings		Meldinga som kjem opp når du er borte er no: 
+Your name:	ShareStrings		Your name:
+Server uptime	ShareStrings		Tenaren har vore i drift
+Download large files from several users at once	ShareStrings		Download large files from several users at once
+Color prefs by	ShareStrings		Fargeinnstillingar av
+ is now 	ShareStrings		 er 
+Language %s selected.  Change will take effect after you restart HiShare.	ShareStrings		Språket %s er valt.  Endringane vil synast når du startar HiShare på nytt att.
+Close	ShareStrings		Close
+Scrolled Text Background	ShareStrings		Opprulla tekstbakgrunn
+Bulgarian	ShareStrings		Bulgarsk
+remove an alias	ShareStrings		fjern eit alias
+Esperanto	ShareStrings		Esperanto
+File Size	ShareStrings		Storleik
+ because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
+Revert	ShareStrings		Gjer om fargeendringar
+Auto Away	ShareStrings		Autovarsling om fråver
+Network & reachability	ShareStrings		Network & reachability
+Disabled	ShareStrings		Avslegen
+No information about 	ShareStrings		No information about 
+Switch to Page	ShareStrings		Byt til side
+An Error Occurred.	ShareStrings		Det vart ein feil.
+Connecting to server...	ShareStrings		Koplar til tenar...
+Connection established.	ShareStrings		Har sett opp tilkopling.
+Clear Finished/Failed Transfers	ShareStrings		Slett ferdige/feilslegne nedlastingar
+bytes/second	ShareStrings		bitar i sekundet
+Couldn't start the automatic port forwarding.	ShareStrings		Couldn't start the automatic port forwarding.
+Not enough disk space for 	ShareStrings		Not enough disk space for 
+Results Per Page	ShareStrings		Resultat for kvar side
+  - offline	ShareStrings		  - offline
+Ignore pattern set to: 	ShareStrings		Oversjå-filteret er sett til: 
+Serbian	ShareStrings		Serbisk
+Open Downloads Folder	ShareStrings		Opna Downloads-mappa
+Current /ignore pattern is: 	ShareStrings		Noverande /ignore-mønster er: 
+set user status string	ShareStrings		endrar brukarstatusen
+Dutch	ShareStrings		Nederlandsk
+Name	ShareStrings		Namn
+Queued (Remote machine too busy)	ShareStrings		I kø (vertsmaskina er oppteken)
+Max Simultaneous Downloads	ShareStrings		Flest nedlastingar samstundes
+Removing %lu upload bans	ShareStrings		Fjernar %lu opplastingsstengsel
+stop the current query	ShareStrings		stogg den aktive førespurnaden
+Connect to 	ShareStrings		Kopla til 
+Logging Enabled	ShareStrings		Logging på
+Download stopped, the encryption key is not the one that belongs to 	ShareStrings		Download stopped, the encryption key is not the one that belongs to 
+Show full user queries	ShareStrings		Show full user queries
+Connecting...	ShareStrings		Koplar til...
+font size in points	ShareStrings		skriftstorleik i punkt
+send a private message	ShareStrings		send ei privat melding
+ - Connected to 	ShareStrings		 - Kopla til 
+Paused Upload Progress	ShareStrings		Stogga opplasting
+Max downloads per user:	ShareStrings		Max downloads per user:
+Watch pattern set to: 	ShareStrings		Fylgjefilteret er sett til: 
+You were mentioned	ShareStrings		You were mentioned
+I'm behind a firewall	ShareStrings		I'm behind a firewall
+Beep When Mentioned	ShareStrings		Pip når nemnd
+French	ShareStrings		Fransk
+Move to Bottom	ShareStrings		Flytt nedst
+HiShare Chat	ShareStrings		HiShare Chat
+clear startup commands	ShareStrings		slett oppstartskommandoane
+User at IP %s banned for	ShareStrings		Brukaren med IP %s er stengt ute i
+[queryString]	ShareStrings		[søkjeStreng]
+Connectingâ¦	ShareStrings		Connectingâ¦
+Sent: 	ShareStrings		Sendt: 
+set command for when transfers cease	ShareStrings		set kommandoar til bruk når overføringane er avslutta (ledig-kommandoar)
+Banned	ShareStrings		Bannsett
+change the auto-away tag	ShareStrings		endrar meldinga som kjem opp automatisk når du er borte
+Korean	ShareStrings		Koreansk
+create an alias	ShareStrings		lag eit alias
+There are %i transfers in progress, are you sure you want to quit?	ShareStrings		Der er %i overføringar no, er du viss på at du vil avslutta?
+Name Said	ShareStrings		Når andre skriv namnet ditt
+Log	ShareStrings		Logg
+Use custom colours	ShareStrings		Use custom colours
+Modification Time	ShareStrings		Siste endring
+add startup command	ShareStrings		legg til ein oppstartskommando
+Retain File Paths	ShareStrings		Bruk filplasseringane
+Your presence line, e.g. \"here\" or \"away\". Press Enter to apply.	ShareStrings		Your presence line, e.g. "here" or "away". Press Enter to apply.
+Download Selected Files	ShareStrings		Last ned desse filene
+show some miscellaneous info	ShareStrings		vis ymse informasjon
+Removed server: %s	ShareStrings		Har fjerna tenar: %s
+Connect to all known servers	ShareStrings		Connect to all known servers
+Preparing to Download	ShareStrings		Gjer klar til å lasta ned
+%lu file shared	ShareStrings		%lu file shared
+Couldn't connect	ShareStrings		Kunne ikkje kopla til
+Cancel	ShareStrings		Cancel
+Available irc-style commands:	ShareStrings		Kommandoar i irc-stil som finst:
+User 	ShareStrings		Brukar 
+IDENTITY ON THE SERVER	ShareStrings		IDENTITY ON THE SERVER
+until	ShareStrings		til
+Testing whether you are reachable from the internet...	ShareStrings		Testing whether you are reachable from the internet...
+Load	ShareStrings		Last
+Couldn't connect directly to 	ShareStrings		Couldn't connect directly to 
+Server version	ShareStrings		Tenarversjon
+Set max download rate (per transfer)	ShareStrings		Set fast største nedlastingsfart (per overføring)
+Full User Queries	ShareStrings		Fulle brukarførespurnader
+Makes you reachable from outside your home NAT without manual configuration.	ShareStrings		Makes you reachable from outside your home NAT without manual configuration.
+Client	ShareStrings		Klient
+Restore Preset	ShareStrings		Hent fram att innstilling
+Private	ShareStrings		Private meldingar
+Remove Selected	ShareStrings		Slett utvalde
+Halt Transfer	ShareStrings		Stogg nedlasting
+Auto-clear completed downloads	ShareStrings		Auto-clear completed downloads
+Language	ShareStrings		Språk
+Set alias	ShareStrings		Bruk alias
+User Name:	ShareStrings		Brukarnamn:
+%.1fMB used (%.1fMB available)	ShareStrings		%.1fMB  brukt (%.1fMB tilgjengeleg)
+Italian	ShareStrings		Italiensk
+show this help text	ShareStrings		syn meg denne hjelpeteksten
+Connect to server	ShareStrings		Kopla til tenar
+Russian	ShareStrings		Russisk
+The parts from different users didn't fit together, starting again: 	ShareStrings		The parts from different users didn't fit together, starting again: 
+  - connecting	ShareStrings		  - connecting
+Ping	ShareStrings		Ping
+Settings	ShareStrings		Innstillingar
+Awaiting callback...	ShareStrings		Ventar på svar...
+shell command	ShareStrings		skall-kommando
+Offline	ShareStrings		Offline
+Error, unknown command	ShareStrings		Feil, ukjend kommando
+Share files with others	ShareStrings		Share files with others
+Added server: %s	ShareStrings		Har lagt til tenar: %s
+Clear Chat Log	ShareStrings		Slett pratelogg
+Display	ShareStrings		Syn
+Removed the connection to 	ShareStrings		Removed the connection to 
+Settingsâ¦	ShareStrings		Settingsâ¦
+Font size reset to default	ShareStrings		Har sett skrifta til vanleg storleik
+Turkish	ShareStrings		Turkish
+ failed to initialize!	ShareStrings		 vart feil
+Max Simultaneous Uploads Per User	ShareStrings		Flest samstundes opplastingar for kvar brukar
+Error, no user specified!	ShareStrings		Feil, du har ikkje valt brukar!
+Server status:	ShareStrings		Tenarstatus:
+unknown	ShareStrings		unknown
+\"I'm behind a firewall\" was switched on automatically: you are not reachable from the internet. Users who are not behind a firewall can still download from you.	ShareStrings		"I'm behind a firewall" was switched on automatically: you are not reachable from the internet. Users who are not behind a firewall can still download from you.
+ID	ShareStrings		Nummer
+Couldn't find 'shared' subdirectory, file sharing disabled!	ShareStrings		Kan ikkje finna 'shared'-mappa, fildeling er avslegen!
+Local session root	ShareStrings		Tenar-rota åt klienten din denne omgangen
+by	ShareStrings		av
+Request server status	ShareStrings		Spør etter tenarstatus
+Transfers between HiShare 1.3 or later are always encrypted; others cannot do it.	ShareStrings		Transfers between HiShare 1.3 or later are always encrypted; others cannot do it.
+Connected to %s	ShareStrings		Connected to %s
+minutes	ShareStrings		minutt
+Will attempt auto-reconnect in %lu minutes.	ShareStrings		Skal prøva å kopla opp att om %lu minutt 
+Status	ShareStrings		Status
+Connection limit reached (%d): %d more known server(s) were not connected.	ShareStrings		Connection limit reached (%d): %d more known server(s) were not connected.
+Server:	ShareStrings		Tenar:
+Max uploads per user:	ShareStrings		Max uploads per user:
+to	ShareStrings		til
+, asking for a connection from the other side instead.	ShareStrings		, asking for a connection from the other side instead.
+HiShare: file information	ShareStrings		HiShare: file information
+ is now connected.	ShareStrings		 er no tilkopla.
+\" not sent.	ShareStrings		" ikkje sendt.
+Download Progress	ShareStrings		Nedlasting
+File download accept session for 	ShareStrings		Godkjenninga av filnedlasting for 
+No Limit	ShareStrings		Ikkje nokor grense
+execute shell command	ShareStrings		utfør skall-kommando
+(no server)	ShareStrings		(no server)
+Login on Startup	ShareStrings		Logg inn ved oppstart
+encrypted	ShareStrings		encrypted
+Type /help for a list of available commands.	ShareStrings		Skriv /help for eit oversyn over mogelege kommandoar.
+Low	ShareStrings		Låg
+Only allow encrypted transfers	ShareStrings		Only allow encrypted transfers
+remove all upload bans	ShareStrings		fjern alle opplastingsstengsel
+Sent ping request to: 	ShareStrings		Sent ping-førespurnad til: 
+, no connection information available.	ShareStrings		, det finst ikkje opplysningar om tilkoplinga.
+Quit	ShareStrings		Avslutt
+Status:	ShareStrings		Status:
+High	ShareStrings		Hog
+Hungarian	ShareStrings		Ungarsk
+Information	ShareStrings		Information
+Don't Quit	ShareStrings		Ikkje avslutt
+Query Changes	ShareStrings		Endringar i førespurnader
+Swedish	ShareStrings		Svensk
+Attributes	ShareStrings		Eigenskapar
+Mark me away after:	ShareStrings		Mark me away after:
+Chat	ShareStrings		Prat
+Border Areas	ShareStrings		Rammeareal
+Private message	ShareStrings		Private message
+Font size set to:	ShareStrings		Skriftstorleiken er no:
+connect to a server	ShareStrings		kopla til ein tenar
+German	ShareStrings		Tysk
+Remote Nick	ShareStrings		Andre sine kallenamn
+ - Connecting to 	ShareStrings		 - Koplar til 
+HiShare Private Chat Window	ShareStrings		HiShare privat praterute
+AutoUpdate Server List	ShareStrings		Auto-oppdater tenarlista
+Reachable from the internet	ShareStrings		Reachable from the internet
+Disconnect	ShareStrings		Kopla frå
+English	ShareStrings		Engelsk
+set font size	ShareStrings		set skriftstorleik
+About HiShare	ShareStrings		Om HiShare
+Open Logs Folder	ShareStrings		Opna loggmappa
+Connected	ShareStrings		Connected
+Unlimited	ShareStrings		Unlimited
+ (primary)	ShareStrings		 (primary)
+Transfers	ShareStrings		Transfers
+Chat With:	ShareStrings		Prat med:
+Attempting auto-reconnect.	ShareStrings		Prøver å kopla opp att 
+Connect	ShareStrings		Connect
+Customâ¦	ShareStrings		Customâ¦
+\"I'm behind a firewall\" was switched off automatically: you are reachable from the internet, so others can download from you directly.	ShareStrings		"I'm behind a firewall" was switched off automatically: you are reachable from the internet, so others can download from you directly.
+Font set to	ShareStrings		Font set to
+<name>	ShareStrings		<namn>
+AutoPriv pattern removed.	ShareStrings		Har fjerna AutoPriv-mønsteret.
+Max upload rate is	ShareStrings		Største opplastingsfart er
+Can't download files from 	ShareStrings		Kan ikkje lasta ned filer frå 
+Data Compression	ShareStrings		Datakomprimering
+Hide my own messages echoed back by servers	ShareStrings		Hide my own messages echoed back by servers

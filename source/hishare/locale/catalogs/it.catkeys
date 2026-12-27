@@ -1,301 +1,412 @@
-1	Italian	application/x-vnd.HiShare	2764403860
-Auto-away tag set to: 	ShareStrings		Tag di auto-allontanamento impostato come: 
-Server uptime	ShareStrings		Tempo online del server
-Color prefs by	ShareStrings		Color prefs by
- is now 	ShareStrings		 è ora 
-Language %s selected.  Change will take effect after you restart HiShare.	ShareStrings		Lingua %s selezionata.  La modifica avrà effetto quando rilancerai HiShare.
+1	Italian	application/x-vnd.HiShare	4117287388
+HiShare Downloads	ShareStrings		Download di HiShare
 Ban User For	ShareStrings		Blocca utente per
+%s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s è lo stesso server di %s (già connesso): non apro una seconda sessione.
 Can't download from user 	ShareStrings		Impossibile scaricare dall'utente 
-Scrolled Text Background	ShareStrings		Scrolled Text Background
 toggle custom coloring	ShareStrings		toggle custom coloring
-Bulgarian	ShareStrings		Bulgarian
-remove an alias	ShareStrings		remove an alias
-Esperanto	ShareStrings		Esperanto
 Finnish	ShareStrings		Finnish
-File Size	ShareStrings		Dimensione File
 Server memory usage	ShareStrings		Utilizzo memoria del server
 Restart Transfer	ShareStrings		Ricomincia Scaricamento
-Revert	ShareStrings		Revert
 Romanian	ShareStrings		Romanian
 Warning Messages	ShareStrings		Messaggi d'Avvertimento
 synonym for /action	ShareStrings		sinonimo per /action
 Your name has been changed to 	ShareStrings		Il tuo nome e' stato cambiato in 
-Auto Away	ShareStrings		Allontanati Automaticamente
-Disabled	ShareStrings		Disabilitato
+Transfers & sharing	ShareStrings		Trasferimenti e condivisione
 <name or session id> <text>	ShareStrings		<nome o id sessione> <testo>
-An Error Occurred.	ShareStrings		Si è verificato un errore.
-Switch to Page	ShareStrings		Passa alla Pagina
-Connecting to server...	ShareStrings		Collegamento al server...
-Connection established.	ShareStrings		Connessione stabilita.
 Server status requested.	ShareStrings		Richiesto stato del server.
-Clear Finished/Failed Transfers	ShareStrings		Elimina trasferimenti completi/errati
-bytes/second	ShareStrings		bytes/second
-Results Per Page	ShareStrings		Risultati per Pagina
 set custom window title	ShareStrings		set custom window title
 Chinese (Simplified)	ShareStrings		Chinese (Simplified)
-Unknown user 	ShareStrings		Utente ignoto 
 Private Messages	ShareStrings		Messaggi Privati
-Ignore pattern set to: 	ShareStrings		Ignora pattern impostato su: 
-Serbian	ShareStrings		Serbo
+Unknown user 	ShareStrings		Utente ignoto 
 Open Shared Folder	ShareStrings		Apri Cartella Condivisa
-Open Downloads Folder	ShareStrings		Apri Cartella Scaricamento
-set user status string	ShareStrings		assegna stringa per stato utente
-Current /ignore pattern is: 	ShareStrings		Corrente /ignore pattern è: 
+The name other users see in chat and file listings.	ShareStrings		Il nome che gli altri utenti vedono in chat e negli elenchi file.
 Error, couldn't create connect thread! (Try quitting HiShare, then Restarting Networking)	ShareStrings		Errore, impossibile creare thread di connessione! (Prova ad uscire da HiShare, e poi a far ripartire la rete)
+Not connected	ShareStrings		Non connesso
 Max Simultaneous Uploads	ShareStrings		Max Caricamenti Simultanei
-Dutch	ShareStrings		Olandese
 Hours	ShareStrings		Ore
-Name	ShareStrings		Nome
-ping other clients	ShareStrings		Fai un ping su altri clients
 away	ShareStrings		via
-Queued (Remote machine too busy)	ShareStrings		In coda (Macchina remota sovraccarica)
-Max Simultaneous Downloads	ShareStrings		Max Scaricamenti Simultanei
+ping other clients	ShareStrings		Fai un ping su altri clients
 Rcvd: 	ShareStrings		Ric.: 
-Removing %lu upload bans	ShareStrings		Sto rimuovendo %lu blocchi per upload
-User Events	ShareStrings		Eventi Utente
-stop the current query	ShareStrings		interrompi la ricerca corrente
 [serverName]	ShareStrings		[nomeServer]
+User Events	ShareStrings		Eventi Utente
+Refused to send files without encryption to 	ShareStrings		Rifiutato l'invio di file senza cifratura a 
 Open Folder	ShareStrings		Apri Cartella
-File download session to 	ShareStrings		Sessione scaricamento file su 
-, because both of us are behind firewalls.	ShareStrings		, perché siamo entrambi dietro un firewall.
 Queued (Local machine too busy)	ShareStrings		In coda (Macchina locale sovraccarica)
-Connect to 	ShareStrings		Collegati a 
-Logging Enabled	ShareStrings		Log Abilitato
-font size in points	ShareStrings		font size in points
-Connecting...	ShareStrings		Collegamento...
+, because both of us are behind firewalls.	ShareStrings		, perché siamo entrambi dietro un firewall.
+File download session to 	ShareStrings		Sessione scaricamento file su 
+Connections	ShareStrings		Connessioni
 Force away state	ShareStrings		Forza auto allontanamento
- - Connected to 	ShareStrings		 - Connesso a 
-send a private message	ShareStrings		invia un messaggio privato
-Paused Upload Progress	ShareStrings		Paused Upload Progress
-Watch pattern set to: 	ShareStrings		Pattern di osservazione impostato su: 
-Your status has been changed to: 	ShareStrings		Il tuo stato è stato cambiato in: 
+Not reachable (behind NAT)	ShareStrings		Non raggiungibile (dietro NAT)
 Couldn't start file-sharing server thread!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Impossibile iniziare thread di condivisione server!  (Prova a far ripartire la rete, poi a rilanciare HiShare)
-Beep When Mentioned	ShareStrings		Suona Quando Menzionato
-French	ShareStrings		Francese
-Move to Bottom	ShareStrings		Move to Bottom
-clear startup commands	ShareStrings		elimina comandi di lancio
+Your status has been changed to: 	ShareStrings		Il tuo stato è stato cambiato in: 
+Reachability unknown	ShareStrings		Raggiungibilità sconosciuta
+Finished downloads, private messages and name mentions.	ShareStrings		Download completati, messaggi privati e menzioni del nome.
+Test external reachability	ShareStrings		Verifica la raggiungibilità dall'esterno
 Forever	ShareStrings		Sempre
-, message \"	ShareStrings		, messaggio "
 Portuguese	ShareStrings		Portoghese
-User at IP %s banned for	ShareStrings		Utente con indirizzo IP %s bloccato per
+, message \"	ShareStrings		, messaggio "
 change your user name	ShareStrings		cambia il tuo nome utente
-[queryString]	ShareStrings		[stringaRicerca]
 Max Simultaneous Downloads Per User	ShareStrings		Max Scaricamenti Simultanei per Utente
-Error starting download--no accept port!	ShareStrings		Errore nell'iniziare lo scaricamento--nessuna porta accettata!
+Network	ShareStrings		Rete
+part of the file, from 	ShareStrings		parte del file, da 
 Timestamps	ShareStrings		Mostra Tempi
-Sent: 	ShareStrings		Inv.: 
-set command for when transfers cease	ShareStrings		set command for when transfers cease
-Stopped Query	ShareStrings		Ricerca interrotta
-Error writing to file 	ShareStrings		Errore nella scrittura del file 
+Error starting download--no accept port!	ShareStrings		Errore nell'iniziare lo scaricamento--nessuna porta accettata!
 Current /watch pattern is: 	ShareStrings		Pattern di osservazione corrente: 
+Error writing to file 	ShareStrings		Errore nella scrittura del file 
+Stopped Query	ShareStrings		Ricerca interrotta
 Selection	ShareStrings		Selection
 Stop Query	ShareStrings		Termina ricerca
 Error starting delayed connect--no transceiver thread!	ShareStrings		Errore nell'iniziare la connessione procrastinata--nessun thread di ricezione!
-Shortest Uploads First	ShareStrings		Shortest Uploads First
-Banned	ShareStrings		Banned
+Added one item to your shared folder.	ShareStrings		Aggiunto un elemento alla cartella condivisa.
 Unknown	ShareStrings		Ignoto
-change the auto-away tag	ShareStrings		Cambia il tag di auto-allontanamento
-Korean	ShareStrings		Korean
-create an alias	ShareStrings		create an alias
-Name Said	ShareStrings		Name Said
-There are %i transfers in progress, are you sure you want to quit?	ShareStrings		Ci sono %i trasferimenti in corso, siete sicuri di voler uscire?
+Shortest Uploads First	ShareStrings		Shortest Uploads First
+OK	ShareStrings		OK
+%lu files shared	ShareStrings		%lu file condivisi
 Query:	ShareStrings		Ricerca:
-Move to Top	ShareStrings		Move to Top
 Error starting delayed connect!	ShareStrings		Errore nell'iniziare la connessione procrastinata!
-Log	ShareStrings		Log
+Move to Top	ShareStrings		Move to Top
 Local Nick	ShareStrings		Local Nick
-Modification Time	ShareStrings		Modificato il
-Retain File Paths	ShareStrings		Retain File Paths
-add startup command	ShareStrings		aggiungi comando di lancio
-Download Selected Files	ShareStrings		Scarica files selezionati
-show some miscellaneous info	ShareStrings		show some miscellaneous info
-Removed server: %s	ShareStrings		Removed server: %s
 false	ShareStrings		falso
 Recorded startup command: 	ShareStrings		Comando di lancio registrato: 
-Preparing to Download	ShareStrings		Preparazione allo scaricamento
+You received a private message in HiShare.	ShareStrings		Hai ricevuto un messaggio privato in HiShare.
+Maximum	ShareStrings		Massima
  - (%lu-%lu) of %lu results shown (	ShareStrings		 - (%lu-%lu) dei %lu risultati mostrati (
-Couldn't start ShareFileTransfer session to serve remote transfer request!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Impossibile iniziare sessione ShareFileTransfer per rispondere a richiesta di trasferimento remoto!  (Prova a far ripartire la rete, poi a rilanciare HiShare)
-Couldn't connect	ShareStrings		Impossibile connettersi
 /sec, 	ShareStrings		/sec, 
-Choose Colors	ShareStrings		Choose Colors
+Couldn't start ShareFileTransfer session to serve remote transfer request!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Impossibile iniziare sessione ShareFileTransfer per rispondere a richiesta di trasferimento remoto!  (Prova a far ripartire la rete, poi a rilanciare HiShare)
 command	ShareStrings		comando
-AutoPriv pattern set to: 	ShareStrings		Pattern AutoPriv impostato su: 
+Choose Colors	ShareStrings		Choose Colors
 Anonymous	ShareStrings		Anonimo
-Available irc-style commands:	ShareStrings		Comandi tipo IRC disponibili:
-User 	ShareStrings		Utente 
-Couldn't find font	ShareStrings		Couldn't find font
-until	ShareStrings		until
+AutoPriv pattern set to: 	ShareStrings		Pattern AutoPriv impostato su: 
 <action>	ShareStrings		<azione>
-Load	ShareStrings		Carico
-Server version	ShareStrings		Versione del server
+Couldn't find font	ShareStrings		Couldn't find font
+Remember original file paths	ShareStrings		Ricorda i percorsi originali dei file
+Added %ld items to your shared folder.	ShareStrings		Aggiunti %ld elementi alla cartella condivisa.
 Changed Query to	ShareStrings		Ricerca cambiata in
 Move Up	ShareStrings		Muovi Su
-Set max download rate (per transfer)	ShareStrings		Set max download rate (per transfer)
-Full User Queries	ShareStrings		Ricerche Utente Complete
-URL	ShareStrings		URL
+Connected to %lu servers	ShareStrings		Connesso a %lu server
 Auto-reconnect sequence terminated.	ShareStrings		Auto-reconnect sequence terminated.
+URL	ShareStrings		URL
+None	ShareStrings		Nessuna
 Text Background	ShareStrings		Text Background
-Client	ShareStrings		Client
+Connect on startup	ShareStrings		Connetti all'avvio
  (a.k.a. 	ShareStrings		 (ossia 
 tag	ShareStrings		tag
 Watch	ShareStrings		Osserva
 Removed alias	ShareStrings		Removed alias
-Private	ShareStrings		Private
-Restore Preset	ShareStrings		Ripristina Impostazioni
+Profile	ShareStrings		Profilo
+PRIVACY & ACCOUNT	ShareStrings		PRIVACY E ACCOUNT
+Remove	ShareStrings		Rimuovi
 You are no longer connected to the MUSCLE server.	ShareStrings		Non sei più connesso al server MUSCLE.
-Remove Selected	ShareStrings		Rimuovi selezione
-Halt Transfer	ShareStrings		Interrompi Scaricamento
 Path	ShareStrings		Path
-Language	ShareStrings		Lingua
-Set alias	ShareStrings		Set alias
-User Name:	ShareStrings		Nome utente:
 disconnect from the server	ShareStrings		disconnettiti dal server
-%.1fMB used (%.1fMB available)	ShareStrings		%.1fMB usati (%.1fMB disponibili)
-Italian	ShareStrings		Italiano
-show this help text	ShareStrings		mostra questo testo d'aiuto
-[font name]	ShareStrings		[font name]
 HiShare is listening on port %u.  Select Connect from the File menu to begin!	ShareStrings		HiShare sta ascoltando sulla porta %u.  Scegli Collegati dal menu File per iniziare!
-Connect to server	ShareStrings		Collegati al server
+[font name]	ShareStrings		[font name]
+Connect to additional server	ShareStrings		Connetti a un altro server
 HiShare v%s is now available for download.  You can upgrade at %s	ShareStrings		HiShare v%s is now available for download.  You can upgrade at %s
-Russian	ShareStrings		Russa
-Ping	ShareStrings		Ping
+Test now	ShareStrings		Prova ora
 Error	ShareStrings		Errore
-Files	ShareStrings		Files
 quit HiShare	ShareStrings		esci da HiShare
-Default	ShareStrings		Default
+Files	ShareStrings		Files
 Text	ShareStrings		Text
+Default	ShareStrings		Default
 Preparing to Upload	ShareStrings		Preparazione al caricamento
-Settings	ShareStrings		Impostazioni
 Font reset to default	ShareStrings		Font reset to default
-shell command	ShareStrings		shell command
-Awaiting callback...	ShareStrings		In attesa di risposta...
+Log chat to a file	ShareStrings		Registra la chat su file
 I'm Firewalled	ShareStrings		Sono Dietro un Firewall
-Error, unknown command	ShareStrings		Errore, comando ignoto
-Added server: %s	ShareStrings		Added server: %s
-Clear Chat Log	ShareStrings		Cancella il Chat Log
 Kind	ShareStrings		Tipo
 Download complete	ShareStrings		Scaricamento completo
-Display	ShareStrings		Visualizza
 User #	ShareStrings		Utente #
-Font size reset to default	ShareStrings		Font size reset to default
-Turkish	ShareStrings		Turkish
+Your name was mentioned in HiShare chat.	ShareStrings		Il tuo nome è stato scritto nella chat di HiShare.
+Serve shortest uploads first	ShareStrings		Servi prima gli upload più corti
 Action	ShareStrings		Azione
- failed to initialize!	ShareStrings		 non è riuscita a partire!
 Startup commands cleared.	ShareStrings		Comandi di lancio rimossi.
-Max Simultaneous Uploads Per User	ShareStrings		Max Caricamenti Simultanei per Utente
-Error, no user specified!	ShareStrings		Errore, nessun utente specificato!
-Server status:	ShareStrings		Stato del server:
 Transferred this session:  %s down, %s up.	ShareStrings		Transferred this session:  %s down, %s up.
 set font	ShareStrings		set font
-ID	ShareStrings		ID
-Couldn't find 'shared' subdirectory, file sharing disabled!	ShareStrings		Impossibile trova la cartella 'shared', condivisione disabilitata!
+Max simultaneous uploads:	ShareStrings		Upload simultanei max:
 specify AutoPriv users	ShareStrings		specifica utenti AutoPriv
 idle command set to	ShareStrings		idle command set to
-Local session root	ShareStrings		Root della sessione locale
 System Uptime	ShareStrings		Tempo online del sistema
-by	ShareStrings		di
 Unknown data format!	ShareStrings		Formato dati ignoto!
-Request server status	ShareStrings		Richiedi stato del server
 Open Private Chat Window	ShareStrings		Apri Finestra Privata di Chat
 Ping returned in %Li milliseconds	ShareStrings		Il ping è ritornato in %Li millisecondi
 Limit Bandwidth	ShareStrings		Limit Bandwidth
-minutes	ShareStrings		minuti
-Will attempt auto-reconnect in %lu minutes.	ShareStrings		Will attempt auto-reconnect in %lu minutes.
-Status	ShareStrings		Stato
+Query results per page:	ShareStrings		Risultati per pagina:
+When off, windows follow the Haiku system theme. Picking a colour turns this back on.	ShareStrings		Se disattivato, le finestre seguono il tema di sistema Haiku. Scegliere un colore lo riattiva.
  - %lu results shown (	ShareStrings		 - %lu risultati mostrati (
-Server:	ShareStrings		Server:
 clear the chat log	ShareStrings		cancella il chat log
-Max download rate is	ShareStrings		Max download rate is
- is downloading 	ShareStrings		 sta scaricando 
 Ignore pattern removed.	ShareStrings		Ignora pattern rimosso.
-to	ShareStrings		a
+ is downloading 	ShareStrings		 sta scaricando 
+Max download rate is	ShareStrings		Max download rate is
+Reachability not tested yet.	ShareStrings		Raggiungibilità non ancora verificata.
 Open File	ShareStrings		Apri File
 Medium	ShareStrings		Medium
- is now connected.	ShareStrings		 è ora connesso.
-\" not sent.	ShareStrings		" non inviato.
 Logging Disabled	ShareStrings		Log Disabilitato
-Download Progress	ShareStrings		Download Progress
-File download accept session for 	ShareStrings		Sessione di accettazione dello scaricamento per 
-No Limit	ShareStrings		Nessun Limite
 System	ShareStrings		Sistema
-execute shell command	ShareStrings		execute shell command
+Putting the parts together	ShareStrings		Unione delle parti
 Set max upload rate (per transfer)	ShareStrings		Set max upload rate (per transfer)
+Those items are already in your shared folder.	ShareStrings		Quegli elementi sono già nella cartella condivisa.
 Move Down	ShareStrings		Muovi Giù
 Error sharing screenshot	ShareStrings		Error sharing screenshot
-Login on Startup	ShareStrings		Collegati al Lancio
 Warning	ShareStrings		Attenzione
 weeks	ShareStrings		settimane
-Type /help for a list of available commands.	ShareStrings		Scrivi /help per la lista dei comandi disponibili.
-Low	ShareStrings		Low
-remove all upload bans	ShareStrings		elimina tutti i blocchi per upload
-, no connection information available.	ShareStrings		, nessuna informazione disponibile sulla connessione.
-Sent ping request to: 	ShareStrings		Manda una richiesta di ping a: 
-Upload Progress	ShareStrings		Upload Progress
+Max simultaneous downloads:	ShareStrings		Download simultanei max:
+Reachable: %s:%ld is open to the internet.	ShareStrings		Raggiungibile: %s:%ld è aperto verso internet.
+Show desktop notifications	ShareStrings		Mostra notifiche desktop
 Error Messages	ShareStrings		Messaggi d'Errore
-Quit	ShareStrings		Esci
+Upload Progress	ShareStrings		Upload Progress
 specify users to watch	ShareStrings		specifica utenti da osservare
  has finished downloading 	ShareStrings		 has finished downloading 
 Started Query	ShareStrings		Ricerca attivata
-High	ShareStrings		High
-Hungarian	ShareStrings		Hungarian
+Open the router port automatically (UPnP / NAT-PMP / PCP)	ShareStrings		Apri automaticamente la porta del router (UPnP / NAT-PMP / PCP)
 Watch pattern removed.	ShareStrings		Pattern di osservazione eliminato.
+Data compression:	ShareStrings		Compressione dati:
 Japanese	ShareStrings		Japanese
 Examining Files...	ShareStrings		Sto esaminando i files...
 Save Preset	ShareStrings		Salva Impostazioni
-Query Changes	ShareStrings		Cambiamenti della Ricerca
-Don't Quit	ShareStrings		Non Uscire
 specify users to ignore	ShareStrings		specifica utenti da ignorare
 Connection to server failed.	ShareStrings		Connessione al server fallita.
+Auto-detect my connection speed	ShareStrings		Rileva automaticamente la velocità della connessione
 Executing shell command	ShareStrings		Executing shell command
-Attributes	ShareStrings		Attributi
-Swedish	ShareStrings		Svedese
 AutoClear Finished Downloads	ShareStrings		Elimina Automaticamente Scaricamenti Completati
-Chat	ShareStrings		Chat
-Border Areas	ShareStrings		Border Areas
+Interface	ShareStrings		Interfaccia
 is now sharing a screenshot	ShareStrings		is now sharing a screenshot
 (Sharing %i files)	ShareStrings		(Sto condividendo %i files locali)
-Font size set to:	ShareStrings		Font size set to:
-connect to a server	ShareStrings		collegati al server
-German	ShareStrings		Tedesco
 true	ShareStrings		vero
-Remote Nick	ShareStrings		Remote Nick
- - Connecting to 	ShareStrings		 - Collegamento a 
+Auto-update the server list	ShareStrings		Aggiorna automaticamente la lista server
 from	ShareStrings		da
 start a new query	ShareStrings		inizia una nuova ricerca
-HiShare Private Chat Window	ShareStrings		HiShare Finestra Privata di Chat
+Automatic port forwarding skipped: no local port is available for incoming transfers.	ShareStrings		Apertura automatica della porta saltata: nessuna porta locale disponibile per i trasferimenti in arrivo.
+Not reachable from the internet (NAT). Public IP %s.	ShareStrings		Non raggiungibile da internet (NAT). IP pubblico %s.
 Info Messages	ShareStrings		Messaggi Informativi
-Custom window title is now	ShareStrings		Custom window title is now
+Never	ShareStrings		Mai
  has disconnected.	ShareStrings		 si è disconnesso.
+Custom window title is now	ShareStrings		Custom window title is now
 Upload Bandwidth	ShareStrings		Velocità di Caricamento
-AutoUpdate Server List	ShareStrings		AutoUpdate Server List
 do something	ShareStrings		fai qualcosa (azione)
-English	ShareStrings		Inglese
-Disconnect	ShareStrings		Disconnetti
+Set your status	ShareStrings		Imposta il tuo stato
 days	ShareStrings		giorni
-set font size	ShareStrings		set font size
-Open Logs Folder	ShareStrings		Apri Cartella Log
-About HiShare	ShareStrings		Informazioni su HiShare
 Uploads	ShareStrings		Caricamenti
  is now known as 	ShareStrings		 è ora noto come 
 Spanish	ShareStrings		Spagnolo
+Could not start the reachability test.	ShareStrings		Impossibile avviare la verifica di raggiungibilità.
 Download aborted	ShareStrings		Scaricamento interrotto
-Attempting auto-reconnect.	ShareStrings		Attempting auto-reconnect.
-Chat With:	ShareStrings		Chatta Con:
-Font set to	ShareStrings		Font set to
+There is already a connection to that server.	ShareStrings		C'è già una connessione a quel server.
 File Sharing Enabled	ShareStrings		Condivisione files attiva
-<name>	ShareStrings		<nome>
-AutoPriv pattern removed.	ShareStrings		Pattern AutoPriv rimosso.
 <names or session ids>	ShareStrings		<nomi o ID sessioni>
 Current /autopriv pattern is: 	ShareStrings		Pattern /autopriv corrente: 
-Max upload rate is	ShareStrings		Max upload rate is
-[name and value]	ShareStrings		[name and value]
+The unfinished download has changed on the disk, please start it again: 	ShareStrings		Il download incompleto è cambiato sul disco, riavvialo: 
 Reset Layout	ShareStrings		Ripristina Impostazioni Finestra
+[name and value]	ShareStrings		[name and value]
 Norwegian	ShareStrings		Norvegese
-Data Compression	ShareStrings		Data Compression
 No target user specified in /msg	ShareStrings		Nessun utente specificato in /msg
-Can't download files from 	ShareStrings		Impossibile scaricare files da 
-logged in for	ShareStrings		connesso da
+\"I'm behind a firewall\" was switched on again: the router doesn't forward the port anymore, so direct downloads may not work.	ShareStrings		"Sono dietro un firewall" è stato riattivato: il router non inoltra più la porta, quindi i download diretti potrebbero non funzionare.
 <unknown type>	ShareStrings		<tipo ingnoto>
-Start Query	ShareStrings		Inizia ricerca
+logged in for	ShareStrings		connesso da
+Coloursâ¦	ShareStrings		Colori…
 File	ShareStrings		File
+Start Query	ShareStrings		Inizia ricerca
 share screenshot	ShareStrings		share screenshot
+No transfers	ShareStrings		Nessun trasferimento
+Auto-away tag set to: 	ShareStrings		Tag di auto-allontanamento impostato come: 
+Your name:	ShareStrings		Il tuo nome:
+Server uptime	ShareStrings		Tempo online del server
+Download large files from several users at once	ShareStrings		Scarica i file grandi da più utenti insieme
+Color prefs by	ShareStrings		Color prefs by
+ is now 	ShareStrings		 è ora 
+Language %s selected.  Change will take effect after you restart HiShare.	ShareStrings		Lingua %s selezionata.  La modifica avrà effetto quando rilancerai HiShare.
+Close	ShareStrings		Chiudi
+Scrolled Text Background	ShareStrings		Scrolled Text Background
+Bulgarian	ShareStrings		Bulgarian
+remove an alias	ShareStrings		remove an alias
+Esperanto	ShareStrings		Esperanto
+File Size	ShareStrings		Dimensione File
+ because this user can't encrypt transfers.	ShareStrings		 perché questo utente non può cifrare i trasferimenti.
+Revert	ShareStrings		Revert
+Auto Away	ShareStrings		Allontanati Automaticamente
+Network & reachability	ShareStrings		Rete e raggiungibilità
+Disabled	ShareStrings		Disabilitato
+No information about 	ShareStrings		Nessuna informazione su 
+Switch to Page	ShareStrings		Passa alla Pagina
+An Error Occurred.	ShareStrings		Si è verificato un errore.
+Connecting to server...	ShareStrings		Collegamento al server...
+Connection established.	ShareStrings		Connessione stabilita.
+Clear Finished/Failed Transfers	ShareStrings		Elimina trasferimenti completi/errati
+bytes/second	ShareStrings		bytes/second
+Couldn't start the automatic port forwarding.	ShareStrings		Impossibile avviare l'apertura automatica della porta.
+Not enough disk space for 	ShareStrings		Spazio su disco insufficiente per 
+Results Per Page	ShareStrings		Risultati per Pagina
+  - offline	ShareStrings		  - non connesso
+Ignore pattern set to: 	ShareStrings		Ignora pattern impostato su: 
+Serbian	ShareStrings		Serbo
+Open Downloads Folder	ShareStrings		Apri Cartella Scaricamento
+Current /ignore pattern is: 	ShareStrings		Corrente /ignore pattern è: 
+set user status string	ShareStrings		assegna stringa per stato utente
+Dutch	ShareStrings		Olandese
+Name	ShareStrings		Nome
+Queued (Remote machine too busy)	ShareStrings		In coda (Macchina remota sovraccarica)
+Max Simultaneous Downloads	ShareStrings		Max Scaricamenti Simultanei
+Removing %lu upload bans	ShareStrings		Sto rimuovendo %lu blocchi per upload
+stop the current query	ShareStrings		interrompi la ricerca corrente
+Connect to 	ShareStrings		Collegati a 
+Logging Enabled	ShareStrings		Log Abilitato
+Download stopped, the encryption key is not the one that belongs to 	ShareStrings		Download fermato, la chiave di cifratura non è quella di 
+Show full user queries	ShareStrings		Mostra le query utente complete
+Connecting...	ShareStrings		Collegamento...
+font size in points	ShareStrings		font size in points
+send a private message	ShareStrings		invia un messaggio privato
+ - Connected to 	ShareStrings		 - Connesso a 
+Paused Upload Progress	ShareStrings		Paused Upload Progress
+Max downloads per user:	ShareStrings		Download max per utente:
+Watch pattern set to: 	ShareStrings		Pattern di osservazione impostato su: 
+You were mentioned	ShareStrings		Qualcuno ti ha nominato
+I'm behind a firewall	ShareStrings		Sono dietro un firewall
+Beep When Mentioned	ShareStrings		Suona Quando Menzionato
+French	ShareStrings		Francese
+Move to Bottom	ShareStrings		Move to Bottom
+HiShare Chat	ShareStrings		Chat di HiShare
+clear startup commands	ShareStrings		elimina comandi di lancio
+User at IP %s banned for	ShareStrings		Utente con indirizzo IP %s bloccato per
+[queryString]	ShareStrings		[stringaRicerca]
+Connectingâ¦	ShareStrings		Connessioneâ¦
+Sent: 	ShareStrings		Inv.: 
+set command for when transfers cease	ShareStrings		set command for when transfers cease
+Banned	ShareStrings		Banned
+change the auto-away tag	ShareStrings		Cambia il tag di auto-allontanamento
+Korean	ShareStrings		Korean
+create an alias	ShareStrings		create an alias
+There are %i transfers in progress, are you sure you want to quit?	ShareStrings		Ci sono %i trasferimenti in corso, siete sicuri di voler uscire?
+Name Said	ShareStrings		Name Said
+Log	ShareStrings		Log
+Use custom colours	ShareStrings		Usa colori personalizzati
+Modification Time	ShareStrings		Modificato il
+add startup command	ShareStrings		aggiungi comando di lancio
+Retain File Paths	ShareStrings		Retain File Paths
+Your presence line, e.g. \"here\" or \"away\". Press Enter to apply.	ShareStrings		La tua presenza, es. "here" o "away". Premi Invio per applicare.
+Download Selected Files	ShareStrings		Scarica files selezionati
+show some miscellaneous info	ShareStrings		show some miscellaneous info
+Removed server: %s	ShareStrings		Removed server: %s
+Connect to all known servers	ShareStrings		Connetti a tutti i server noti
+Preparing to Download	ShareStrings		Preparazione allo scaricamento
+%lu file shared	ShareStrings		%lu file condiviso
+Couldn't connect	ShareStrings		Impossibile connettersi
+Cancel	ShareStrings		Annulla
+Available irc-style commands:	ShareStrings		Comandi tipo IRC disponibili:
+User 	ShareStrings		Utente 
+IDENTITY ON THE SERVER	ShareStrings		IDENTITÀ SUL SERVER
+until	ShareStrings		until
+Testing whether you are reachable from the internet...	ShareStrings		Verifica se sei raggiungibile da internet...
+Load	ShareStrings		Carico
+Couldn't connect directly to 	ShareStrings		Impossibile collegarsi direttamente a 
+Server version	ShareStrings		Versione del server
+Set max download rate (per transfer)	ShareStrings		Set max download rate (per transfer)
+Full User Queries	ShareStrings		Ricerche Utente Complete
+Makes you reachable from outside your home NAT without manual configuration.	ShareStrings		Ti rende raggiungibile da fuori il NAT di casa senza configurazione manuale.
+Client	ShareStrings		Client
+Restore Preset	ShareStrings		Ripristina Impostazioni
+Private	ShareStrings		Private
+Remove Selected	ShareStrings		Rimuovi selezione
+Halt Transfer	ShareStrings		Interrompi Scaricamento
+Auto-clear completed downloads	ShareStrings		Rimuovi automaticamente i download completati
+Language	ShareStrings		Lingua
+Set alias	ShareStrings		Set alias
+User Name:	ShareStrings		Nome utente:
+%.1fMB used (%.1fMB available)	ShareStrings		%.1fMB usati (%.1fMB disponibili)
+Italian	ShareStrings		Italiano
+show this help text	ShareStrings		mostra questo testo d'aiuto
+Connect to server	ShareStrings		Collegati al server
+Russian	ShareStrings		Russa
+The parts from different users didn't fit together, starting again: 	ShareStrings		Le parti ricevute da utenti diversi non combaciano, si ricomincia: 
+  - connecting	ShareStrings		  - connessione in corso
+Ping	ShareStrings		Ping
+Settings	ShareStrings		Impostazioni
+Awaiting callback...	ShareStrings		In attesa di risposta...
+shell command	ShareStrings		shell command
+Offline	ShareStrings		Non connesso
+Error, unknown command	ShareStrings		Errore, comando ignoto
+Share files with others	ShareStrings		Condividi file con gli altri
+Added server: %s	ShareStrings		Added server: %s
+Clear Chat Log	ShareStrings		Cancella il Chat Log
+Display	ShareStrings		Visualizza
+Removed the connection to 	ShareStrings		Rimossa la connessione a 
+Settingsâ¦	ShareStrings		Impostazioniâ¦
+Font size reset to default	ShareStrings		Font size reset to default
+Turkish	ShareStrings		Turkish
+ failed to initialize!	ShareStrings		 non è riuscita a partire!
+Max Simultaneous Uploads Per User	ShareStrings		Max Caricamenti Simultanei per Utente
+Error, no user specified!	ShareStrings		Errore, nessun utente specificato!
+Server status:	ShareStrings		Stato del server:
+unknown	ShareStrings		sconosciuto
+\"I'm behind a firewall\" was switched on automatically: you are not reachable from the internet. Users who are not behind a firewall can still download from you.	ShareStrings		"Sono dietro un firewall" è stato attivato automaticamente: non sei raggiungibile da internet. Gli utenti che non sono dietro un firewall possono comunque scaricare da te.
+ID	ShareStrings		ID
+Couldn't find 'shared' subdirectory, file sharing disabled!	ShareStrings		Impossibile trova la cartella 'shared', condivisione disabilitata!
+Local session root	ShareStrings		Root della sessione locale
+by	ShareStrings		di
+Request server status	ShareStrings		Richiedi stato del server
+Transfers between HiShare 1.3 or later are always encrypted; others cannot do it.	ShareStrings		Tra HiShare 1.3 o successivi i trasferimenti sono sempre cifrati; gli altri non possono.
+Connected to %s	ShareStrings		Connesso a %s
+minutes	ShareStrings		minuti
+Will attempt auto-reconnect in %lu minutes.	ShareStrings		Will attempt auto-reconnect in %lu minutes.
+Status	ShareStrings		Stato
+Connection limit reached (%d): %d more known server(s) were not connected.	ShareStrings		Limite connessioni raggiunto (%d): %d altri server noti non sono stati collegati.
+Server:	ShareStrings		Server:
+Max uploads per user:	ShareStrings		Upload max per utente:
+to	ShareStrings		a
+, asking for a connection from the other side instead.	ShareStrings		, si chiede di collegarsi dall'altra parte.
+HiShare: file information	ShareStrings		HiShare: informazioni sul file
+ is now connected.	ShareStrings		 è ora connesso.
+\" not sent.	ShareStrings		" non inviato.
+Download Progress	ShareStrings		Download Progress
+File download accept session for 	ShareStrings		Sessione di accettazione dello scaricamento per 
+No Limit	ShareStrings		Nessun Limite
+execute shell command	ShareStrings		execute shell command
+(no server)	ShareStrings		(nessun server)
+Login on Startup	ShareStrings		Collegati al Lancio
+encrypted	ShareStrings		cifrato
+Type /help for a list of available commands.	ShareStrings		Scrivi /help per la lista dei comandi disponibili.
+Low	ShareStrings		Low
+Only allow encrypted transfers	ShareStrings		Consenti solo trasferimenti cifrati
+remove all upload bans	ShareStrings		elimina tutti i blocchi per upload
+Sent ping request to: 	ShareStrings		Manda una richiesta di ping a: 
+, no connection information available.	ShareStrings		, nessuna informazione disponibile sulla connessione.
+Quit	ShareStrings		Esci
+Status:	ShareStrings		Stato:
+High	ShareStrings		High
+Hungarian	ShareStrings		Hungarian
+Information	ShareStrings		Informazioni
+Don't Quit	ShareStrings		Non Uscire
+Query Changes	ShareStrings		Cambiamenti della Ricerca
+Swedish	ShareStrings		Svedese
+Attributes	ShareStrings		Attributi
+Mark me away after:	ShareStrings		Segnami assente dopo:
+Chat	ShareStrings		Chat
+Border Areas	ShareStrings		Border Areas
+Private message	ShareStrings		Messaggio privato
+Font size set to:	ShareStrings		Font size set to:
+connect to a server	ShareStrings		collegati al server
+German	ShareStrings		Tedesco
+Remote Nick	ShareStrings		Remote Nick
+ - Connecting to 	ShareStrings		 - Collegamento a 
+HiShare Private Chat Window	ShareStrings		HiShare Finestra Privata di Chat
+AutoUpdate Server List	ShareStrings		AutoUpdate Server List
+Reachable from the internet	ShareStrings		Raggiungibile da internet
+Disconnect	ShareStrings		Disconnetti
+English	ShareStrings		Inglese
+set font size	ShareStrings		set font size
+About HiShare	ShareStrings		Informazioni su HiShare
+Open Logs Folder	ShareStrings		Apri Cartella Log
+Connected	ShareStrings		Connesso
+Unlimited	ShareStrings		Illimitato
+ (primary)	ShareStrings		 (principale)
+Transfers	ShareStrings		Trasferimenti
+Chat With:	ShareStrings		Chatta Con:
+Attempting auto-reconnect.	ShareStrings		Attempting auto-reconnect.
+Connect	ShareStrings		Connetti
+Customâ¦	ShareStrings		Personalizzato…
+\"I'm behind a firewall\" was switched off automatically: you are reachable from the internet, so others can download from you directly.	ShareStrings		"Sono dietro un firewall" è stato disattivato automaticamente: sei raggiungibile da internet, quindi gli altri possono scaricare direttamente da te.
+Font set to	ShareStrings		Font set to
+<name>	ShareStrings		<nome>
+AutoPriv pattern removed.	ShareStrings		Pattern AutoPriv rimosso.
+Max upload rate is	ShareStrings		Max upload rate is
+Can't download files from 	ShareStrings		Impossibile scaricare files da 
+Data Compression	ShareStrings		Data Compression
+Hide my own messages echoed back by servers	ShareStrings		Nascondi i miei messaggi rimandati indietro dai server

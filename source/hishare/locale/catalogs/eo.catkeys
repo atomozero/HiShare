@@ -1,301 +1,412 @@
-1	Esperanto	application/x-vnd.HiShare	2764403860
-Auto-away tag set to: 	ShareStrings		Aŭtomata-for-mesaĝo ŝanĝita al: 
-Server uptime	ShareStrings		Tempodaŭro ekde la servila ŝaltiĝo
-Color prefs by	ShareStrings		Color prefs by
- is now 	ShareStrings		 nun estas 
-Language %s selected.  Change will take effect after you restart HiShare.	ShareStrings		La lingvo %s estis elektita.  La ŝanĝo efikos post restartigo de HiShare.
+1	Esperanto	application/x-vnd.HiShare	4117287388
+HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Malpermesu Uzanton Dum
+%s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
 Can't download from user 	ShareStrings		Ne eblas elŝuti de uzanto 
-Scrolled Text Background	ShareStrings		Scrolled Text Background
 toggle custom coloring	ShareStrings		toggle custom coloring
-Bulgarian	ShareStrings		Bulgara
-remove an alias	ShareStrings		forigas alinomon
-Esperanto	ShareStrings		Esperanto
 Finnish	ShareStrings		Finnish
-File Size	ShareStrings		Grandeco
 Server memory usage	ShareStrings		Servila uzo de memoro
 Restart Transfer	ShareStrings		Restartigu Elŝuton
-Revert	ShareStrings		Revert
 Romanian	ShareStrings		Romanian
 Warning Messages	ShareStrings		Alertajn Mesaĝojn
 synonym for /action	ShareStrings		sinonimo de /action
 Your name has been changed to 	ShareStrings		Via nomo estas ŝanĝita al 
-Auto Away	ShareStrings		Aŭtomate For
-Disabled	ShareStrings		Neaktivita
+Transfers & sharing	ShareStrings		Transfers & sharing
 <name or session id> <text>	ShareStrings		<nomo aŭ sesia id> <teksto>
-An Error Occurred.	ShareStrings		Okazis Eraro.
-Switch to Page	ShareStrings		Ŝanĝu al Paĝo
-Connecting to server...	ShareStrings		Konektas al servilo...
-Connection established.	ShareStrings		Konekto establita.
 Server status requested.	ShareStrings		Servila stato postulita.
-Clear Finished/Failed Transfers	ShareStrings		Forigu Finitajn/Malsukcesajn Transigojn
-bytes/second	ShareStrings		bytes/second
-Results Per Page	ShareStrings		Rezultoj sur Ĉiu Paĝo
 set custom window title	ShareStrings		ŝanĝu la fenestro-titolon
 Chinese (Simplified)	ShareStrings		Chinese (Simplified)
-Unknown user 	ShareStrings		Nekonata uzanto 
 Private Messages	ShareStrings		Privatajn Mesaĝojn
-Ignore pattern set to: 	ShareStrings		Ignorfiltro ŝanĝita al: 
-Serbian	ShareStrings		Serba
+Unknown user 	ShareStrings		Nekonata uzanto 
 Open Shared Folder	ShareStrings		Malfermu La Disponigan Dosierujon
-Open Downloads Folder	ShareStrings		Malfermu La Elŝutan Dosierujon
-set user status string	ShareStrings		ŝanĝas la stato-tekston de la uzanto
-Current /ignore pattern is: 	ShareStrings		Nuna /ignore-filtro estas: 
+The name other users see in chat and file listings.	ShareStrings		The name other users see in chat and file listings.
 Error, couldn't create connect thread! (Try quitting HiShare, then Restarting Networking)	ShareStrings		Eraro, ne eblis krei konektan fadenon! (Provu eliru HiShare-on, poste Restartigu la Retumadon)
+Not connected	ShareStrings		Not connected
 Max Simultaneous Uploads	ShareStrings		Supra Limo de Samtempaj Alŝutoj
-Dutch	ShareStrings		Nederlanda
 Hours	ShareStrings		Horoj
-Name	ShareStrings		Nomo
-ping other clients	ShareStrings		pingas aliajn klientojn
 away	ShareStrings		for
-Queued (Remote machine too busy)	ShareStrings		Envicigita (Fora komputilo tro okupita)
-Max Simultaneous Downloads	ShareStrings		Supra Limo de Samtempaj Elŝutoj
+ping other clients	ShareStrings		pingas aliajn klientojn
 Rcvd: 	ShareStrings		Ricevita: 
-Removing %lu upload bans	ShareStrings		Forigas %lu alŝut-malpermesojn
-User Events	ShareStrings		Uzant-Eventojn
-stop the current query	ShareStrings		haltigas la nunan serĉon
 [serverName]	ShareStrings		[servilNomo]
+User Events	ShareStrings		Uzant-Eventojn
+Refused to send files without encryption to 	ShareStrings		Refused to send files without encryption to 
 Open Folder	ShareStrings		Malfermu La Dosierujon
-File download session to 	ShareStrings		Dosierelŝuta sesio al 
-, because both of us are behind firewalls.	ShareStrings		, ĉar ni ambaŭ estas malantaŭ fajroŝirmiloj.
 Queued (Local machine too busy)	ShareStrings		Envicigita (Loka komputilo tro okupita)
-Connect to 	ShareStrings		Konektu al 
-Logging Enabled	ShareStrings		Protokolo Aktivita
-font size in points	ShareStrings		tipargrandeco en punktoj
-Connecting...	ShareStrings		Konektas...
+, because both of us are behind firewalls.	ShareStrings		, ĉar ni ambaŭ estas malantaŭ fajroŝirmiloj.
+File download session to 	ShareStrings		Dosierelŝuta sesio al 
+Connections	ShareStrings		Connections
 Force away state	ShareStrings		Devige enŝaltas for-staton
- - Connected to 	ShareStrings		 - Konektita al 
-send a private message	ShareStrings		sendas privatan mesaĝon
-Paused Upload Progress	ShareStrings		Paused Upload Progress
-Watch pattern set to: 	ShareStrings		Observa filtro ŝanĝita al: 
-Your status has been changed to: 	ShareStrings		Via stato ŝanĝiĝis al: 
+Not reachable (behind NAT)	ShareStrings		Not reachable (behind NAT)
 Couldn't start file-sharing server thread!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Ne eblis startigi la dosier-disponigan fadenon!  (Provu Restartigu la Retumadon, poste restartigu HiShare-on)
-Beep When Mentioned	ShareStrings		Sonu Kiam Menciita
-French	ShareStrings		Franca
-Move to Bottom	ShareStrings		Movu al la Malsupro
-clear startup commands	ShareStrings		nuligu start-ordonojn
+Your status has been changed to: 	ShareStrings		Via stato ŝanĝiĝis al: 
+Reachability unknown	ShareStrings		Reachability unknown
+Finished downloads, private messages and name mentions.	ShareStrings		Finished downloads, private messages and name mentions.
+Test external reachability	ShareStrings		Test external reachability
 Forever	ShareStrings		Eterne
-, message \"	ShareStrings		, mesaĝo "
 Portuguese	ShareStrings		Portugala
-User at IP %s banned for	ShareStrings		Uzanto kun IP %s malpermesita dum
+, message \"	ShareStrings		, mesaĝo "
 change your user name	ShareStrings		ŝanĝas vian uzantonomon
-[queryString]	ShareStrings		[serĉTeksto]
 Max Simultaneous Downloads Per User	ShareStrings		Supra Limo de Samtempaj Elŝutoj por Ĉiu Uzanto
-Error starting download--no accept port!	ShareStrings		Eraro je starto de elŝuto--neniu akcepta pordo!
+Network	ShareStrings		Network
+part of the file, from 	ShareStrings		part of the file, from 
 Timestamps	ShareStrings		Tempomarkojn
-Sent: 	ShareStrings		Sendita: 
-set command for when transfers cease	ShareStrings		set command for when transfers cease
-Stopped Query	ShareStrings		Ĉesis Serĉi
-Error writing to file 	ShareStrings		Eraro je skribo al dosiero 
+Error starting download--no accept port!	ShareStrings		Eraro je starto de elŝuto--neniu akcepta pordo!
 Current /watch pattern is: 	ShareStrings		Aktuala observa filtro estas: 
+Error writing to file 	ShareStrings		Eraro je skribo al dosiero 
+Stopped Query	ShareStrings		Ĉesis Serĉi
 Selection	ShareStrings		Selection
 Stop Query	ShareStrings		Ĉesu Serĉi
 Error starting delayed connect--no transceiver thread!	ShareStrings		Eraro je starto de prokrastita konekto--neniu ricevsenda fadeno!
-Shortest Uploads First	ShareStrings		Shortest Uploads First
-Banned	ShareStrings		Banned
+Added one item to your shared folder.	ShareStrings		Added one item to your shared folder.
 Unknown	ShareStrings		Nekonata
-change the auto-away tag	ShareStrings		ŝanĝas la aŭtomata-for-mesaĝo
-Korean	ShareStrings		Korean
-create an alias	ShareStrings		kreas alinomon
-Name Said	ShareStrings		Name Said
-There are %i transfers in progress, are you sure you want to quit?	ShareStrings		Estas %i aktiva(j) transigo(j), ĉu vi vere volas eliri?
+Shortest Uploads First	ShareStrings		Shortest Uploads First
+OK	ShareStrings		OK
+%lu files shared	ShareStrings		%lu files shared
 Query:	ShareStrings		Serĉu:
-Move to Top	ShareStrings		Movu al la Supro
 Error starting delayed connect!	ShareStrings		Eraro je starto de prokrastita konekto!
-Log	ShareStrings		Protokolu
+Move to Top	ShareStrings		Movu al la Supro
 Local Nick	ShareStrings		Local Nick
-Modification Time	ShareStrings		Laste Ŝanĝita
-Retain File Paths	ShareStrings		Konservu Dosierajn Padojn
-add startup command	ShareStrings		aldonu start-ordonon
-Download Selected Files	ShareStrings		Elŝutu Elektitajn Dosierojn
-show some miscellaneous info	ShareStrings		show some miscellaneous info
-Removed server: %s	ShareStrings		Forigis la servilon
 false	ShareStrings		malvere
 Recorded startup command: 	ShareStrings		Registrita start-ordono: 
-Preparing to Download	ShareStrings		Preparas Elŝuti
+You received a private message in HiShare.	ShareStrings		You received a private message in HiShare.
+Maximum	ShareStrings		Maximum
  - (%lu-%lu) of %lu results shown (	ShareStrings		 - (%lu-%lu) el %lu rezultoj montritaj (
-Couldn't start ShareFileTransfer session to serve remote transfer request!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Ne eblis startigi ShareFileTransfer-sesion por servi la foran transigpeton!  (Try Restarting Networking, then restarting HiShare)
-Couldn't connect	ShareStrings		Ne eblis konekti
 /sec, 	ShareStrings		/sek, 
-Choose Colors	ShareStrings		Choose Colors
+Couldn't start ShareFileTransfer session to serve remote transfer request!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Ne eblis startigi ShareFileTransfer-sesion por servi la foran transigpeton!  (Try Restarting Networking, then restarting HiShare)
 command	ShareStrings		ordono
-AutoPriv pattern set to: 	ShareStrings		AutoPriv-filtro ŝanĝita al: 
+Choose Colors	ShareStrings		Choose Colors
 Anonymous	ShareStrings		Anonima
-Available irc-style commands:	ShareStrings		Disponeblaj irc-stilaj komandoj:
-User 	ShareStrings		Uzanto 
-Couldn't find font	ShareStrings		Couldn't find font
-until	ShareStrings		until
+AutoPriv pattern set to: 	ShareStrings		AutoPriv-filtro ŝanĝita al: 
 <action>	ShareStrings		<ago>
-Load	ShareStrings		Ŝarĝo
-Server version	ShareStrings		Servilo versio
+Couldn't find font	ShareStrings		Couldn't find font
+Remember original file paths	ShareStrings		Remember original file paths
+Added %ld items to your shared folder.	ShareStrings		Added %ld items to your shared folder.
 Changed Query to	ShareStrings		Ŝanĝis Serĉo al
 Move Up	ShareStrings		Movu Supren
-Set max download rate (per transfer)	ShareStrings		Set max download rate (per transfer)
-Full User Queries	ShareStrings		Plenaj Uzant-Serĉoj
-URL	ShareStrings		URL
+Connected to %lu servers	ShareStrings		Connected to %lu servers
 Auto-reconnect sequence terminated.	ShareStrings		La aŭtomata rekonektado nuligita.
+URL	ShareStrings		URL
+None	ShareStrings		None
 Text Background	ShareStrings		Text Background
-Client	ShareStrings		Kliento
+Connect on startup	ShareStrings		Connect on startup
  (a.k.a. 	ShareStrings		 (alinome 
 tag	ShareStrings		mesaĝo
 Watch	ShareStrings		Observu
 Removed alias	ShareStrings		Forigis alinomon
-Private	ShareStrings		Private
-Restore Preset	ShareStrings		Reŝarĝu Preferojn
+Profile	ShareStrings		Profile
+PRIVACY & ACCOUNT	ShareStrings		PRIVACY & ACCOUNT
+Remove	ShareStrings		Remove
 You are no longer connected to the MUSCLE server.	ShareStrings		Vi ne plu estas konektita al la MUSCLE-servilo.
-Remove Selected	ShareStrings		Forigu Elektitan
-Halt Transfer	ShareStrings		Haltigu Elŝuton
 Path	ShareStrings		Pado
-Language	ShareStrings		Lingvo
-Set alias	ShareStrings		Ŝanĝis alinomon
-User Name:	ShareStrings		Uzantonomo:
 disconnect from the server	ShareStrings		malkonektas de la servilo
-%.1fMB used (%.1fMB available)	ShareStrings		%.1fMB uzataj (%.1fMB disponeblaj)
-Italian	ShareStrings		Itala
-show this help text	ShareStrings		montras la jenan helptekston
-[font name]	ShareStrings		[font name]
 HiShare is listening on port %u.  Select Connect from the File menu to begin!	ShareStrings		HiShare aŭskultas ĉe la pordo %u.  Elektu Konektu en la Arkivo-menuo por komenci!
-Connect to server	ShareStrings		Konektu al servilo
+[font name]	ShareStrings		[font name]
+Connect to additional server	ShareStrings		Connect to additional server
 HiShare v%s is now available for download.  You can upgrade at %s	ShareStrings		HiShare v%s nun elŝuteblas. Vi povas ĝisdatigi ĉe %s
-Russian	ShareStrings		Rusa
-Ping	ShareStrings		Ping
+Test now	ShareStrings		Test now
 Error	ShareStrings		Eraro
-Files	ShareStrings		Dosieroj
 quit HiShare	ShareStrings		eliru HiShare-on
-Default	ShareStrings		Default
+Files	ShareStrings		Dosieroj
 Text	ShareStrings		Text
+Default	ShareStrings		Default
 Preparing to Upload	ShareStrings		Preparas Alŝuti
-Settings	ShareStrings		Preferoj
 Font reset to default	ShareStrings		Font reset to default
-shell command	ShareStrings		shell command
-Awaiting callback...	ShareStrings		Atendas revokon...
+Log chat to a file	ShareStrings		Log chat to a file
 I'm Firewalled	ShareStrings		Mi estas malantaŭ Fajroŝirmilo
-Error, unknown command	ShareStrings		Eraro, nekonata komando
-Added server: %s	ShareStrings		Aldonis la servilon
-Clear Chat Log	ShareStrings		Malplenigu La Babilan Protokolon
 Kind	ShareStrings		Tipo
 Download complete	ShareStrings		Elŝuto finita
-Display	ShareStrings		Montru
 User #	ShareStrings		Uzanto #
-Font size reset to default	ShareStrings		Tipargrandeco ŝanĝita al la origina grandeco
-Turkish	ShareStrings		Turkish
+Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned in HiShare chat.
+Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		Ago
- failed to initialize!	ShareStrings		 malsukcesis iniciatiĝi!
 Startup commands cleared.	ShareStrings		Start-ordonoj nuligitaj.
-Max Simultaneous Uploads Per User	ShareStrings		Supra Limo de Samtempaj Alŝutoj por Ĉiu Uzanto
-Error, no user specified!	ShareStrings		Eraro, uzanto ne specifita!
-Server status:	ShareStrings		Servila stato:
 Transferred this session:  %s down, %s up.	ShareStrings		Transferred this session:  %s down, %s up.
 set font	ShareStrings		set font
-ID	ShareStrings		ID
-Couldn't find 'shared' subdirectory, file sharing disabled!	ShareStrings		Ne eblis trovi la dosierujon 'shared', dosier-disponigado malebligita!
+Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
 specify AutoPriv users	ShareStrings		precizigu AutoPriv-uzantojn
 idle command set to	ShareStrings		idle command set to
-Local session root	ShareStrings		Radiko de la loka komputilo
 System Uptime	ShareStrings		Tempodaŭro ekde la sistema ŝaltiĝo
-by	ShareStrings		de
 Unknown data format!	ShareStrings		Nekonata datum-formato!
-Request server status	ShareStrings		Postulu la servilan staton
 Open Private Chat Window	ShareStrings		Malfermu Privatan Babilfenestron
 Ping returned in %Li milliseconds	ShareStrings		La pingo revenis post %Li milisekundoj.
 Limit Bandwidth	ShareStrings		Limit Bandwidth
-minutes	ShareStrings		minutoj
-Will attempt auto-reconnect in %lu minutes.	ShareStrings		Provos rekonekti aŭtomate denove post %lu minutoj.
-Status	ShareStrings		Stato
+Query results per page:	ShareStrings		Query results per page:
+When off, windows follow the Haiku system theme. Picking a colour turns this back on.	ShareStrings		When off, windows follow the Haiku system theme. Picking a colour turns this back on.
  - %lu results shown (	ShareStrings		 - %lu rezultoj montritaj (
-Server:	ShareStrings		Servilo:
 clear the chat log	ShareStrings		malplenigas la babilan protokolon
-Max download rate is	ShareStrings		Max download rate is
- is downloading 	ShareStrings		 elŝutas 
 Ignore pattern removed.	ShareStrings		Ignorfiltro forigita.
-to	ShareStrings		al
+ is downloading 	ShareStrings		 elŝutas 
+Max download rate is	ShareStrings		Max download rate is
+Reachability not tested yet.	ShareStrings		Reachability not tested yet.
 Open File	ShareStrings		Malfermu Dosieron
 Medium	ShareStrings		Medium
- is now connected.	ShareStrings		 nun estas konektita.
-\" not sent.	ShareStrings		" ne sendita.
 Logging Disabled	ShareStrings		Protokolo Neaktivita
-Download Progress	ShareStrings		Download Progress
-File download accept session for 	ShareStrings		Dosierelŝuta akceptsesio al 
-No Limit	ShareStrings		Neniu Limo
 System	ShareStrings		Sistemo
-execute shell command	ShareStrings		execute shell command
+Putting the parts together	ShareStrings		Putting the parts together
 Set max upload rate (per transfer)	ShareStrings		Set max upload rate (per transfer)
+Those items are already in your shared folder.	ShareStrings		Those items are already in your shared folder.
 Move Down	ShareStrings		Movu Malsupren
 Error sharing screenshot	ShareStrings		Error sharing screenshot
-Login on Startup	ShareStrings		Konektu je la Programstarto
 Warning	ShareStrings		Averto
 weeks	ShareStrings		semajnojn
-Type /help for a list of available commands.	ShareStrings		Skribu /help por listo de disponeblaj komandoj.
-Low	ShareStrings		Low
-remove all upload bans	ShareStrings		forigu ĉiujn alŝut-malpermesojn
-, no connection information available.	ShareStrings		, neniu konekta informo haveblas.
-Sent ping request to: 	ShareStrings		Pingo-peto sendita al: 
-Upload Progress	ShareStrings		Upload Progress
+Max simultaneous downloads:	ShareStrings		Max simultaneous downloads:
+Reachable: %s:%ld is open to the internet.	ShareStrings		Reachable: %s:%ld is open to the internet.
+Show desktop notifications	ShareStrings		Show desktop notifications
 Error Messages	ShareStrings		Erarajn Mesaĝojn
-Quit	ShareStrings		Eliru
+Upload Progress	ShareStrings		Upload Progress
 specify users to watch	ShareStrings		precizigu observotajn uzantojn
  has finished downloading 	ShareStrings		 has finished downloading 
 Started Query	ShareStrings		Komencis Serĉi
-High	ShareStrings		High
-Hungarian	ShareStrings		Hungarian
+Open the router port automatically (UPnP / NAT-PMP / PCP)	ShareStrings		Open the router port automatically (UPnP / NAT-PMP / PCP)
 Watch pattern removed.	ShareStrings		Observa filtro forigita.
+Data compression:	ShareStrings		Data compression:
 Japanese	ShareStrings		Japanese
 Examining Files...	ShareStrings		Ekzamenas la Dosierojn...
 Save Preset	ShareStrings		Ŝparu Preferojn
-Query Changes	ShareStrings		Serĉo-Ŝanĝojn
-Don't Quit	ShareStrings		Ne Eliru
 specify users to ignore	ShareStrings		specifu uzantojn por ignori
 Connection to server failed.	ShareStrings		Konekto al la servilo malsukcesis.
+Auto-detect my connection speed	ShareStrings		Auto-detect my connection speed
 Executing shell command	ShareStrings		Executing shell command
-Attributes	ShareStrings		Atributoj
-Swedish	ShareStrings		Sveda
 AutoClear Finished Downloads	ShareStrings		Forigu Finitajn Elŝutojn Aŭtomate
-Chat	ShareStrings		Babiladon
-Border Areas	ShareStrings		Border Areas
+Interface	ShareStrings		Interface
 is now sharing a screenshot	ShareStrings		is now sharing a screenshot
 (Sharing %i files)	ShareStrings		(Disponigas %i lokajn dosierojn)
-Font size set to:	ShareStrings		Tipargrandeco nun estas:
-connect to a server	ShareStrings		konektas al servilo
-German	ShareStrings		Germana
 true	ShareStrings		vere
-Remote Nick	ShareStrings		Remote Nick
- - Connecting to 	ShareStrings		 - Konektas al 
+Auto-update the server list	ShareStrings		Auto-update the server list
 from	ShareStrings		de
 start a new query	ShareStrings		startigas novan serĉon
-HiShare Private Chat Window	ShareStrings		HiShare Private Chat Window
+Automatic port forwarding skipped: no local port is available for incoming transfers.	ShareStrings		Automatic port forwarding skipped: no local port is available for incoming transfers.
+Not reachable from the internet (NAT). Public IP %s.	ShareStrings		Not reachable from the internet (NAT). Public IP %s.
 Info Messages	ShareStrings		Informajn Mesaĝojn
-Custom window title is now	ShareStrings		La fenestrotitolo nun estas
+Never	ShareStrings		Never
  has disconnected.	ShareStrings		 malkonektis.
+Custom window title is now	ShareStrings		La fenestrotitolo nun estas
 Upload Bandwidth	ShareStrings		Alŝuta Bendlarĝo
-AutoUpdate Server List	ShareStrings		Aŭtomate Ĝisdatigi La Servil-liston
 do something	ShareStrings		faru ion
-English	ShareStrings		Angla
-Disconnect	ShareStrings		Malkonektu
+Set your status	ShareStrings		Set your status
 days	ShareStrings		tagojn
-set font size	ShareStrings		elektu tipargrandecon
-Open Logs Folder	ShareStrings		Malfermu la Protokol-dosierujon
-About HiShare	ShareStrings		Pri HiShare
 Uploads	ShareStrings		Alŝutojn
  is now known as 	ShareStrings		 nun estas konata kiel 
 Spanish	ShareStrings		Hispana
+Could not start the reachability test.	ShareStrings		Could not start the reachability test.
 Download aborted	ShareStrings		Elŝuto abortigita
-Attempting auto-reconnect.	ShareStrings		Provas rekonekti aŭtomate.
-Chat With:	ShareStrings		Babilu Kun:
-Font set to	ShareStrings		Font set to
+There is already a connection to that server.	ShareStrings		There is already a connection to that server.
 File Sharing Enabled	ShareStrings		Dosierdisponado Aktiva
-<name>	ShareStrings		<nomo>
-AutoPriv pattern removed.	ShareStrings		AutoPriv-filtro forigita.
 <names or session ids>	ShareStrings		<nomoj aŭ sesiaj id-oj>
 Current /autopriv pattern is: 	ShareStrings		Nuna /autopriv-filtro estas: 
-Max upload rate is	ShareStrings		Max upload rate is
-[name and value]	ShareStrings		[nomo kaj valoro]
+The unfinished download has changed on the disk, please start it again: 	ShareStrings		The unfinished download has changed on the disk, please start it again: 
 Reset Layout	ShareStrings		Reŝarĝu La Aranĝon
+[name and value]	ShareStrings		[nomo kaj valoro]
 Norwegian	ShareStrings		Norvega
-Data Compression	ShareStrings		Data Compression
 No target user specified in /msg	ShareStrings		Ricevonta uzanto ne specifita en /msg
-Can't download files from 	ShareStrings		Ne eblas elŝuti dosierojn de 
-logged in for	ShareStrings		konektita
+\"I'm behind a firewall\" was switched on again: the router doesn't forward the port anymore, so direct downloads may not work.	ShareStrings		"I'm behind a firewall" was switched on again: the router doesn't forward the port anymore, so direct downloads may not work.
 <unknown type>	ShareStrings		<nekonata tipo>
-Start Query	ShareStrings		Komencu Serĉi
+logged in for	ShareStrings		konektita
+Coloursâ¦	ShareStrings		Coloursâ¦
 File	ShareStrings		Arkivo
+Start Query	ShareStrings		Komencu Serĉi
 share screenshot	ShareStrings		share screenshot
+No transfers	ShareStrings		No transfers
+Auto-away tag set to: 	ShareStrings		Aŭtomata-for-mesaĝo ŝanĝita al: 
+Your name:	ShareStrings		Your name:
+Server uptime	ShareStrings		Tempodaŭro ekde la servila ŝaltiĝo
+Download large files from several users at once	ShareStrings		Download large files from several users at once
+Color prefs by	ShareStrings		Color prefs by
+ is now 	ShareStrings		 nun estas 
+Language %s selected.  Change will take effect after you restart HiShare.	ShareStrings		La lingvo %s estis elektita.  La ŝanĝo efikos post restartigo de HiShare.
+Close	ShareStrings		Close
+Scrolled Text Background	ShareStrings		Scrolled Text Background
+Bulgarian	ShareStrings		Bulgara
+remove an alias	ShareStrings		forigas alinomon
+Esperanto	ShareStrings		Esperanto
+File Size	ShareStrings		Grandeco
+ because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
+Revert	ShareStrings		Revert
+Auto Away	ShareStrings		Aŭtomate For
+Network & reachability	ShareStrings		Network & reachability
+Disabled	ShareStrings		Neaktivita
+No information about 	ShareStrings		No information about 
+Switch to Page	ShareStrings		Ŝanĝu al Paĝo
+An Error Occurred.	ShareStrings		Okazis Eraro.
+Connecting to server...	ShareStrings		Konektas al servilo...
+Connection established.	ShareStrings		Konekto establita.
+Clear Finished/Failed Transfers	ShareStrings		Forigu Finitajn/Malsukcesajn Transigojn
+bytes/second	ShareStrings		bytes/second
+Couldn't start the automatic port forwarding.	ShareStrings		Couldn't start the automatic port forwarding.
+Not enough disk space for 	ShareStrings		Not enough disk space for 
+Results Per Page	ShareStrings		Rezultoj sur Ĉiu Paĝo
+  - offline	ShareStrings		  - offline
+Ignore pattern set to: 	ShareStrings		Ignorfiltro ŝanĝita al: 
+Serbian	ShareStrings		Serba
+Open Downloads Folder	ShareStrings		Malfermu La Elŝutan Dosierujon
+Current /ignore pattern is: 	ShareStrings		Nuna /ignore-filtro estas: 
+set user status string	ShareStrings		ŝanĝas la stato-tekston de la uzanto
+Dutch	ShareStrings		Nederlanda
+Name	ShareStrings		Nomo
+Queued (Remote machine too busy)	ShareStrings		Envicigita (Fora komputilo tro okupita)
+Max Simultaneous Downloads	ShareStrings		Supra Limo de Samtempaj Elŝutoj
+Removing %lu upload bans	ShareStrings		Forigas %lu alŝut-malpermesojn
+stop the current query	ShareStrings		haltigas la nunan serĉon
+Connect to 	ShareStrings		Konektu al 
+Logging Enabled	ShareStrings		Protokolo Aktivita
+Download stopped, the encryption key is not the one that belongs to 	ShareStrings		Download stopped, the encryption key is not the one that belongs to 
+Show full user queries	ShareStrings		Show full user queries
+Connecting...	ShareStrings		Konektas...
+font size in points	ShareStrings		tipargrandeco en punktoj
+send a private message	ShareStrings		sendas privatan mesaĝon
+ - Connected to 	ShareStrings		 - Konektita al 
+Paused Upload Progress	ShareStrings		Paused Upload Progress
+Max downloads per user:	ShareStrings		Max downloads per user:
+Watch pattern set to: 	ShareStrings		Observa filtro ŝanĝita al: 
+You were mentioned	ShareStrings		You were mentioned
+I'm behind a firewall	ShareStrings		I'm behind a firewall
+Beep When Mentioned	ShareStrings		Sonu Kiam Menciita
+French	ShareStrings		Franca
+Move to Bottom	ShareStrings		Movu al la Malsupro
+HiShare Chat	ShareStrings		HiShare Chat
+clear startup commands	ShareStrings		nuligu start-ordonojn
+User at IP %s banned for	ShareStrings		Uzanto kun IP %s malpermesita dum
+[queryString]	ShareStrings		[serĉTeksto]
+Connectingâ¦	ShareStrings		Connectingâ¦
+Sent: 	ShareStrings		Sendita: 
+set command for when transfers cease	ShareStrings		set command for when transfers cease
+Banned	ShareStrings		Banned
+change the auto-away tag	ShareStrings		ŝanĝas la aŭtomata-for-mesaĝo
+Korean	ShareStrings		Korean
+create an alias	ShareStrings		kreas alinomon
+There are %i transfers in progress, are you sure you want to quit?	ShareStrings		Estas %i aktiva(j) transigo(j), ĉu vi vere volas eliri?
+Name Said	ShareStrings		Name Said
+Log	ShareStrings		Protokolu
+Use custom colours	ShareStrings		Use custom colours
+Modification Time	ShareStrings		Laste Ŝanĝita
+add startup command	ShareStrings		aldonu start-ordonon
+Retain File Paths	ShareStrings		Konservu Dosierajn Padojn
+Your presence line, e.g. \"here\" or \"away\". Press Enter to apply.	ShareStrings		Your presence line, e.g. "here" or "away". Press Enter to apply.
+Download Selected Files	ShareStrings		Elŝutu Elektitajn Dosierojn
+show some miscellaneous info	ShareStrings		show some miscellaneous info
+Removed server: %s	ShareStrings		Forigis la servilon
+Connect to all known servers	ShareStrings		Connect to all known servers
+Preparing to Download	ShareStrings		Preparas Elŝuti
+%lu file shared	ShareStrings		%lu file shared
+Couldn't connect	ShareStrings		Ne eblis konekti
+Cancel	ShareStrings		Cancel
+Available irc-style commands:	ShareStrings		Disponeblaj irc-stilaj komandoj:
+User 	ShareStrings		Uzanto 
+IDENTITY ON THE SERVER	ShareStrings		IDENTITY ON THE SERVER
+until	ShareStrings		until
+Testing whether you are reachable from the internet...	ShareStrings		Testing whether you are reachable from the internet...
+Load	ShareStrings		Ŝarĝo
+Couldn't connect directly to 	ShareStrings		Couldn't connect directly to 
+Server version	ShareStrings		Servilo versio
+Set max download rate (per transfer)	ShareStrings		Set max download rate (per transfer)
+Full User Queries	ShareStrings		Plenaj Uzant-Serĉoj
+Makes you reachable from outside your home NAT without manual configuration.	ShareStrings		Makes you reachable from outside your home NAT without manual configuration.
+Client	ShareStrings		Kliento
+Restore Preset	ShareStrings		Reŝarĝu Preferojn
+Private	ShareStrings		Private
+Remove Selected	ShareStrings		Forigu Elektitan
+Halt Transfer	ShareStrings		Haltigu Elŝuton
+Auto-clear completed downloads	ShareStrings		Auto-clear completed downloads
+Language	ShareStrings		Lingvo
+Set alias	ShareStrings		Ŝanĝis alinomon
+User Name:	ShareStrings		Uzantonomo:
+%.1fMB used (%.1fMB available)	ShareStrings		%.1fMB uzataj (%.1fMB disponeblaj)
+Italian	ShareStrings		Itala
+show this help text	ShareStrings		montras la jenan helptekston
+Connect to server	ShareStrings		Konektu al servilo
+Russian	ShareStrings		Rusa
+The parts from different users didn't fit together, starting again: 	ShareStrings		The parts from different users didn't fit together, starting again: 
+  - connecting	ShareStrings		  - connecting
+Ping	ShareStrings		Ping
+Settings	ShareStrings		Preferoj
+Awaiting callback...	ShareStrings		Atendas revokon...
+shell command	ShareStrings		shell command
+Offline	ShareStrings		Offline
+Error, unknown command	ShareStrings		Eraro, nekonata komando
+Share files with others	ShareStrings		Share files with others
+Added server: %s	ShareStrings		Aldonis la servilon
+Clear Chat Log	ShareStrings		Malplenigu La Babilan Protokolon
+Display	ShareStrings		Montru
+Removed the connection to 	ShareStrings		Removed the connection to 
+Settingsâ¦	ShareStrings		Settingsâ¦
+Font size reset to default	ShareStrings		Tipargrandeco ŝanĝita al la origina grandeco
+Turkish	ShareStrings		Turkish
+ failed to initialize!	ShareStrings		 malsukcesis iniciatiĝi!
+Max Simultaneous Uploads Per User	ShareStrings		Supra Limo de Samtempaj Alŝutoj por Ĉiu Uzanto
+Error, no user specified!	ShareStrings		Eraro, uzanto ne specifita!
+Server status:	ShareStrings		Servila stato:
+unknown	ShareStrings		unknown
+\"I'm behind a firewall\" was switched on automatically: you are not reachable from the internet. Users who are not behind a firewall can still download from you.	ShareStrings		"I'm behind a firewall" was switched on automatically: you are not reachable from the internet. Users who are not behind a firewall can still download from you.
+ID	ShareStrings		ID
+Couldn't find 'shared' subdirectory, file sharing disabled!	ShareStrings		Ne eblis trovi la dosierujon 'shared', dosier-disponigado malebligita!
+Local session root	ShareStrings		Radiko de la loka komputilo
+by	ShareStrings		de
+Request server status	ShareStrings		Postulu la servilan staton
+Transfers between HiShare 1.3 or later are always encrypted; others cannot do it.	ShareStrings		Transfers between HiShare 1.3 or later are always encrypted; others cannot do it.
+Connected to %s	ShareStrings		Connected to %s
+minutes	ShareStrings		minutoj
+Will attempt auto-reconnect in %lu minutes.	ShareStrings		Provos rekonekti aŭtomate denove post %lu minutoj.
+Status	ShareStrings		Stato
+Connection limit reached (%d): %d more known server(s) were not connected.	ShareStrings		Connection limit reached (%d): %d more known server(s) were not connected.
+Server:	ShareStrings		Servilo:
+Max uploads per user:	ShareStrings		Max uploads per user:
+to	ShareStrings		al
+, asking for a connection from the other side instead.	ShareStrings		, asking for a connection from the other side instead.
+HiShare: file information	ShareStrings		HiShare: file information
+ is now connected.	ShareStrings		 nun estas konektita.
+\" not sent.	ShareStrings		" ne sendita.
+Download Progress	ShareStrings		Download Progress
+File download accept session for 	ShareStrings		Dosierelŝuta akceptsesio al 
+No Limit	ShareStrings		Neniu Limo
+execute shell command	ShareStrings		execute shell command
+(no server)	ShareStrings		(no server)
+Login on Startup	ShareStrings		Konektu je la Programstarto
+encrypted	ShareStrings		encrypted
+Type /help for a list of available commands.	ShareStrings		Skribu /help por listo de disponeblaj komandoj.
+Low	ShareStrings		Low
+Only allow encrypted transfers	ShareStrings		Only allow encrypted transfers
+remove all upload bans	ShareStrings		forigu ĉiujn alŝut-malpermesojn
+Sent ping request to: 	ShareStrings		Pingo-peto sendita al: 
+, no connection information available.	ShareStrings		, neniu konekta informo haveblas.
+Quit	ShareStrings		Eliru
+Status:	ShareStrings		Status:
+High	ShareStrings		High
+Hungarian	ShareStrings		Hungarian
+Information	ShareStrings		Information
+Don't Quit	ShareStrings		Ne Eliru
+Query Changes	ShareStrings		Serĉo-Ŝanĝojn
+Swedish	ShareStrings		Sveda
+Attributes	ShareStrings		Atributoj
+Mark me away after:	ShareStrings		Mark me away after:
+Chat	ShareStrings		Babiladon
+Border Areas	ShareStrings		Border Areas
+Private message	ShareStrings		Private message
+Font size set to:	ShareStrings		Tipargrandeco nun estas:
+connect to a server	ShareStrings		konektas al servilo
+German	ShareStrings		Germana
+Remote Nick	ShareStrings		Remote Nick
+ - Connecting to 	ShareStrings		 - Konektas al 
+HiShare Private Chat Window	ShareStrings		HiShare Private Chat Window
+AutoUpdate Server List	ShareStrings		Aŭtomate Ĝisdatigi La Servil-liston
+Reachable from the internet	ShareStrings		Reachable from the internet
+Disconnect	ShareStrings		Malkonektu
+English	ShareStrings		Angla
+set font size	ShareStrings		elektu tipargrandecon
+About HiShare	ShareStrings		Pri HiShare
+Open Logs Folder	ShareStrings		Malfermu la Protokol-dosierujon
+Connected	ShareStrings		Connected
+Unlimited	ShareStrings		Unlimited
+ (primary)	ShareStrings		 (primary)
+Transfers	ShareStrings		Transfers
+Chat With:	ShareStrings		Babilu Kun:
+Attempting auto-reconnect.	ShareStrings		Provas rekonekti aŭtomate.
+Connect	ShareStrings		Connect
+Customâ¦	ShareStrings		Customâ¦
+\"I'm behind a firewall\" was switched off automatically: you are reachable from the internet, so others can download from you directly.	ShareStrings		"I'm behind a firewall" was switched off automatically: you are reachable from the internet, so others can download from you directly.
+Font set to	ShareStrings		Font set to
+<name>	ShareStrings		<nomo>
+AutoPriv pattern removed.	ShareStrings		AutoPriv-filtro forigita.
+Max upload rate is	ShareStrings		Max upload rate is
+Can't download files from 	ShareStrings		Ne eblas elŝuti dosierojn de 
+Data Compression	ShareStrings		Data Compression
+Hide my own messages echoed back by servers	ShareStrings		Hide my own messages echoed back by servers

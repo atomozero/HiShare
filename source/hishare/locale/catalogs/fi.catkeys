@@ -1,301 +1,412 @@
-1	Finnish	application/x-vnd.HiShare	2764403860
-Auto-away tag set to: 	ShareStrings		Auto poissa -tagi on nyt: 
-Server uptime	ShareStrings		Palvelimen ylhäälläoloaika
-Color prefs by	ShareStrings		Väri asetukset teki
- is now 	ShareStrings		 on nyt 
-Language %s selected.  Change will take effect after you restart HiShare.	ShareStrings		Kieleksi on valittu %s.  Muutos tapahtuu kun käynnistät HiSharen uudelleen.
+1	Finnish	application/x-vnd.HiShare	4117287388
+HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Käyttäjän Banni aika
+%s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
 Can't download from user 	ShareStrings		Ei voida ladata käyttäjältä 
-Scrolled Text Background	ShareStrings		Rullatun Tekstin Tausta
 toggle custom coloring	ShareStrings		määrittele muutetut värit
-Bulgarian	ShareStrings		Bulgaria
-remove an alias	ShareStrings		poista alias
-Esperanto	ShareStrings		Esperanto
 Finnish	ShareStrings		Suomi
-File Size	ShareStrings		Tiedoston Koko
 Server memory usage	ShareStrings		Palvelimen muistin käyttö
 Restart Transfer	ShareStrings		Jatka Siirtoa
-Revert	ShareStrings		Palauta
 Romanian	ShareStrings		Romania
 Warning Messages	ShareStrings		Varoitus Viestit
 synonym for /action	ShareStrings		synonyymi komennolle /action
 Your name has been changed to 	ShareStrings		Nimesi on muutettu muotoon 
-Auto Away	ShareStrings		Auto Poissa
-Disabled	ShareStrings		Poissa käytöstä
+Transfers & sharing	ShareStrings		Transfers & sharing
 <name or session id> <text>	ShareStrings		<nimi tai sessio id> <teksti>
-An Error Occurred.	ShareStrings		Tapahtui Virhe.
-Switch to Page	ShareStrings		Siirry Sivulle
-Connecting to server...	ShareStrings		Yhdistetään palvelimeen...
-Connection established.	ShareStrings		Yhteys muodostettu.
 Server status requested.	ShareStrings		Palvelimen tilaraportti pyydetty.
-Clear Finished/Failed Transfers	ShareStrings		Tyhjennä Valmiit / Epäonnistuneet Siirrot
-bytes/second	ShareStrings		tavua/sekunti
-Results Per Page	ShareStrings		Tuloksia Per Sivu
 set custom window title	ShareStrings		aseta muutettu ikkunan otsikko
 Chinese (Simplified)	ShareStrings		Kiina (yksinkertaistettu)
-Unknown user 	ShareStrings		Tuntematon käyttäjä 
 Private Messages	ShareStrings		Yksityisviestit
-Ignore pattern set to: 	ShareStrings		Huomiotta jätetään: 
-Serbian	ShareStrings		Serbia
+Unknown user 	ShareStrings		Tuntematon käyttäjä 
 Open Shared Folder	ShareStrings		Avaa Jakokansio
-Open Downloads Folder	ShareStrings		Avaa Latauskansio
-set user status string	ShareStrings		aseta käyttäjä merkkijono
-Current /ignore pattern is: 	ShareStrings		Nykyinen /ignore asetus on: 
+The name other users see in chat and file listings.	ShareStrings		The name other users see in chat and file listings.
 Error, couldn't create connect thread! (Try quitting HiShare, then Restarting Networking)	ShareStrings		Virhe, säiettä ei voitu yhdistää! (Kokeile sammuttaa HiShare ja käynnistää Networking uudelleen)
+Not connected	ShareStrings		Not connected
 Max Simultaneous Uploads	ShareStrings		Max Yhtäaikaiset Lähetykset
-Dutch	ShareStrings		Hollanti
 Hours	ShareStrings		Tuntia
-Name	ShareStrings		Nimi
-ping other clients	ShareStrings		pingaa muita yhteysohjelmia
 away	ShareStrings		away
-Queued (Remote machine too busy)	ShareStrings		Jonossa (Etäkone kiireinen)
-Max Simultaneous Downloads	ShareStrings		Max Yhtäaikaiset Lataukset
+ping other clients	ShareStrings		pingaa muita yhteysohjelmia
 Rcvd: 	ShareStrings		Vastaanotettu: 
-Removing %lu upload bans	ShareStrings		Poistetaan %lu lähetys bannia
-User Events	ShareStrings		Käyttäjä Tapahtumat
-stop the current query	ShareStrings		pysäytä nykyinen haku
 [serverName]	ShareStrings		[palvelinnimi]
+User Events	ShareStrings		Käyttäjä Tapahtumat
+Refused to send files without encryption to 	ShareStrings		Refused to send files without encryption to 
 Open Folder	ShareStrings		Avaa Hakemisto
-File download session to 	ShareStrings		Tiedoston latauksen hyväksymissessio 
-, because both of us are behind firewalls.	ShareStrings		, koska molemmat ovat palomuurin takana.
 Queued (Local machine too busy)	ShareStrings		Jonossa (Paikalliskone kiireinen)
-Connect to 	ShareStrings		Yhdistä kohteeseen 
-Logging Enabled	ShareStrings		Logi Päällä
-font size in points	ShareStrings		fontin koko pisteinä
-Connecting...	ShareStrings		Yhdistetään...
+, because both of us are behind firewalls.	ShareStrings		, koska molemmat ovat palomuurin takana.
+File download session to 	ShareStrings		Tiedoston latauksen hyväksymissessio 
+Connections	ShareStrings		Connections
 Force away state	ShareStrings		Pakota poissa tila
- - Connected to 	ShareStrings		 - Yhdistetty kohteeseen 
-send a private message	ShareStrings		lähetä yksityisviesti
-Paused Upload Progress	ShareStrings		Pysäytetyn Lähetyksen Edistyminen
-Watch pattern set to: 	ShareStrings		Tarkkailulistalla ovat: 
-Your status has been changed to: 	ShareStrings		Tilaksesi on muutettu: 
+Not reachable (behind NAT)	ShareStrings		Not reachable (behind NAT)
 Couldn't start file-sharing server thread!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Tiedostonjaon palvelinsäiettä ei voitu käynnistää!  (Yritä käynnistää Networking uudelleen ja sitten uudelleenkäynnistää HiShare)
-Beep When Mentioned	ShareStrings		Äänimerkki Mainittaessa
-French	ShareStrings		Ranska
-Move to Bottom	ShareStrings		Siirrä Alimmaksi
-clear startup commands	ShareStrings		tyhjennä aloituskomento
+Your status has been changed to: 	ShareStrings		Tilaksesi on muutettu: 
+Reachability unknown	ShareStrings		Reachability unknown
+Finished downloads, private messages and name mentions.	ShareStrings		Finished downloads, private messages and name mentions.
+Test external reachability	ShareStrings		Test external reachability
 Forever	ShareStrings		Pysyvästi
-, message \"	ShareStrings		, viesti "
 Portuguese	ShareStrings		Portugali
-User at IP %s banned for	ShareStrings		Käyttäjä IP:llä %s bannattu ajaksi
+, message \"	ShareStrings		, viesti "
 change your user name	ShareStrings		vaihda käyttäjänimesi
-[queryString]	ShareStrings		[haku merkkijono]
 Max Simultaneous Downloads Per User	ShareStrings		Max Yhtäaikaista Latausta Per Käyttäjä
-Error starting download--no accept port!	ShareStrings		Virhe latauksen alussa--ei hyväksyttyä porttia!
+Network	ShareStrings		Network
+part of the file, from 	ShareStrings		part of the file, from 
 Timestamps	ShareStrings		Aikaleimat
-Sent: 	ShareStrings		Lähetetty: 
-set command for when transfers cease	ShareStrings		aseta komento kun siirto lakkaa
-Stopped Query	ShareStrings		Haku Pysäytetty
-Error writing to file 	ShareStrings		Virhe tiedostoon kirjoitettaessa 
+Error starting download--no accept port!	ShareStrings		Virhe latauksen alussa--ei hyväksyttyä porttia!
 Current /watch pattern is: 	ShareStrings		Nykyinen /watch asetus on: 
+Error writing to file 	ShareStrings		Virhe tiedostoon kirjoitettaessa 
+Stopped Query	ShareStrings		Haku Pysäytetty
 Selection	ShareStrings		Valinta
 Stop Query	ShareStrings		Pysäytä Haku
 Error starting delayed connect--no transceiver thread!	ShareStrings		Virhe aloitettaessa viivästettyä yhteyttä--ei vastaanotto säiettä!
-Shortest Uploads First	ShareStrings		Lyhin Lähetys Ensin
-Banned	ShareStrings		Bannattu
+Added one item to your shared folder.	ShareStrings		Added one item to your shared folder.
 Unknown	ShareStrings		Tuntematon
-change the auto-away tag	ShareStrings		muuta auto poissa -tagi
-Korean	ShareStrings		Korea
-create an alias	ShareStrings		luo alias
-Name Said	ShareStrings		Nimi Sanottu
-There are %i transfers in progress, are you sure you want to quit?	ShareStrings		Sinulla on %i siirtoa meneillään, haluatko varmasti lopettaa?
+Shortest Uploads First	ShareStrings		Lyhin Lähetys Ensin
+OK	ShareStrings		OK
+%lu files shared	ShareStrings		%lu files shared
 Query:	ShareStrings		Haku:
-Move to Top	ShareStrings		Siirrä Ylimmäksi
 Error starting delayed connect!	ShareStrings		Virhe aloitettaessa viivästettyä yhteyttä!
-Log	ShareStrings		Logi
+Move to Top	ShareStrings		Siirrä Ylimmäksi
 Local Nick	ShareStrings		Paikallinen Nick
-Modification Time	ShareStrings		Muutosaika
-Retain File Paths	ShareStrings		Säilytä Tiedostopolut
-add startup command	ShareStrings		lisää aloituskomento
-Download Selected Files	ShareStrings		Lataa Valitut Tiedostot
-show some miscellaneous info	ShareStrings		näytä sekalaista tietoa
-Removed server: %s	ShareStrings		Poistettu palvelin: %s
 false	ShareStrings		epätosi
 Recorded startup command: 	ShareStrings		Nauhoitettu aloituskomento: 
-Preparing to Download	ShareStrings		Valmistellaan Latausta
+You received a private message in HiShare.	ShareStrings		You received a private message in HiShare.
+Maximum	ShareStrings		Maximum
  - (%lu-%lu) of %lu results shown (	ShareStrings		 - (%lu-%lu)  %lu tuloksesta näkyvissä (
-Couldn't start ShareFileTransfer session to serve remote transfer request!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		ShareFileTransfer-sessiopalvelua ei voitu aloittaa etäsiirtopyyntöä varten!  (Yritä käynnistää Networking uudelleen ja sitten uudelleenkäynnistää HiShare)
-Couldn't connect	ShareStrings		Yhdistäminen epäonnistui
 /sec, 	ShareStrings		/sec, 
-Choose Colors	ShareStrings		Valitse Värit
+Couldn't start ShareFileTransfer session to serve remote transfer request!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		ShareFileTransfer-sessiopalvelua ei voitu aloittaa etäsiirtopyyntöä varten!  (Yritä käynnistää Networking uudelleen ja sitten uudelleenkäynnistää HiShare)
 command	ShareStrings		komento
-AutoPriv pattern set to: 	ShareStrings		AutoPriv asetettu muotoon: 
+Choose Colors	ShareStrings		Valitse Värit
 Anonymous	ShareStrings		Nimetön
-Available irc-style commands:	ShareStrings		Käytettävissä olevat irc-tyylin komennot:
-User 	ShareStrings		Käyttäjä 
-Couldn't find font	ShareStrings		Fonttia ei löytynyt
-until	ShareStrings		asti
+AutoPriv pattern set to: 	ShareStrings		AutoPriv asetettu muotoon: 
 <action>	ShareStrings		<toiminta>
-Load	ShareStrings		Lataa
-Server version	ShareStrings		Palvelimen versio
+Couldn't find font	ShareStrings		Fonttia ei löytynyt
+Remember original file paths	ShareStrings		Remember original file paths
+Added %ld items to your shared folder.	ShareStrings		Added %ld items to your shared folder.
 Changed Query to	ShareStrings		Haku Muutettu
 Move Up	ShareStrings		Siirrä Ylös
-Set max download rate (per transfer)	ShareStrings		Aseta max latausvauhti (per siirto)
-Full User Queries	ShareStrings		Täysi Käyttäjä Haku
-URL	ShareStrings		URL
+Connected to %lu servers	ShareStrings		Connected to %lu servers
 Auto-reconnect sequence terminated.	ShareStrings		Automaattinen uudelleenyhdistäminen lopetettu.
+URL	ShareStrings		URL
+None	ShareStrings		None
 Text Background	ShareStrings		Tekstin Tausta
-Client	ShareStrings		Client
+Connect on startup	ShareStrings		Connect on startup
  (a.k.a. 	ShareStrings		 (eli 
 tag	ShareStrings		tagi
 Watch	ShareStrings		Tarkkaile
 Removed alias	ShareStrings		Poistettu alias
-Private	ShareStrings		Yksityinen
-Restore Preset	ShareStrings		Palauta Määrittelyt
+Profile	ShareStrings		Profile
+PRIVACY & ACCOUNT	ShareStrings		PRIVACY & ACCOUNT
+Remove	ShareStrings		Remove
 You are no longer connected to the MUSCLE server.	ShareStrings		Et ole enää yhteydessä MUSCLE-palvelimeen.
-Remove Selected	ShareStrings		Poista Valittu
-Halt Transfer	ShareStrings		Pysäytä Siirto
 Path	ShareStrings		Polku
-Language	ShareStrings		Kieli
-Set alias	ShareStrings		Aseta alias
-User Name:	ShareStrings		Käyttäjänimi:
 disconnect from the server	ShareStrings		katkaise yhteys palvelimeen
-%.1fMB used (%.1fMB available)	ShareStrings		%.1fMB käytetty (%.1fMB saatavilla)
-Italian	ShareStrings		Italia
-show this help text	ShareStrings		näytä tämä ohje
-[font name]	ShareStrings		[fontin nimi]
 HiShare is listening on port %u.  Select Connect from the File menu to begin!	ShareStrings		HiShare kuuntelee porttia %u.  Valitse Yhdistä Tiedosto-valikosta aloittaaksesi!
-Connect to server	ShareStrings		Yhdistä palvelimelle
+[font name]	ShareStrings		[fontin nimi]
+Connect to additional server	ShareStrings		Connect to additional server
 HiShare v%s is now available for download.  You can upgrade at %s	ShareStrings		HiShare v%s on nyt ladattavissa.  Voit päivittää osoitteessa %s
-Russian	ShareStrings		Venäjä
-Ping	ShareStrings		Ping
+Test now	ShareStrings		Test now
 Error	ShareStrings		Virhe
-Files	ShareStrings		Tiedostoja
 quit HiShare	ShareStrings		lopeta HiShare
-Default	ShareStrings		Oletus
+Files	ShareStrings		Tiedostoja
 Text	ShareStrings		Teksti
+Default	ShareStrings		Oletus
 Preparing to Upload	ShareStrings		Valmistellaan Lähetystä
-Settings	ShareStrings		Asetukset
 Font reset to default	ShareStrings		Fontti palautettu oletusasetuksiin
-shell command	ShareStrings		shell-komento
-Awaiting callback...	ShareStrings		Odotetaan vastausta...
+Log chat to a file	ShareStrings		Log chat to a file
 I'm Firewalled	ShareStrings		Käytän Palomuuria
-Error, unknown command	ShareStrings		Virhe, tuntematon komento
-Added server: %s	ShareStrings		Lisätty palvelin: %s
-Clear Chat Log	ShareStrings		Tyhjennä Keskustelu Logi
 Kind	ShareStrings		Tyyppi
 Download complete	ShareStrings		Lataus valmis
-Display	ShareStrings		Näytä
 User #	ShareStrings		Käyttäjä #
-Font size reset to default	ShareStrings		Fontin koko palautettu oletusarvoon
-Turkish	ShareStrings		Turkki
+Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned in HiShare chat.
+Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		Toiminta
- failed to initialize!	ShareStrings		 alustus epäonnistui!
 Startup commands cleared.	ShareStrings		Aloituskomennot tyhjennetty.
-Max Simultaneous Uploads Per User	ShareStrings		Max Yhtäaikaista Lähetystä Per Käyttäjä
-Error, no user specified!	ShareStrings		Virhe, käyttäjää ei määritelty!
-Server status:	ShareStrings		Palvelimen tilaraportti:
 Transferred this session:  %s down, %s up.	ShareStrings		Siirretty tässä sessiossa:  %s sisään, %s ulos.
 set font	ShareStrings		aseta fontti
-ID	ShareStrings		ID
-Couldn't find 'shared' subdirectory, file sharing disabled!	ShareStrings		'shared' alihakemistoa ei löytynyt, tiedostonjako poistettu käytöstä!
+Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
 specify AutoPriv users	ShareStrings		määrittele AutoPriv käyttäjät
 idle command set to	ShareStrings		idle-komento asetettu muotoon
-Local session root	ShareStrings		Paikallinen sessio juuri
 System Uptime	ShareStrings		Järjestelmän ylhäälläoloaika
-by	ShareStrings		teki
 Unknown data format!	ShareStrings		Tuntematon data muoto!
-Request server status	ShareStrings		Pyydä palvelimen tilaraporttia
 Open Private Chat Window	ShareStrings		Avaa Yksityisviestit Ikkuna
 Ping returned in %Li milliseconds	ShareStrings		Ping palasi %Li millisekunnissa
 Limit Bandwidth	ShareStrings		Rajoita Kaista
-minutes	ShareStrings		minuuttia
-Will attempt auto-reconnect in %lu minutes.	ShareStrings		Automaattista uudelleenyhdistämistä yritetään %lu minuutin kuluttua.
-Status	ShareStrings		Tila
+Query results per page:	ShareStrings		Query results per page:
+When off, windows follow the Haiku system theme. Picking a colour turns this back on.	ShareStrings		When off, windows follow the Haiku system theme. Picking a colour turns this back on.
  - %lu results shown (	ShareStrings		 - %lu tulosta näytetään (
-Server:	ShareStrings		Palvelin:
 clear the chat log	ShareStrings		tyhjennä keskustelulogi
-Max download rate is	ShareStrings		Max latausvauhti on
- is downloading 	ShareStrings		 lataa 
 Ignore pattern removed.	ShareStrings		Huomiotta jätetään asetus poistettu.
-to	ShareStrings		kohteelle
+ is downloading 	ShareStrings		 lataa 
+Max download rate is	ShareStrings		Max latausvauhti on
+Reachability not tested yet.	ShareStrings		Reachability not tested yet.
 Open File	ShareStrings		Avaa Tedosto
 Medium	ShareStrings		Keskisuuri
- is now connected.	ShareStrings		 on nyt yhdistetty.
-\" not sent.	ShareStrings		" ei ole lähetetty.
 Logging Disabled	ShareStrings		Logi Pois Päältä
-Download Progress	ShareStrings		Latauksen Edistyminen
-File download accept session for 	ShareStrings		Tiedoston latauksen hyväksymissessio kohteelle
-No Limit	ShareStrings		Ei Rajoitusta
 System	ShareStrings		Järjestelmä
-execute shell command	ShareStrings		suorita shell-komento
+Putting the parts together	ShareStrings		Putting the parts together
 Set max upload rate (per transfer)	ShareStrings		Aseta max lähetysvauhti (per siirto)
+Those items are already in your shared folder.	ShareStrings		Those items are already in your shared folder.
 Move Down	ShareStrings		Siirrä Alas
 Error sharing screenshot	ShareStrings		Virhe jaettaessa ruudunkaappausta
-Login on Startup	ShareStrings		Kirjaudu Käynnistyksessä
 Warning	ShareStrings		Varoitus
 weeks	ShareStrings		viikkoa
-Type /help for a list of available commands.	ShareStrings		Kirjoita /help saadaksesi komentolistan.
-Low	ShareStrings		Pieni
-remove all upload bans	ShareStrings		poista kaikki lähetys bannit
-, no connection information available.	ShareStrings		, yhteystietoa ei ole saatavilla.
-Sent ping request to: 	ShareStrings		Lähetään ping käyttäjälle: 
-Upload Progress	ShareStrings		Lähetyksen Edistyminen
+Max simultaneous downloads:	ShareStrings		Max simultaneous downloads:
+Reachable: %s:%ld is open to the internet.	ShareStrings		Reachable: %s:%ld is open to the internet.
+Show desktop notifications	ShareStrings		Show desktop notifications
 Error Messages	ShareStrings		Virhe Viestit
-Quit	ShareStrings		Lopeta
+Upload Progress	ShareStrings		Lähetyksen Edistyminen
 specify users to watch	ShareStrings		määrittele käyttäjä tarkkailtavaksi
  has finished downloading 	ShareStrings		 on lopettanut latauksen 
 Started Query	ShareStrings		Haku Aloitettu
-High	ShareStrings		Suuri
-Hungarian	ShareStrings		Unkari
+Open the router port automatically (UPnP / NAT-PMP / PCP)	ShareStrings		Open the router port automatically (UPnP / NAT-PMP / PCP)
 Watch pattern removed.	ShareStrings		Tarkkailulista poistettu.
+Data compression:	ShareStrings		Data compression:
 Japanese	ShareStrings		Japani
 Examining Files...	ShareStrings		Tutkitaan Tiedostoja...
 Save Preset	ShareStrings		Tallenna Määrittelyt
-Query Changes	ShareStrings		Hae Muutoksia
-Don't Quit	ShareStrings		Älä Lopeta
 specify users to ignore	ShareStrings		määrittele käyttäjät joita ei huomioida
 Connection to server failed.	ShareStrings		Yhteys palvelimeen epäonnistui.
+Auto-detect my connection speed	ShareStrings		Auto-detect my connection speed
 Executing shell command	ShareStrings		Suoritetaan shell-komento
-Attributes	ShareStrings		Attribuutit
-Swedish	ShareStrings		Ruotsi
 AutoClear Finished Downloads	ShareStrings		Tyhjennä Valmiit Lataukset Automaattisesti
-Chat	ShareStrings		Keskustelu
-Border Areas	ShareStrings		Reuna-alueet
+Interface	ShareStrings		Interface
 is now sharing a screenshot	ShareStrings		jakaa nyt ruudunkaappauksen
 (Sharing %i files)	ShareStrings		(Jaossa %i tiedostoa)
-Font size set to:	ShareStrings		Fontin kooksi asetettu:
-connect to a server	ShareStrings		yhdistä palvelimeen
-German	ShareStrings		Saksa
 true	ShareStrings		tosi
-Remote Nick	ShareStrings		Etä Nick
- - Connecting to 	ShareStrings		 - Yhdistetään kohteeseen 
+Auto-update the server list	ShareStrings		Auto-update the server list
 from	ShareStrings		kohteesta
 start a new query	ShareStrings		aloita uusi haku
-HiShare Private Chat Window	ShareStrings		HiSharen Yksityisviestit Ikkuna
+Automatic port forwarding skipped: no local port is available for incoming transfers.	ShareStrings		Automatic port forwarding skipped: no local port is available for incoming transfers.
+Not reachable from the internet (NAT). Public IP %s.	ShareStrings		Not reachable from the internet (NAT). Public IP %s.
 Info Messages	ShareStrings		Info Viestit
-Custom window title is now	ShareStrings		Muutettu Ikkunan otsikko on nyt
+Never	ShareStrings		Never
  has disconnected.	ShareStrings		 on katkaissut yhteyden.
+Custom window title is now	ShareStrings		Muutettu Ikkunan otsikko on nyt
 Upload Bandwidth	ShareStrings		Lähetyskaista
-AutoUpdate Server List	ShareStrings		Päivitä Palvelinlista Automaattisesti
 do something	ShareStrings		tee jotain
-English	ShareStrings		Englanti
-Disconnect	ShareStrings		Katkaise yhteys
+Set your status	ShareStrings		Set your status
 days	ShareStrings		päivää
-set font size	ShareStrings		aseta fontin koko
-Open Logs Folder	ShareStrings		Avaa Logi Kansio
-About HiShare	ShareStrings		Tietoja HiSharesta
 Uploads	ShareStrings		Lähetykset
  is now known as 	ShareStrings		 on nyt nimeltään 
 Spanish	ShareStrings		Espanja
+Could not start the reachability test.	ShareStrings		Could not start the reachability test.
 Download aborted	ShareStrings		Lataus peruutettu
-Attempting auto-reconnect.	ShareStrings		Yritetään automaattista uudelleenyhdistämistä.
-Chat With:	ShareStrings		Keskustele seuraavien henkilöiden kanssa:
-Font set to	ShareStrings		Fontiksi asetettu
+There is already a connection to that server.	ShareStrings		There is already a connection to that server.
 File Sharing Enabled	ShareStrings		Tiedostonjako Päällä
-<name>	ShareStrings		<nimi>
-AutoPriv pattern removed.	ShareStrings		AutoPriv asetus poistettu.
 <names or session ids>	ShareStrings		<nimet or sessio id:t>
 Current /autopriv pattern is: 	ShareStrings		Nykyinen /autopriv asetus on: 
-Max upload rate is	ShareStrings		Max lähetysvauhti on
-[name and value]	ShareStrings		[nimi ja arvo]
+The unfinished download has changed on the disk, please start it again: 	ShareStrings		The unfinished download has changed on the disk, please start it again: 
 Reset Layout	ShareStrings		Palauta Asettelu
+[name and value]	ShareStrings		[nimi ja arvo]
 Norwegian	ShareStrings		Norja
-Data Compression	ShareStrings		Datan Pakkaus
 No target user specified in /msg	ShareStrings		Kohdekäyttäjää ei ole määritetty komennolle /msg
-Can't download files from 	ShareStrings		Ei voida ladata tiedostoja käyttäjältä 
-logged in for	ShareStrings		kirjautuneenaoloaika
+\"I'm behind a firewall\" was switched on again: the router doesn't forward the port anymore, so direct downloads may not work.	ShareStrings		"I'm behind a firewall" was switched on again: the router doesn't forward the port anymore, so direct downloads may not work.
 <unknown type>	ShareStrings		<tuntematon tyyppi>
-Start Query	ShareStrings		Aloita Haku
+logged in for	ShareStrings		kirjautuneenaoloaika
+Coloursâ¦	ShareStrings		Coloursâ¦
 File	ShareStrings		Tiedosto
+Start Query	ShareStrings		Aloita Haku
 share screenshot	ShareStrings		jaa ruudunkaappaus
+No transfers	ShareStrings		No transfers
+Auto-away tag set to: 	ShareStrings		Auto poissa -tagi on nyt: 
+Your name:	ShareStrings		Your name:
+Server uptime	ShareStrings		Palvelimen ylhäälläoloaika
+Download large files from several users at once	ShareStrings		Download large files from several users at once
+Color prefs by	ShareStrings		Väri asetukset teki
+ is now 	ShareStrings		 on nyt 
+Language %s selected.  Change will take effect after you restart HiShare.	ShareStrings		Kieleksi on valittu %s.  Muutos tapahtuu kun käynnistät HiSharen uudelleen.
+Close	ShareStrings		Close
+Scrolled Text Background	ShareStrings		Rullatun Tekstin Tausta
+Bulgarian	ShareStrings		Bulgaria
+remove an alias	ShareStrings		poista alias
+Esperanto	ShareStrings		Esperanto
+File Size	ShareStrings		Tiedoston Koko
+ because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
+Revert	ShareStrings		Palauta
+Auto Away	ShareStrings		Auto Poissa
+Network & reachability	ShareStrings		Network & reachability
+Disabled	ShareStrings		Poissa käytöstä
+No information about 	ShareStrings		No information about 
+Switch to Page	ShareStrings		Siirry Sivulle
+An Error Occurred.	ShareStrings		Tapahtui Virhe.
+Connecting to server...	ShareStrings		Yhdistetään palvelimeen...
+Connection established.	ShareStrings		Yhteys muodostettu.
+Clear Finished/Failed Transfers	ShareStrings		Tyhjennä Valmiit / Epäonnistuneet Siirrot
+bytes/second	ShareStrings		tavua/sekunti
+Couldn't start the automatic port forwarding.	ShareStrings		Couldn't start the automatic port forwarding.
+Not enough disk space for 	ShareStrings		Not enough disk space for 
+Results Per Page	ShareStrings		Tuloksia Per Sivu
+  - offline	ShareStrings		  - offline
+Ignore pattern set to: 	ShareStrings		Huomiotta jätetään: 
+Serbian	ShareStrings		Serbia
+Open Downloads Folder	ShareStrings		Avaa Latauskansio
+Current /ignore pattern is: 	ShareStrings		Nykyinen /ignore asetus on: 
+set user status string	ShareStrings		aseta käyttäjä merkkijono
+Dutch	ShareStrings		Hollanti
+Name	ShareStrings		Nimi
+Queued (Remote machine too busy)	ShareStrings		Jonossa (Etäkone kiireinen)
+Max Simultaneous Downloads	ShareStrings		Max Yhtäaikaiset Lataukset
+Removing %lu upload bans	ShareStrings		Poistetaan %lu lähetys bannia
+stop the current query	ShareStrings		pysäytä nykyinen haku
+Connect to 	ShareStrings		Yhdistä kohteeseen 
+Logging Enabled	ShareStrings		Logi Päällä
+Download stopped, the encryption key is not the one that belongs to 	ShareStrings		Download stopped, the encryption key is not the one that belongs to 
+Show full user queries	ShareStrings		Show full user queries
+Connecting...	ShareStrings		Yhdistetään...
+font size in points	ShareStrings		fontin koko pisteinä
+send a private message	ShareStrings		lähetä yksityisviesti
+ - Connected to 	ShareStrings		 - Yhdistetty kohteeseen 
+Paused Upload Progress	ShareStrings		Pysäytetyn Lähetyksen Edistyminen
+Max downloads per user:	ShareStrings		Max downloads per user:
+Watch pattern set to: 	ShareStrings		Tarkkailulistalla ovat: 
+You were mentioned	ShareStrings		You were mentioned
+I'm behind a firewall	ShareStrings		I'm behind a firewall
+Beep When Mentioned	ShareStrings		Äänimerkki Mainittaessa
+French	ShareStrings		Ranska
+Move to Bottom	ShareStrings		Siirrä Alimmaksi
+HiShare Chat	ShareStrings		HiShare Chat
+clear startup commands	ShareStrings		tyhjennä aloituskomento
+User at IP %s banned for	ShareStrings		Käyttäjä IP:llä %s bannattu ajaksi
+[queryString]	ShareStrings		[haku merkkijono]
+Connectingâ¦	ShareStrings		Connectingâ¦
+Sent: 	ShareStrings		Lähetetty: 
+set command for when transfers cease	ShareStrings		aseta komento kun siirto lakkaa
+Banned	ShareStrings		Bannattu
+change the auto-away tag	ShareStrings		muuta auto poissa -tagi
+Korean	ShareStrings		Korea
+create an alias	ShareStrings		luo alias
+There are %i transfers in progress, are you sure you want to quit?	ShareStrings		Sinulla on %i siirtoa meneillään, haluatko varmasti lopettaa?
+Name Said	ShareStrings		Nimi Sanottu
+Log	ShareStrings		Logi
+Use custom colours	ShareStrings		Use custom colours
+Modification Time	ShareStrings		Muutosaika
+add startup command	ShareStrings		lisää aloituskomento
+Retain File Paths	ShareStrings		Säilytä Tiedostopolut
+Your presence line, e.g. \"here\" or \"away\". Press Enter to apply.	ShareStrings		Your presence line, e.g. "here" or "away". Press Enter to apply.
+Download Selected Files	ShareStrings		Lataa Valitut Tiedostot
+show some miscellaneous info	ShareStrings		näytä sekalaista tietoa
+Removed server: %s	ShareStrings		Poistettu palvelin: %s
+Connect to all known servers	ShareStrings		Connect to all known servers
+Preparing to Download	ShareStrings		Valmistellaan Latausta
+%lu file shared	ShareStrings		%lu file shared
+Couldn't connect	ShareStrings		Yhdistäminen epäonnistui
+Cancel	ShareStrings		Cancel
+Available irc-style commands:	ShareStrings		Käytettävissä olevat irc-tyylin komennot:
+User 	ShareStrings		Käyttäjä 
+IDENTITY ON THE SERVER	ShareStrings		IDENTITY ON THE SERVER
+until	ShareStrings		asti
+Testing whether you are reachable from the internet...	ShareStrings		Testing whether you are reachable from the internet...
+Load	ShareStrings		Lataa
+Couldn't connect directly to 	ShareStrings		Couldn't connect directly to 
+Server version	ShareStrings		Palvelimen versio
+Set max download rate (per transfer)	ShareStrings		Aseta max latausvauhti (per siirto)
+Full User Queries	ShareStrings		Täysi Käyttäjä Haku
+Makes you reachable from outside your home NAT without manual configuration.	ShareStrings		Makes you reachable from outside your home NAT without manual configuration.
+Client	ShareStrings		Client
+Restore Preset	ShareStrings		Palauta Määrittelyt
+Private	ShareStrings		Yksityinen
+Remove Selected	ShareStrings		Poista Valittu
+Halt Transfer	ShareStrings		Pysäytä Siirto
+Auto-clear completed downloads	ShareStrings		Auto-clear completed downloads
+Language	ShareStrings		Kieli
+Set alias	ShareStrings		Aseta alias
+User Name:	ShareStrings		Käyttäjänimi:
+%.1fMB used (%.1fMB available)	ShareStrings		%.1fMB käytetty (%.1fMB saatavilla)
+Italian	ShareStrings		Italia
+show this help text	ShareStrings		näytä tämä ohje
+Connect to server	ShareStrings		Yhdistä palvelimelle
+Russian	ShareStrings		Venäjä
+The parts from different users didn't fit together, starting again: 	ShareStrings		The parts from different users didn't fit together, starting again: 
+  - connecting	ShareStrings		  - connecting
+Ping	ShareStrings		Ping
+Settings	ShareStrings		Asetukset
+Awaiting callback...	ShareStrings		Odotetaan vastausta...
+shell command	ShareStrings		shell-komento
+Offline	ShareStrings		Offline
+Error, unknown command	ShareStrings		Virhe, tuntematon komento
+Share files with others	ShareStrings		Share files with others
+Added server: %s	ShareStrings		Lisätty palvelin: %s
+Clear Chat Log	ShareStrings		Tyhjennä Keskustelu Logi
+Display	ShareStrings		Näytä
+Removed the connection to 	ShareStrings		Removed the connection to 
+Settingsâ¦	ShareStrings		Settingsâ¦
+Font size reset to default	ShareStrings		Fontin koko palautettu oletusarvoon
+Turkish	ShareStrings		Turkki
+ failed to initialize!	ShareStrings		 alustus epäonnistui!
+Max Simultaneous Uploads Per User	ShareStrings		Max Yhtäaikaista Lähetystä Per Käyttäjä
+Error, no user specified!	ShareStrings		Virhe, käyttäjää ei määritelty!
+Server status:	ShareStrings		Palvelimen tilaraportti:
+unknown	ShareStrings		unknown
+\"I'm behind a firewall\" was switched on automatically: you are not reachable from the internet. Users who are not behind a firewall can still download from you.	ShareStrings		"I'm behind a firewall" was switched on automatically: you are not reachable from the internet. Users who are not behind a firewall can still download from you.
+ID	ShareStrings		ID
+Couldn't find 'shared' subdirectory, file sharing disabled!	ShareStrings		'shared' alihakemistoa ei löytynyt, tiedostonjako poistettu käytöstä!
+Local session root	ShareStrings		Paikallinen sessio juuri
+by	ShareStrings		teki
+Request server status	ShareStrings		Pyydä palvelimen tilaraporttia
+Transfers between HiShare 1.3 or later are always encrypted; others cannot do it.	ShareStrings		Transfers between HiShare 1.3 or later are always encrypted; others cannot do it.
+Connected to %s	ShareStrings		Connected to %s
+minutes	ShareStrings		minuuttia
+Will attempt auto-reconnect in %lu minutes.	ShareStrings		Automaattista uudelleenyhdistämistä yritetään %lu minuutin kuluttua.
+Status	ShareStrings		Tila
+Connection limit reached (%d): %d more known server(s) were not connected.	ShareStrings		Connection limit reached (%d): %d more known server(s) were not connected.
+Server:	ShareStrings		Palvelin:
+Max uploads per user:	ShareStrings		Max uploads per user:
+to	ShareStrings		kohteelle
+, asking for a connection from the other side instead.	ShareStrings		, asking for a connection from the other side instead.
+HiShare: file information	ShareStrings		HiShare: file information
+ is now connected.	ShareStrings		 on nyt yhdistetty.
+\" not sent.	ShareStrings		" ei ole lähetetty.
+Download Progress	ShareStrings		Latauksen Edistyminen
+File download accept session for 	ShareStrings		Tiedoston latauksen hyväksymissessio kohteelle
+No Limit	ShareStrings		Ei Rajoitusta
+execute shell command	ShareStrings		suorita shell-komento
+(no server)	ShareStrings		(no server)
+Login on Startup	ShareStrings		Kirjaudu Käynnistyksessä
+encrypted	ShareStrings		encrypted
+Type /help for a list of available commands.	ShareStrings		Kirjoita /help saadaksesi komentolistan.
+Low	ShareStrings		Pieni
+Only allow encrypted transfers	ShareStrings		Only allow encrypted transfers
+remove all upload bans	ShareStrings		poista kaikki lähetys bannit
+Sent ping request to: 	ShareStrings		Lähetään ping käyttäjälle: 
+, no connection information available.	ShareStrings		, yhteystietoa ei ole saatavilla.
+Quit	ShareStrings		Lopeta
+Status:	ShareStrings		Status:
+High	ShareStrings		Suuri
+Hungarian	ShareStrings		Unkari
+Information	ShareStrings		Information
+Don't Quit	ShareStrings		Älä Lopeta
+Query Changes	ShareStrings		Hae Muutoksia
+Swedish	ShareStrings		Ruotsi
+Attributes	ShareStrings		Attribuutit
+Mark me away after:	ShareStrings		Mark me away after:
+Chat	ShareStrings		Keskustelu
+Border Areas	ShareStrings		Reuna-alueet
+Private message	ShareStrings		Private message
+Font size set to:	ShareStrings		Fontin kooksi asetettu:
+connect to a server	ShareStrings		yhdistä palvelimeen
+German	ShareStrings		Saksa
+Remote Nick	ShareStrings		Etä Nick
+ - Connecting to 	ShareStrings		 - Yhdistetään kohteeseen 
+HiShare Private Chat Window	ShareStrings		HiSharen Yksityisviestit Ikkuna
+AutoUpdate Server List	ShareStrings		Päivitä Palvelinlista Automaattisesti
+Reachable from the internet	ShareStrings		Reachable from the internet
+Disconnect	ShareStrings		Katkaise yhteys
+English	ShareStrings		Englanti
+set font size	ShareStrings		aseta fontin koko
+About HiShare	ShareStrings		Tietoja HiSharesta
+Open Logs Folder	ShareStrings		Avaa Logi Kansio
+Connected	ShareStrings		Connected
+Unlimited	ShareStrings		Unlimited
+ (primary)	ShareStrings		 (primary)
+Transfers	ShareStrings		Transfers
+Chat With:	ShareStrings		Keskustele seuraavien henkilöiden kanssa:
+Attempting auto-reconnect.	ShareStrings		Yritetään automaattista uudelleenyhdistämistä.
+Connect	ShareStrings		Connect
+Customâ¦	ShareStrings		Customâ¦
+\"I'm behind a firewall\" was switched off automatically: you are reachable from the internet, so others can download from you directly.	ShareStrings		"I'm behind a firewall" was switched off automatically: you are reachable from the internet, so others can download from you directly.
+Font set to	ShareStrings		Fontiksi asetettu
+<name>	ShareStrings		<nimi>
+AutoPriv pattern removed.	ShareStrings		AutoPriv asetus poistettu.
+Max upload rate is	ShareStrings		Max lähetysvauhti on
+Can't download files from 	ShareStrings		Ei voida ladata tiedostoja käyttäjältä 
+Data Compression	ShareStrings		Datan Pakkaus
+Hide my own messages echoed back by servers	ShareStrings		Hide my own messages echoed back by servers
