@@ -15,9 +15,14 @@
 #include <Locker.h>
 #include "BeShareNameSpace.h"
 
-// MUSCLE 6.11 auto-selects PODHashFunctor for POD key types like node_ref (via
-// AutoChooseHashFunctorHelper), so the old explicit HashFunctor<node_ref>
-// specialization is no longer needed -- the default POD hashing handles it.
+// node_ref has padding between its two fields.  By default MUSCLE hashes the raw bytes of
+// the key, and the padding holds garbage, so an entry wouldn't be found again.
+class NodeRefHashFunctor
+{
+public:
+   uint32 operator()(const node_ref & n) const {return muscle::CalculateHashCode((int64)n.node)+(uint32)n.device;}
+   bool AreKeysEqual(const node_ref & a, const node_ref & b) const {return (a == b);}
+};
 
 namespace beshare {
 
@@ -262,7 +267,7 @@ private:
    static int32 CheckBothThreadFunc(void * arg)    {((ShareNetClient*)arg)->ScanSharesThread(true,   true); return 0;}
 
    Hashtable<String, CountedEntryRef> _nameToEntry;
-   Hashtable<node_ref, entry_ref> _nodeToEntry;
+   Hashtable<node_ref, entry_ref, NodeRefHashFunctor> _nodeToEntry;
 
    class WatchedDirData 
    {
@@ -274,7 +279,7 @@ private:
       String _path;
    };
 
-   Hashtable<node_ref, WatchedDirData> _watchedDirs;
+   Hashtable<node_ref, WatchedDirData, NodeRefHashFunctor> _watchedDirs;
 
    BDirectory _shareDir;
 

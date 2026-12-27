@@ -160,7 +160,7 @@ void
 ShareNetClient ::
 UnwatchAllDirs()
 {
-   HashtableIterator<node_ref, WatchedDirData> iter = _watchedDirs.GetIterator();
+   HashtableIterator<node_ref, WatchedDirData, NodeRefHashFunctor> iter = _watchedDirs.GetIterator();
    const node_ref * next;
    while((next = iter.GetNextKey()) != NULL) (void) watch_node(next, B_STOP_WATCHING, this);
    _watchedDirs.Clear();
@@ -1452,7 +1452,7 @@ void ShareNetClient :: ScanSharesThread(bool checkRemoves, bool checkAdds)
    {
       NodeRemoveBatch(true);
       BAutolock a(_dirsLock);
-      HashtableIterator<node_ref, entry_ref> iter = _nodeToEntry.GetIterator();
+      HashtableIterator<node_ref, entry_ref, NodeRefHashFunctor> iter = _nodeToEntry.GetIterator();
       const node_ref * nextNode;
       entry_ref * nextEntry;
       while(((nextNode = iter.GetNextKey()) != NULL)&&((nextEntry = iter.GetNextValue()) != NULL))
