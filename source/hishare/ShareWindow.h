@@ -57,11 +57,14 @@ public:
 
    void SetConnectStatus(ServerConnection * conn, bool isConnecting, bool isConnected);
 
-   void PutUser(ServerConnection * conn, const char * sessionID, const char * userName, const char * hostName, int userPort, bool * isBot, uint64 installID, const char * client, bool * supportsPartialHash, const String * keyFingerprint = NULL, bool * supportsRanges = NULL);
+   void PutUser(ServerConnection * conn, const char * sessionID, const char * userName, const char * hostName, int userPort, bool * isBot, uint64 installID, const char * client, bool * supportsPartialHash, const String * keyFingerprint = NULL, bool * supportsRanges = NULL, bool * supportsFileMD5 = NULL);
+
+   // Starts another download that helps (forWhom) with a part of a file.  Returns NULL if that isn't possible now.
+   ShareFileTransfer * StartHelper(ShareFileTransfer * forWhom, const String & userKey, const BDirectory & dir, const char * fileName, const char * path, off_t start, off_t length);
    void RemoveUser(ServerConnection * conn, const char * sessionID);
    
    void PutResult(ServerConnection * conn, const char * sessionID, const char * fileName, bool isFirewalled, const MessageRef & fileInfo);
-   void DownloadAllResults();  // selects every current query result and starts downloading (scripting hook)
+   void DownloadAllResults(const char * optUserName = NULL);  // selects every current query result (of this user) and starts downloading (scripting hook)
    void RemoveResult(ServerConnection * conn, const char * sessionID, const char * fileName);
 
    void FileTransferConnected(ShareFileTransfer * who);
@@ -294,6 +297,7 @@ public:
       SHAREWINDOW_COMMAND_TOGGLE_CUSTOM_COLORS,
       SHAREWINDOW_COMMAND_RETRY_VIA_CONNECT_BACK,
       SHAREWINDOW_COMMAND_RETRY_IF_SENDER_IS_BACK,
+      SHAREWINDOW_COMMAND_TOGGLE_SEVERAL_SENDERS,
       SHAREWINDOW_COMMAND_CONNECT_ADDITIONAL_SERVER,
       SHAREWINDOW_COMMAND_REMOVE_CONNECTION,
       SHAREWINDOW_COMMAND_CONNECT_CONNECTION,
@@ -310,6 +314,8 @@ protected:
    virtual const char * GetLogFileNamePrefix() const {return "HiShare";}
 
 private:
+   bool CanDownloadFrom(const RemoteUserItem * user) const;
+   void FindHelpers(ShareFileTransfer * xfer, const RemoteFileItem * item, const BMessage & filelistMsg);
    status_t SetupNewDownload(const RemoteUserItem * user, ShareFileTransfer * xfer, bool forceRemoteIsFirewalled);
    uint32 ParseRemoteIP(const char * addr) const;
    void RestartDownloadsFor(const RemoteUserItem * user, const ShareFileTransfer * optOnlyThis = NULL);
@@ -410,6 +416,7 @@ private:
    BMenuItem * _autoClearCompletedDownloads;
    BMenuItem * _loginOnStartup;
    BMenuItem * _retainFilePaths;
+   BMenuItem * _severalSenders;
    BMenuItem * _autoUpdateServers;
  
    BMenu * _attribMenu;

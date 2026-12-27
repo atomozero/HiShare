@@ -67,10 +67,14 @@ void ShareApplication :: RefsReceived(BMessage * msg)
   
 void ShareApplication :: ReadyToRun()
 {
+   // Copies with a data directory of their own are independent of each other, so each has its own identity
+   const char * baseDirName = getenv("BESHARE_HOME");
+   if ((baseDirName)&&(baseDirName[0] == '\0')) baseDirName = NULL;
+
    // Find (or auto-generate) our install_id 
    uint64 installID = 0;
    BPath sPath;
-   if (find_directory(B_USER_SETTINGS_DIRECTORY, &sPath) == B_NO_ERROR)
+   if ((baseDirName ? sPath.SetTo(baseDirName) : find_directory(B_USER_SETTINGS_DIRECTORY, &sPath)) == B_NO_ERROR)
    {
       sPath.Append(BESHARE_USER_KEY_FILE_NAME);
       BEntry e(sPath.Path());
@@ -88,7 +92,7 @@ void ShareApplication :: ReadyToRun()
          srand(time(NULL));
          installID = (((uint64)(rand()*max32))<<32)|((uint64)(rand()*max32));
 #else
-         srand48(time(NULL));
+         srand48(time(NULL)^system_time());
          installID = (((uint64)(drand48()*max32))<<32)|((uint64)(drand48()*max32));
 #endif      
          BFile idFile(&e, B_WRITE_ONLY|B_CREATE_FILE);
@@ -101,8 +105,7 @@ void ShareApplication :: ReadyToRun()
    // Our key for encrypted transfers
    {
       BPath keyPath;
-      const char * baseDirName = getenv("BESHARE_HOME");
-      if ((((baseDirName)&&(baseDirName[0])) ? keyPath.SetTo(baseDirName) : find_directory(B_USER_SETTINGS_DIRECTORY, &keyPath)) == B_NO_ERROR)
+      if ((baseDirName ? keyPath.SetTo(baseDirName) : find_directory(B_USER_SETTINGS_DIRECTORY, &keyPath)) == B_NO_ERROR)
       {
          keyPath.Append(TRANSFER_KEY_FILE_NAME);
          (void) InitTransferKey(keyPath.Path());
@@ -245,7 +248,8 @@ void ShareApplication:: MessageReceived(BMessage * msg)
       case 'dnla':  // test hook: download every current query result
          if (_testHooks&&(_window)&&(_window->Lock()))
          {
-            _window->DownloadAllResults();
+            const char * from;   // optional
+            _window->DownloadAllResults((msg->FindString("from", &from) == B_NO_ERROR) ? from : NULL);
             _window->Unlock();
          }
       break;

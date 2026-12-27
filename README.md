@@ -129,9 +129,11 @@ connect-back mechanism.
   peer is reached via a server-mediated **connect-back** request. HiShare
   adds an automatic connect-back **fallback** when a peer advertises an
   address that turns out to be unreachable (CGNAT, broken port forwarding).
-* A **byte-range transfer extension** (`supports_ranges`) is negotiated per
-  peer — the protocol foundation for future multi-source (swarming)
-  downloads, with no regression for ordinary transfers.
+* **Downloading from several users at once** (swarming): if others have the same
+  file too, each of them sends a part of it. The MD5 of the whole file decides
+  whether it is the same one, and the complete file is verified in the end.
+  Byte ranges and MD5s are negotiated per peer (`supports_ranges`,
+  `supports_file_md5`), so everything else works as before with older versions.
 * **Encrypted transfers (TLS)**: every user has a key of his own, made when HiShare
   is started for the first time. Its fingerprint is published with the user's name
   (`tls_fingerprint` in the `beshare/name` node). A download from such a user is

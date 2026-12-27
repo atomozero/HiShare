@@ -36,6 +36,12 @@ namespace beshare {
 #define MAX_CHUNK_SIZE     ((size_t)(128*1024))
 #define MAX_PENDING_WRITES 16                   // don't take more data until the disk has kept up
 
+#define MAX_HELPERS        3                    // per file
+#define MIN_SEGMENT_SIZE   ((off_t)(1024*1024))
+#define MIN_HELP_SECONDS   10                   // don't bother others if we are done in less
+#define APPEND_SIZE        (1024*1024)
+#define SEGMENT_ATTRIBUTE  "hishare:segment"    // marks the file of a helper, that nobody needs after a crash
+
 #define OPTIONAL_REFRESH_INTERVAL 100000  // 100ms max update rate
 
 static rgb_color ModifyColor(rgb_color col, int delta)
@@ -162,6 +168,8 @@ public:
          const OffsetAndPath * nextValue = iter.GetNextValue();
 
          msg.AddString("files", next->Cstr());
+         _unchecked.AddTail(nextValue->_unchecked ? nextValue->_offset : (off_t)-1);
+         _wantMD5.AddTail(nextValue->_wantMD5);
 
          BDirectory dir(_dir);
          String path(nextValue->_path);
@@ -195,18 +203,28 @@ public:
       // file (aligned with "files"/"offsets") so the uploader can read them by index.
       bool anyBound = false;
       for (int i=0; i<numRefs; i++) if ((i < (int)_entryMaxBytes.GetNumItems())&&(_entryMaxBytes[i] >= 0)) { anyBound = true; break; }
+      bool anyUnchecked = false, anyMD5 = false;
       for (int i=0; i<numRefs; i++)
       {
+         if (_unchecked[i] >= 0) anyUnchecked = true;
+         if (_wantMD5[i]) anyMD5 = true;
+      }
+      for (int i=0; i<numRefs; i++)
+      {
+         if (anyUnchecked) msg.AddBool("unchecked", (_unchecked[i] >= 0));
+         if (anyMD5) msg.AddBool("wantmd5", _wantMD5[i]);
+
          // Add current file length and md5, if any
          off_t fileOffset = 0;  // i.e. autodetect file size for offset
          uint8 digest[MD5_DIGEST_SIZE];
          off_t retBytesHashed = 0;
-         (void) HashFileMD5(BEntry(&_entryRefs[i], true), fileOffset, _bytesFromBack, retBytesHashed, digest, _shutdownFlag);
+         if (_unchecked[i] >= 0) fileOffset = _unchecked[i];
+                            else (void) HashFileMD5(BEntry(&_entryRefs[i], true), fileOffset, _bytesFromBack, retBytesHashed, digest, _shutdownFlag);
          msg.AddInt64("offsets", fileOffset);
          msg.AddString("beshare:Path", _entryPaths[i]);
          if (_bytesFromBack > 0) msg.AddInt64("numbytes", retBytesHashed);
          if (anyBound) msg.AddInt64("maxbytes", (i < (int)_entryMaxBytes.GetNumItems()) ? _entryMaxBytes[i] : (off_t)-1);
-         msg.AddData("md5", B_RAW_TYPE, digest, (fileOffset > 0) ? sizeof(digest) : 1);
+         msg.AddData("md5", B_RAW_TYPE, digest, ((fileOffset > 0)&&(_unchecked[i] < 0)) ? sizeof(digest) : 1);
       }
       Reply();
    }
@@ -216,6 +234,8 @@ private:
    Hashtable<String, String> _partialNames;
    BDirectory _dir;
    off_t _bytesFromBack;
+   Queue<off_t> _unchecked;   // where to start, or -1 if we continue what we have
+   Queue<bool> _wantMD5;
 };
 
 
@@ -232,6 +252,8 @@ public:
          // Check to see if the requestor already has the beginning of this file
          // If he does, we can do the old auto-resume-download trick!
          off_t offset = 0LL;
+         bool unchecked;
+         if ((msg->FindBool("unchecked", i, &unchecked) == B_NO_ERROR)&&(unchecked)) continue;  // he only wants this part
          if ((msg->FindInt64("offsets", i, &offset) == B_NO_ERROR)&&(offset > 0))
          {
             off_t uploadOffset = 0LL;  // default to starting the upload at the beginning of the file
@@ -272,6 +294,36 @@ public:
    }
 };
 
+/* Background thread that calculates the MD5 of one whole file */
+class FileMD5Looper : public MD5Looper
+{
+public:
+   FileMD5Looper(const entry_ref & file) : _file(file) {/* empty */}
+
+   virtual void MessageReceived(BMessage *)
+   {
+      off_t len = 0, numHashed;
+      uint8 digest[MD5_DIGEST_SIZE];
+      if (HashFileMD5(BEntry(&_file, true), len, 0, numHashed, digest, _shutdownFlag) == B_NO_ERROR)
+      {
+         char buf[3];
+         for (size_t i=0; i<sizeof(digest); i++)
+         {
+            sprintf(buf, "%02x", digest[i]);
+            _md5 += buf;
+         }
+      }
+      Reply();
+   }
+
+   // Only to be called after we have replied.  Returns an empty string if it didn't work.
+   const String & GetMD5() const {return _md5;}
+
+private:
+   const entry_ref _file;
+   String _md5;
+};
+
 // A little paranoia, because of downloads that couldn't be resumed (TCP should handle this BUT...)
 static uint32 CalculateChecksum(const uint8 * data, size_t bufSize)
 {
@@ -294,9 +346,10 @@ public:
    {
       enum {OKAY, FILE_ERROR, BAD_CHECKSUM, UNKNOWN_FORMAT};
 
-      Result() : _isRead(false), _status(OKAY), _numBytes(0), _myChecksum(0), _hisChecksum(0) {/* empty */}
+      Result() : _isRead(false), _isAppend(false), _status(OKAY), _numBytes(0), _myChecksum(0), _hisChecksum(0) {/* empty */}
 
       bool _isRead;
+      bool _isAppend;
       int _status;
       ssize_t _numBytes;     // after reading, 0 means the end of the file
       MessageRef _msg;       // the message to send, after reading
@@ -309,6 +362,16 @@ public:
 
    // Writes the contents of (msg), a TRANSFER_COMMAND_FILE_DATA Message, to (file)
    status_t Write(BFile * file, const MessageRef & msg) {return AddJob(Job(file, msg, 0, 0));}
+
+   // Appends (numBytes) bytes of (from), from (offset) on, to (file)
+   status_t Append(BFile * file, const entry_ref & from, off_t offset, size_t numBytes)
+   {
+      Job job(file, MessageRef(), numBytes, 0);
+      job._isAppend = true;
+      job._from     = from;
+      job._offset   = offset;
+      return AddJob(job);
+   }
 
    status_t GetNextResult(Result & retResult)
    {
@@ -349,8 +412,9 @@ private:
       }
 
       Result result;
-      if (job._msg()) DoWrite(job, result);
-                 else DoRead(job, result);
+           if (job._isAppend) DoAppend(job, result);
+      else if (job._msg())    DoWrite(job, result);
+      else                    DoRead(job, result);
 
       BAutolock a(_queueLock);
       if (generation != _generation) return false;
@@ -363,13 +427,16 @@ private:
 
    struct Job
    {
-      Job() : _file(NULL), _maxBytes(0), _mungeMode(0) {/* empty */}
-      Job(BFile * file, const MessageRef & msg, size_t maxBytes, int32 mungeMode) : _file(file), _msg(msg), _maxBytes(maxBytes), _mungeMode(mungeMode) {/* empty */}
+      Job() : _file(NULL), _maxBytes(0), _mungeMode(0), _isAppend(false), _offset(0) {/* empty */}
+      Job(BFile * file, const MessageRef & msg, size_t maxBytes, int32 mungeMode) : _file(file), _msg(msg), _maxBytes(maxBytes), _mungeMode(mungeMode), _isAppend(false), _offset(0) {/* empty */}
 
       BFile * _file;
       MessageRef _msg;
       size_t _maxBytes;
       int32 _mungeMode;
+      bool _isAppend;
+      entry_ref _from;
+      off_t _offset;
    };
 
    status_t AddJob(const Job & job)
@@ -377,6 +444,23 @@ private:
       BAutolock a(_queueLock);
       if (_jobs.AddTail(job) != B_NO_ERROR) return B_NO_MEMORY;
       return PostMessage('work');
+   }
+
+   void DoAppend(const Job & job, Result & result)
+   {
+      result._isAppend = true;
+      result._status = Result::FILE_ERROR;
+
+      BFile from(&job._from, B_READ_ONLY);
+      uint8 * buf = new uint8[job._maxBytes];
+      if ((from.InitCheck() == B_NO_ERROR)&&
+          (from.ReadAt(job._offset, buf, job._maxBytes) == (ssize_t) job._maxBytes)&&
+          (job._file->Write(buf, job._maxBytes) == (ssize_t) job._maxBytes))
+      {
+         result._status   = Result::OKAY;
+         result._numBytes = job._maxBytes;
+      }
+      delete [] buf;
    }
 
    void DoRead(const Job & job, Result & result)
@@ -515,6 +599,16 @@ ShareFileTransfer(const BDirectory & fileDir, const char * localSessionID, uint6
    _partialHashSize(partialHashSize),
    _bandwidthLimit(bandwidthLimit),
    _lastRefreshTime(0),
+   _restartingForSegments(false),
+   _joining(false),
+   _rateOffset(0),
+   _rateSince(0),
+   _limitDivisor(1),
+   _isHelper(false),
+   _helperOf(NULL),
+   _segmentStart(0),
+   _segmentLength(0),
+   _closeAfterMD5(false),
    _banEndTime(0)
 {
    // Give the row a sensible height up front.  Update() recomputes it from the list's font,
@@ -536,9 +630,20 @@ ShareFileTransfer ::
       _diskLooper->Cancel();
       if (_diskLooper->Lock()) _diskLooper->Quit();
    }
+   StopHelpers();
+   if (_helperOf)
+   {
+      _currentFile.Unset();
+      _helperOf->HelperGone(this);
+   }
    ReleasePartialFiles();
 
    // Clean up any MD5 loopers still in progress
+   {
+      HashtableIterator<MD5Looper *, String> fileIter = _fileMD5Loopers.GetIterator();
+      MD5Looper * next;
+      while(fileIter.GetNextKey(next) == B_NO_ERROR) if (next->Lock()) next->Quit();
+   }
    HashtableIterator<MD5Looper *, bool> iter = _md5Loopers.GetIterator();
    MD5Looper * next;
    while(iter.GetNextKey(next) == B_NO_ERROR) if (next->Lock()) next->Quit();
@@ -554,6 +659,11 @@ void ShareFileTransfer :: SaveToArchive(BMessage & archive) const
 {
    archive.AddInt64("lastfilesize", _saveLastFileSize);
    archive.AddInt64("lastfilebytesdone", _saveLastFileBytesDone);
+   if (_joinedFile.HasChars())
+   {
+      archive.AddString("joinedfile", _joinedFile());
+      archive.AddString("joinedmd5", _joinedMD5());
+   }
 
    archive.AddInt32("bandwidthlimit", _bandwidthLimit);
    archive.AddInt64("remoteinstallid", (int64)_remoteInstallID);
@@ -591,6 +701,8 @@ void ShareFileTransfer :: SetFromArchive(const BMessage & archive)
    if (archive.FindInt64("partialhashsize",  (int64*)&_partialHashSize) != B_NO_ERROR) _partialHashSize   = 0;
    if (archive.FindInt64("remoteinstallid",  (int64*)&_remoteInstallID) != B_NO_ERROR) _remoteInstallID   = 0;
    const char * temp;
+   if (archive.FindString("joinedfile", &temp) == B_NO_ERROR) _joinedFile = temp;
+   if (archive.FindString("joinedmd5",  &temp) == B_NO_ERROR) _joinedMD5  = temp;
    _remoteUserName = (archive.FindString("remoteusername", &temp) == B_NO_ERROR) ? temp : str(STR_UNKNOWN);
    _displayRemoteUserName = SubstituteLabelledURLs(_remoteUserName).Trim();
 
@@ -618,13 +730,33 @@ SetBandwidthLimit(uint32 limit)
    if (_bandwidthLimit != limit)
    {
       _bandwidthLimit = limit;
-      if (_mtt)
-      {
-         AbstractSessionIOPolicyRef pref;
-         if (_bandwidthLimit > 0) pref.SetRef(new RateLimitSessionIOPolicy(_bandwidthLimit));
-         if (_uploadSession) _mtt->SetNewOutputPolicy(pref);
-                        else _mtt->SetNewInputPolicy(pref);
-      }
+      ApplySessionLimit();
+      for (uint32 i=0; i<_segments.GetNumItems(); i++) if (_segments[i]._helper) _segments[i]._helper->SetBandwidthLimit(limit);
+   }
+}
+
+void
+ShareFileTransfer ::
+SetLimitDivisor(uint32 divisor)
+{
+   if (_limitDivisor != divisor)
+   {
+      _limitDivisor = divisor;
+      if (_bandwidthLimit > 0) ApplySessionLimit();
+   }
+}
+
+void
+ShareFileTransfer ::
+ApplySessionLimit()
+{
+   if (_mtt)
+   {
+      const uint32 limit = GetSessionLimit();
+      AbstractSessionIOPolicyRef pref;
+      if (limit > 0) pref.SetRef(new RateLimitSessionIOPolicy(limit));
+      if (_uploadSession) _mtt->SetNewOutputPolicy(pref);
+                     else _mtt->SetNewInputPolicy(pref);
    }
 }
 
@@ -779,9 +911,9 @@ ThreadWorkerSessionRef
 ShareFileTransfer :: GetTransferSessionRef() const
 {
    ThreadWorkerSessionRef workerRef = _uploadSession ? CreateSendingSession(_requireEncryption, _security) : CreateReceivingSession(_peerKeyFingerprint, _security);
-   if (_bandwidthLimit > 0)
+   if (GetSessionLimit() > 0)
    {
-      AbstractSessionIOPolicyRef pref(new RateLimitSessionIOPolicy(_bandwidthLimit));
+      AbstractSessionIOPolicyRef pref(new RateLimitSessionIOPolicy(GetSessionLimit()));
       if (_uploadSession) workerRef()->SetOutputPolicy(pref);
                      else workerRef()->SetInputPolicy(pref);
    }
@@ -831,6 +963,9 @@ MessageReceived(BMessage * msg)
                int64 maxBytes = -1;
                (void) pmsg->FindInt64("maxbytes", i, &maxBytes);
                AddRequestedFileName(nextFile, offset, nextPath(), NULL, (off_t)maxBytes);
+               bool wantMD5;
+               OffsetAndPath * oap = _fileSet.Get(nextFile);
+               if ((oap)&&(pmsg->FindBool("wantmd5", i, &wantMD5) == B_NO_ERROR)) oap->_wantMD5 = wantMD5;
             }
 
             int numFiles = _fileSet.GetNumItems();
@@ -865,6 +1000,43 @@ MessageReceived(BMessage * msg)
 
       case TRANSFER_COMMAND_DISK_ACCESS_DONE:
          HandleDiskResults();
+      break;
+
+      case TRANSFER_COMMAND_CHECK_HELPERS:
+         CheckHelpers();
+      break;
+
+      case TRANSFER_COMMAND_FILE_MD5_DONE:
+      {
+         MD5Looper * looper;
+         String fileName;
+         if ((msg->FindPointer("from", (void **) &looper) == B_NO_ERROR)&&(_fileMD5Loopers.Remove(looper, fileName) == B_NO_ERROR))
+         {
+            const String md5 = static_cast<FileMD5Looper *>(looper)->GetMD5();
+            if (looper->Lock()) looper->Quit();
+
+            if (_uploadSession)
+            {
+               if (_mtt == NULL) break;
+
+               MessageRef md5Msg = GetMessageFromPool(TRANSFER_COMMAND_FILE_MD5);
+               if ((md5Msg())&&(md5.HasChars()))
+               {
+                  md5Msg()->AddString("beshare:File Name", fileName);
+                  md5Msg()->AddString("md5", md5);
+                  _mtt->SendMessageToSessions(md5Msg);
+               }
+               if ((_closeAfterMD5)&&(_fileMD5Loopers.IsEmpty()))
+               {
+                  _closeAfterMD5 = false;
+                  _uploadWaitingForSendToFinish = true;
+                  _mtt->RequestOutputQueuesDrainedNotification(MessageRef());
+                  UpdateTransferTime();
+               }
+            }
+            else if ((_joining)&&(fileName == _currentRemoteName)) FileVerified(md5);
+         }
+      }
       break;
 
       case MUSCLE_THREAD_SIGNAL:
@@ -918,7 +1090,7 @@ MessageReceived(BMessage * msg)
 
                               // Reading files and calculating md5 hashes could take a long time if there are lots of files, 
                               // or the files are big, so I'll do it all in a background thread instead.
-                              ClaimPartialFiles();
+                              if (_isHelper == false) ClaimPartialFiles();
                               MD5Looper * md5Looper = new MD5SendLooper(_fileSet, _partialNames, _dir, _partialHashSize);
                               if (md5Looper->StartProcessing(TRANSFER_COMMAND_MD5_SEND_READ_DONE, fileRequest, BMessenger(this), &_shutdownFlag) == B_NO_ERROR) 
                               {
@@ -941,6 +1113,12 @@ MessageReceived(BMessage * msg)
 
                   case MTT_EVENT_SESSION_DISCONNECTED:
                   {
+                     if (_isHelper)
+                     {
+                        AbortSession(false, true);
+                        break;
+                     }
+
                      CancelDiskAccess();
                      _currentFile.Unset();  // to free up the file descriptor
                      if ((_security())&&(_security()->Get() == TransferSecurityState::REFUSED))
@@ -950,6 +1128,7 @@ MessageReceived(BMessage * msg)
                         ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
                         _autoRestart = false;  // it would only happen again
                      }
+                     StopHelpers();
                      ReleasePartialFiles();
                      _shutdownFlag = true;  // no sense reading any more md5 data if we're no longer connected!
                      _isFinished = true;
@@ -958,13 +1137,7 @@ MessageReceived(BMessage * msg)
                      else
                      {
                         _autoRestart = false; // no need to restart, we're done
-                        if (_uploadSession == false)
-                        {
-                           ((ShareWindow*)Looper())->DoBeep(SYSTEM_SOUND_DOWNLOAD_FINISHED);
-                           String detail = (_currentFileName.Length() > 0) ? _currentFileName : String("File transfer");
-                           if (_remoteUserName.Length() > 0) { detail += " ("; detail += _remoteUserName; detail += ")"; }
-                           ShowNotification("HiShare Downloads", "Download complete", detail.Cstr());
-                        }
+                        if (_uploadSession == false) DownloadsFinished();
                      }
 
                      // Our outgoing connection to a supposedly non-firewalled peer never came
@@ -1184,11 +1357,17 @@ DoUploadAux()
                   ((ShareWindow*)Looper())->RefreshTransferItem(this);
 
                   _mtt->SendMessageToSessions(header);
+                  if (value->_wantMD5) (void) StartFileMD5(_currentFileEntry, _currentFileName);
                }
                return true;
             }
          }
-         else 
+         else if (_fileMD5Loopers.HasItems())
+         {
+            _closeAfterMD5 = true;
+            ResetTransferTime();   // this may take a while
+         }
+         else
          {
             _uploadWaitingForSendToFinish = true;
             _mtt->RequestOutputQueuesDrainedNotification(MessageRef());  // so we will know when it has been sent
@@ -1317,6 +1496,33 @@ MessageReceived(const MessageRef & msgRef)
             if (msg->FindInt64("beshare:StartOffset", &startByte) != B_NO_ERROR) startByte = 0LL;
             _saveLastFileBytesDone = startByte;
 
+            if (_isHelper)
+            {
+               // We need our part twice for a moment, when it is appended
+               const bool okay = ((_helperOf)&&(startByte == _segmentStart)&&(_helperOf->_segments.HasItems())&&(_currentFileSize == _helperOf->_segments.Tail()._start+_helperOf->_segments.Tail()._length)&&
+                                  (HasRoomFor(dlDir, (_currentFileSize-_helperOf->_currentFileBytesDone)+_segmentLength))&&
+                                  (OpenSegmentFile(dlDir, path) == B_NO_ERROR));
+               _currentFileSize = _saveLastFileSize = _segmentLength;
+               _currentFileBytesDone = _saveLastFileBytesDone = 0;
+               if (okay == false)
+               {
+                  AbortSession(true, true);
+                  break;
+               }
+               _isWaitingOnRemote = false;
+               UpdateRemoteUserName();
+               _currentFileIndex++;
+               _rateOffset = 0;
+               _rateSince  = system_time();
+               ((ShareWindow*)Looper())->RefreshTransferItem(this);
+               break;
+            }
+
+            // After a restart, we go on with what our helpers have.  In any other case, they are of no use anymore.
+            _currentFileMD5.Clear();
+            if ((startByte == 0)||(_segments.IsEmpty())||(_segments.Tail()._start+_segments.Tail()._length != _currentFileSize)||(prevFile.HasChars())) StopHelpers();
+            if ((startByte == 0)&&(HasJoined())) _joinedFile.Clear();
+
             if (HasRoomFor(dlDir, _currentFileSize-startByte) == false)
             {
                String errStr(str(STR_NOT_ENOUGH_DISK_SPACE));
@@ -1358,6 +1564,8 @@ MessageReceived(const MessageRef & msgRef)
                UpdateRemoteUserName();
                _currentFileIndex++;
                _saveLastFileBytesDone = _currentFileBytesDone = startByte;
+               _rateOffset = startByte;
+               _rateSince  = system_time();
                MessageFieldNameIterator iter = msg->GetFieldNameIterator();
                String fieldName;
                while(iter.GetNextFieldName(fieldName) == B_NO_ERROR)
@@ -1405,6 +1613,29 @@ MessageReceived(const MessageRef & msgRef)
             else AbortSession(true);
          }
          else AbortSession(true);
+      }
+      break;
+
+      // When downloading, this is the MD5 of the whole file.  It comes when it has been calculated, that
+      // may be before or after the data.
+      case TRANSFER_COMMAND_FILE_MD5:
+      {
+         String fileName, md5;
+         if ((_uploadSession == false)&&(msg->FindString("beshare:File Name", fileName) == B_NO_ERROR)&&(fileName == _currentRemoteName)&&
+             (msg->FindString("md5", md5) == B_NO_ERROR))
+         {
+            if (_helperOf)
+            {
+               const int32 index = _helperOf->GetSegmentOf(this);
+               if (index >= 0) _helperOf->_segments[index]._md5 = md5;
+               BMessenger(_helperOf).SendMessage(TRANSFER_COMMAND_CHECK_HELPERS);
+            }
+            else
+            {
+               _currentFileMD5 = md5;
+               CheckHelpers();
+            }
+         }
       }
       break;
 
@@ -1539,6 +1770,24 @@ HandleDiskResults()
             DoUpload();
          }
       }
+      else if (result._isAppend)
+      {
+         if (result._status != TransferDiskLooper::Result::OKAY)
+         {
+            String errStr(str(STR_ERROR_WRITING_TO_FILE));
+            errStr += _currentFileName;
+            ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
+            AbortSession(true, true);
+            return;
+         }
+         _currentFileBytesDone += result._numBytes;
+         _saveLastFileBytesDone = _currentFileBytesDone;
+         _joinedFile = _currentRemoteName;
+         _joinedMD5  = _currentFileMD5;
+         if (OnceEvery(OPTIONAL_REFRESH_INTERVAL, _lastRefreshTime)) ((ShareWindow*)Looper())->RefreshTransferItem(this);
+         AppendNextPart();
+         return;
+      }
       else
       {
          _pendingWrites--;
@@ -1549,11 +1798,36 @@ HandleDiskResults()
                _transferStamps.AddTail(TransferStamp(system_time(), result._numBytes));
                if (_transferStamps.GetNumItems() > MAX_TRANSFER_STAMP_QUEUE_SIZE) _transferStamps.RemoveHead();
 
-               _autoRestart = true;  // mark to restart on error only if we got something (to avoid endless cycling)
+               if (_helperOf)
+               {
+                  // so that he can show how fast all of us are
+                  _helperOf->_transferStamps.AddTail(_transferStamps.Tail());
+                  if (_helperOf->_transferStamps.GetNumItems() > MAX_TRANSFER_STAMP_QUEUE_SIZE) _helperOf->_transferStamps.RemoveHead();
+               }
+
+               _autoRestart = (_isHelper == false);  // mark to restart on error only if we got something (to avoid endless cycling)
                _currentFileBytesDone += result._numBytes;
                _saveLastFileBytesDone = _currentFileBytesDone;
                ((ShareWindow*)Looper())->AddToTransferCounts(false, (uint32) result._numBytes);
-               if (_currentFileBytesDone >= _currentFileSize) FinishDownloadFile();
+               if (_isHelper)
+               {
+                  if ((_currentFileBytesDone >= _currentFileSize)&&(_helperOf)) BMessenger(_helperOf).SendMessage(TRANSFER_COMMAND_CHECK_HELPERS);
+               }
+               else if (_currentFileBytesDone < _currentFileSize)
+               {
+                  CheckHelpers();
+                  if (_joining) return;
+               }
+               else
+               {
+                  StopHelpers();   // we were faster
+                  if (HasJoined())
+                  {
+                     JoinSegments();   // nothing to join, but the file has to be verified
+                     return;
+                  }
+                  FinishDownloadFile();
+               }
                if (OnceEvery(OPTIONAL_REFRESH_INTERVAL, _lastRefreshTime)) ((ShareWindow*)Looper())->RefreshTransferItem(this);
             }
             break;
@@ -1821,16 +2095,34 @@ AbortSession(bool error, bool forceNoRestart, bool notifyWindow)
 {
    if ((error == false)||(forceNoRestart)) _autoRestart = false;  // don't restart if we are done or the user asked to be stopped...
    _isConnecting = _isAccepting = _isConnected = _isWaitingOnLocal = _isWaitingOnRemote = false;
-   _currentFileBytesDone = _currentFileSize = -1;
-   _errorOccurred = error;
    CancelDiskAccess();
    _currentFile.Unset();
-   ReleasePartialFiles();
+   if (_isHelper)
+   {
+      if (_isFinished) return;   // we are about to be removed
+      notifyWindow = false;
+      if (_helperOf) _helperOf->HelperGone(this);
+      _helperOf = NULL;
+
+      // Our caller may still need us, or be ourselves
+      BMessage removeMsg(ShareWindow::SHAREWINDOW_COMMAND_REMOVE_SESSION);
+      removeMsg.AddPointer("who", this);
+      Looper()->PostMessage(&removeMsg);
+   }
+   _currentFileBytesDone = _currentFileSize = -1;
+   _errorOccurred = error;
+   const bool hasSession = ((_mtt)||(_joining));
+   if (_restartingForSegments == false)
+   {
+      StopHelpers();
+      ReleasePartialFiles();
+      _joining = false;
+   }
    _isFinished = true;
 
+   if ((hasSession)&&(notifyWindow)) ((ShareWindow*)Looper())->FileTransferDisconnected(this);
    if (_mtt)
    {
-      if (notifyWindow) ((ShareWindow*)Looper())->FileTransferDisconnected(this);
       _mtt->ShutdownInternalThread();
       delete _mtt;
       _mtt = NULL;
@@ -1843,6 +2135,440 @@ AbortSession(bool error, bool forceNoRestart, bool notifyWindow)
       RestartSession();
       ((ShareWindow*)Looper())->DequeueTransferSessions();   
    }
+}
+
+
+status_t
+ShareFileTransfer ::
+StartFileMD5(const entry_ref & file, const String & fileName)
+{
+   MD5Looper * looper = new FileMD5Looper(file);
+   const status_t ret = looper->StartProcessing(TRANSFER_COMMAND_FILE_MD5_DONE, MessageRef(), BMessenger(this), &_shutdownFlag);
+   if (ret == B_NO_ERROR) _fileMD5Loopers.Put(looper, fileName);
+                     else delete looper;
+   return ret;
+}
+
+
+void
+ShareFileTransfer ::
+DownloadsFinished()
+{
+   ((ShareWindow*)Looper())->DoBeep(SYSTEM_SOUND_DOWNLOAD_FINISHED);
+   String detail = (_currentFileName.Length() > 0) ? _currentFileName : String("File transfer");
+   if (_remoteUserName.Length() > 0) { detail += " ("; detail += _remoteUserName; detail += ")"; }
+   ShowNotification("HiShare Downloads", "Download complete", detail.Cstr());
+}
+
+
+void
+ShareFileTransfer ::
+SetHelperCandidates(const char * fileName, const Queue<String> & userKeys)
+{
+   _helperCandidates.Put(fileName, userKeys);
+
+   // We can only trust the helpers if we know the MD5 of the file that we want to have
+   OffsetAndPath * oap = _origFileSet.Get(fileName);
+   if (oap) oap->_wantMD5 = true;
+   oap = _fileSet.Get(fileName);
+   if (oap) oap->_wantMD5 = true;
+}
+
+
+void
+ShareFileTransfer ::
+SetHelperOf(ShareFileTransfer * forWhom, const char * fileName, const char * path, off_t start, off_t length)
+{
+   _isHelper      = true;
+   _helperOf      = forWhom;
+   _segmentStart  = start;
+   _segmentLength = length;
+   _limitDivisor  = forWhom->_limitDivisor;
+
+   AddRequestedFileName(fileName, start, path, NULL, length);
+   OffsetAndPath * oap = _origFileSet.Get(fileName);
+   if (oap) oap->_unchecked = oap->_wantMD5 = true;
+   _fileSet = _origFileSet;
+}
+
+
+off_t
+ShareFileTransfer :: Segment ::
+GetSize() const
+{
+   off_t size;
+   return ((_hasFile)&&(BEntry(&_file).GetSize(&size) == B_NO_ERROR)) ? muscleMin(size, _length) : 0;
+}
+
+
+int32
+ShareFileTransfer ::
+GetSegmentOf(const ShareFileTransfer * helper) const
+{
+   for (uint32 i=0; i<_segments.GetNumItems(); i++) if (_segments[i]._helper == helper) return i;
+   return -1;
+}
+
+
+// Returns true iff we know that the segment is from the file that we want to have.
+bool
+ShareFileTransfer ::
+IsUsable(const Segment & segment) const
+{
+   return ((_currentFileMD5.HasChars())&&(segment._md5 == _currentFileMD5));
+}
+
+
+bool
+ShareFileTransfer ::
+IsComplete(const Segment & segment) const
+{
+   return ((segment._helper) ? (segment._helper->_currentFileBytesDone >= segment._length) : (segment.GetSize() >= segment._length));
+}
+
+
+// Returns how much of the file has arrived, in addition to what we have downloaded ourselves
+off_t
+ShareFileTransfer ::
+GetBytesFromHelpers() const
+{
+   off_t ret = 0;
+   for (uint32 i=0; i<_segments.GetNumItems(); i++)
+   {
+      const Segment & s = _segments[i];
+      const off_t size = (s._helper) ? muscleMax((off_t)0, s._helper->_currentFileBytesDone) : s.GetSize();
+      const off_t end  = s._start+size;
+      ret += muscleMax((off_t)0, end-muscleMax(s._start, _currentFileBytesDone));
+   }
+   return ret;
+}
+
+
+// Our average speed since the current file was started.  At least 1.
+off_t
+ShareFileTransfer ::
+GetBytesPerSecond() const
+{
+   const bigtime_t elapsed = system_time()-_rateSince;
+   if ((_rateSince == 0)||(elapsed <= 0)||(_currentFileBytesDone <= _rateOffset)) return 1;
+   return muscleMax((off_t)1, (off_t)(((_currentFileBytesDone-_rateOffset)*1000000.0)/elapsed));
+}
+
+
+// Called by our helpers when they stop, whatever the reason
+void
+ShareFileTransfer ::
+HelperGone(ShareFileTransfer * helper)
+{
+   const int32 index = GetSegmentOf(helper);
+   if (index < 0) return;
+
+   Segment & s = _segments[index];
+   s._helper = NULL;
+   if (s.GetSize() < s._length)
+   {
+      // He has left, or doesn't let us in, or has another file.  We won't ask him again.
+      Queue<String> * candidates = _helperCandidates.Get(_currentRemoteName);
+      if (candidates) (void) candidates->RemoveAllInstancesOf(s._userKey);
+   }
+   UpdateLimits();
+   BMessenger(this).SendMessage(TRANSFER_COMMAND_CHECK_HELPERS);
+}
+
+
+void
+ShareFileTransfer ::
+UpdateLimits()
+{
+   uint32 numSessions = 1;
+   for (uint32 i=0; i<_segments.GetNumItems(); i++) if (_segments[i]._helper) numSessions++;
+   SetLimitDivisor(numSessions);
+   for (uint32 j=0; j<_segments.GetNumItems(); j++) if (_segments[j]._helper) _segments[j]._helper->SetLimitDivisor(numSessions);
+}
+
+
+void
+ShareFileTransfer ::
+DropSegment(uint32 index)
+{
+   Segment s = _segments[index];
+   (void) _segments.RemoveItemAt(index);
+   if (s._helper)
+   {
+      s._helper->_helperOf = NULL;   // he doesn't have to tell us
+      s._helper->AbortSession(false, true);
+   }
+   if (s._hasFile) (void) BEntry(&s._file).Remove();
+   if (s._claim.HasChars()) (void) _claimedPartialFiles.Remove(s._claim);
+}
+
+
+void
+ShareFileTransfer ::
+StopHelpers()
+{
+   while(_segments.HasItems()) DropSegment(_segments.GetNumItems()-1);
+   if (_limitDivisor != 1) UpdateLimits();
+}
+
+
+// Looks if there is something to do about our helpers.  Called whenever there is progress.
+void
+ShareFileTransfer ::
+CheckHelpers()
+{
+   if ((_uploadSession)||(_isHelper)||(_joining)||(_isConnected == false)||(_currentFileBytesDone < 0)||(_currentFileBytesDone >= _currentFileSize)) return;
+
+   // Forget those who have another file
+   if (_currentFileMD5.HasChars())
+   {
+      for (int32 i=((int32)_segments.GetNumItems())-1; i>=0; i--)
+      {
+         if ((_segments[i]._md5.IsEmpty())||(_segments[i]._md5 == _currentFileMD5)) continue;
+
+         Queue<String> * candidates = _helperCandidates.Get(_currentRemoteName);
+         if (candidates) (void) candidates->RemoveAllInstancesOf(_segments[i]._userKey);
+
+         // There must not be a gap, so those that come before it have to go too
+         while(i >= 0) DropSegment(i--);
+         UpdateLimits();
+      }
+   }
+
+   while((_segments.HasItems())&&(_currentFileBytesDone >= _segments.Head()._start))
+   {
+      const Segment & s = _segments.Head();
+      const off_t end = s._start+s._length;
+      if (_currentFileBytesDone < end)
+      {
+         if (IsUsable(s))
+         {
+            if (IsComplete(s))
+            {
+               JoinSegments();
+               return;
+            }
+
+            // He isn't done yet.  If he will be done before us, then we wait for him.  We go on in the meantime,
+            // in case something goes wrong.  Otherwise take what he has, if that is worth a new connection.
+            const off_t arrived = s._helper ? s._helper->_currentFileBytesDone : s.GetSize();
+            const off_t ourRate = GetBytesPerSecond();
+            if ((s._helper)&&(((double)(s._length-arrived))/s._helper->GetBytesPerSecond() < ((double)(end-_currentFileBytesDone))/ourRate)) return;
+            if ((s._start+arrived-_currentFileBytesDone)/ourRate >= MIN_HELP_SECONDS)
+            {
+               JoinSegments();
+               return;
+            }
+         }
+         else if ((_currentFileMD5.IsEmpty())||((s._helper)&&(s._helper->_isConnected))) return;  // we will know more later
+      }
+      DropSegment(0);
+      UpdateLimits();
+   }
+
+   StartHelpers();
+}
+
+
+void
+ShareFileTransfer ::
+StartHelpers()
+{
+   const Queue<String> * candidates = _helperCandidates.Get(_currentRemoteName);
+   const off_t rate = GetBytesPerSecond();
+   if ((candidates == NULL)||(candidates->IsEmpty())||(_segments.GetNumItems() >= 32)||(system_time()-_rateSince < 2000000)||(rate <= 1)) return;
+
+   Queue<String> idle;
+   uint32 numHelpers = 0;
+   for (uint32 i=0; i<candidates->GetNumItems(); i++)
+   {
+      bool busy = false;
+      for (uint32 j=0; j<_segments.GetNumItems(); j++) if ((_segments[j]._helper)&&(_segments[j]._userKey == (*candidates)[i])) busy = true;
+      if (busy) numHelpers++;
+           else (void) idle.AddTail((*candidates)[i]);
+   }
+
+   bool started = false;
+   while((idle.HasItems())&&(numHelpers < MAX_HELPERS))
+   {
+      // Everybody who is going to share the rest with us gets the same part of it
+      const off_t gapEnd = _segments.HasItems() ? _segments.Head()._start : _currentFileSize;
+      const off_t gap    = gapEnd-_currentFileBytesDone;
+      const off_t length = gap/(1+muscleMin(idle.GetNumItems(), (uint32)(MAX_HELPERS-numHelpers)));
+      if ((length < MIN_SEGMENT_SIZE)||(gap/rate < MIN_HELP_SECONDS)) break;
+
+      Segment s;
+      s._start  = gapEnd-length;
+      s._length = length;
+      (void) idle.RemoveHead(s._userKey);
+
+      const OffsetAndPath * oap = _origFileSet.Get(_currentRemoteName);
+      s._helper = oap ? ((ShareWindow*)Looper())->StartHelper(this, s._userKey, _dir, _currentRemoteName(), oap->_path(), s._start, s._length) : NULL;
+      if (s._helper == NULL) continue;
+
+      (void) _segments.AddHead(s);
+      numHelpers++;
+      started = true;
+   }
+   if (started) UpdateLimits();
+}
+
+
+// Leaves the sender alone and appends what our helpers have.
+void
+ShareFileTransfer ::
+JoinSegments()
+{
+   _joining = true;
+   CancelDiskAccess();
+   if (_mtt)
+   {
+      _mtt->ShutdownInternalThread();
+      delete _mtt;
+      _mtt = NULL;
+   }
+   _isConnected = _isConnecting = _isWaitingOnRemote = false;
+   ResetTransferTime();
+
+   // There may be more in the file than we were told
+   if (_currentFile.GetSize(&_currentFileBytesDone) != B_NO_ERROR)
+   {
+      AbortSession(true, true);
+      return;
+   }
+
+   // This one is wanted in any case
+   if ((_segments.HasItems())&&(_segments.Head()._helper)) _segments.Head()._helper->AbortSession(false, true);
+   ((ShareWindow*)Looper())->RefreshTransferItem(this);
+   AppendNextPart();
+}
+
+
+void
+ShareFileTransfer ::
+AppendNextPart()
+{
+   while((_segments.HasItems())&&(_segments.Head()._start <= _currentFileBytesDone))
+   {
+      const Segment & s = _segments.Head();
+      if ((s._helper)&&(IsUsable(s))&&(IsComplete(s)))
+      {
+         s._helper->AbortSession(false, true);   // he is only waiting for the connection to be closed
+         continue;
+      }
+
+      const off_t offset = _currentFileBytesDone-s._start;
+      if (offset < s._length)
+      {
+         if (s._helper) break;   // still at work
+
+         const off_t numBytes = muscleMin(s.GetSize()-offset, (off_t)APPEND_SIZE);
+         if ((numBytes > 0)&&(IsUsable(s)))
+         {
+            if (GetDiskLooper()->Append(&_currentFile, s._file, offset, numBytes) != B_NO_ERROR) AbortSession(true, true);
+            return;   // we will be called again
+         }
+      }
+      DropSegment(0);
+   }
+   UpdateLimits();
+
+   if (_currentFileBytesDone >= _currentFileSize) VerifyFile();
+   else
+   {
+      _restartingForSegments = true;
+      RestartSession();
+      _restartingForSegments = _joining = false;
+      ((ShareWindow*)Looper())->DequeueTransferSessions();
+   }
+}
+
+
+// Everything is there.  Make sure that it is what the sender has.
+void
+ShareFileTransfer ::
+VerifyFile()
+{
+   StopHelpers();
+   _currentFile.Unset();
+
+   // This may have been the sender's
+   BNode node(&_currentFileEntry);
+   (void) node.RemoveAttr(CACHED_MD5_HASH_NAME);
+
+   _shutdownFlag = false;
+   if (StartFileMD5(_currentFileEntry, _currentRemoteName) != B_NO_ERROR) AbortSession(true, true);
+}
+
+
+void
+ShareFileTransfer ::
+FileVerified(const String & md5)
+{
+   if ((md5.HasChars())&&(md5 == _joinedMD5))
+   {
+      _joinedFile.Clear();
+      FinishDownloadFile();
+      if (_origFileSet.IsEmpty())
+      {
+         _joining = false;
+         _autoRestart = false;
+         _errorOccurred = false;
+         _isFinished = true;
+         _fileSet.Clear();
+         ReleasePartialFiles();
+         DownloadsFinished();
+         ((ShareWindow*)Looper())->FileTransferDisconnected(this);
+         return;
+      }
+   }
+   else
+   {
+      // One of the helpers was wrong about his file.  Start again, without any.
+      String errStr(str(STR_PARTS_DONT_FIT));
+      errStr += _currentFileName;
+      ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
+      (void) _helperCandidates.Remove(_currentRemoteName);
+      if (_currentFileIsPartial) (void) BEntry(&_currentFileEntry).Remove();
+   }
+   _joinedFile.Clear();
+   RestartSession();
+   ((ShareWindow*)Looper())->DequeueTransferSessions();
+}
+
+
+// Creates the file for the part that we were told to download.
+status_t
+ShareFileTransfer ::
+OpenSegmentFile(const BDirectory & dir, const String & path)
+{
+   const int32 index = _helperOf->GetSegmentOf(this);
+   if (index < 0) return B_ERROR;
+   Segment & s = _helperOf->_segments[index];
+
+   for (int i=1; i<1000; i++)
+   {
+      char suffix[32];
+      sprintf(suffix, " (%i)", i);
+      const String partialName = PartialFileName(_currentRemoteName+suffix);
+      const String key = GetPartialFileKey(path, partialName);
+      if (_claimedPartialFiles.ContainsKey(key)) continue;
+
+      BEntry entry(&dir, partialName());
+      int32 one = 1;
+      if ((entry.Exists())&&(BNode(&entry).ReadAttr(SEGMENT_ATTRIBUTE, B_INT32_TYPE, 0, &one, sizeof(one)) != sizeof(one))) continue;
+
+      status_t ret = _currentFile.SetTo(&entry, B_WRITE_ONLY|B_CREATE_FILE|B_ERASE_FILE);
+      if (ret == B_NO_ERROR) ret = entry.GetRef(&s._file);
+      if (ret != B_NO_ERROR) return ret;
+
+      (void) _currentFile.WriteAttr(SEGMENT_ATTRIBUTE, B_INT32_TYPE, 0, &one, sizeof(one));
+      s._hasFile = true;
+      s._claim   = key;
+      _claimedPartialFiles.Put(key, true);
+      return B_NO_ERROR;
+   }
+   return B_ERROR;
 }
 
 
@@ -1894,7 +2620,8 @@ DrawItem(BView * lv, BRect itemRect, bool /*complete*/)
       BRect colorRect = drawRect;
       colorRect.InsetBy(1.0f, 1.0f);  // avoid flicker by not drawing on the outer layer of pixels 
       String text;
-      float percent = ((_isConnected)&&(_currentFileSize > 0)) ? ((float)_currentFileBytesDone)/_currentFileSize : ((_saveLastFileSize > 0) ? ((float)_saveLastFileBytesDone)/_saveLastFileSize : 0.0f);
+      const off_t currentFileBytesDone = _currentFileBytesDone+GetBytesFromHelpers();
+      float percent = (((_isConnected)||(_joining))&&(_currentFileSize > 0)) ? ((float)currentFileBytesDone)/_currentFileSize : ((_saveLastFileSize > 0) ? ((float)_saveLastFileBytesDone)/_saveLastFileSize : 0.0f);
       BRect fillRectRight(colorRect);
       fillRectRight.left = (colorRect.left + colorRect.Width()*percent);
       doubleBufferView->SetHighColor(backgroundColor);
@@ -1978,6 +2705,7 @@ DrawItem(BView * lv, BRect itemRect, bool /*complete*/)
       {
               if (_isWaitingOnLocal) text = str(STR_QUEUED_LOCAL_MACHINE_TOO_BUSY);
          else if (_isWaitingOnRemote) text = str(STR_QUEUED_REMOTE_MACHINE_TOO_BUSY);
+         else if (_joining) text = str(STR_JOINING_PARTS);
          else if (_isConnected)
          {
             if (_md5Loopers.GetNumItems() > 0) text = str(STR_EXAMINING_FILES);
@@ -1986,7 +2714,7 @@ DrawItem(BView * lv, BRect itemRect, bool /*complete*/)
                text = _uploadSession ? str(STR_SENT) : str(STR_RCVD);
 
                bool useCurrent = (_currentFileSize > 0); 
-               text += GetFileSizeDataString(useCurrent ? _currentFileBytesDone : _saveLastFileBytesDone, useCurrent ? _currentFileSize : _saveLastFileSize);
+               text += GetFileSizeDataString(useCurrent ? currentFileBytesDone : _saveLastFileBytesDone, useCurrent ? _currentFileSize : _saveLastFileSize);
                addSizeData = false;
 
                if (_transferStamps.GetNumItems() > 2)
@@ -2009,7 +2737,7 @@ DrawItem(BView * lv, BRect itemRect, bool /*complete*/)
                      }
 
                      uint64 bytesPerSecond = (((bytesInQueue)*1000000LL)/elapsedTime);
-                     uint64 bytesToGo      = _currentFileSize-_currentFileBytesDone;
+                     uint64 bytesToGo      = _currentFileSize-currentFileBytesDone;
                      uint64 secondsToGo    = (bytesPerSecond > 0) ? (bytesToGo/bytesPerSecond) : 0;
 
                      char buf[32];
@@ -2058,7 +2786,7 @@ DrawItem(BView * lv, BRect itemRect, bool /*complete*/)
 
       char line2[64];
       sprintf(line2, "(%i/%i) %s ", _currentFileIndex, _origFileSetSize, _uploadSession?str(STR_TO):str(STR_FROM));
-      String line2Str(line2);
+      String line2Str(_isHelper ? str(STR_PART_OF_THE_FILE_FROM) : line2);
       line2Str += _displayRemoteUserName;
       line2Str += " (";
       line2Str += _remoteSessionID;
@@ -2254,6 +2982,8 @@ void
 ShareFileTransfer ::
 RestartSession()
 {
+   if (_isHelper) return;
+
    // Close any current session....
    AbortSession(false, true, false);
 

@@ -291,6 +291,7 @@ ShareSettingsWindow::_MakeTransfersCard(const BMessage & s)
 		.Add(NewCheck(str(STR_ST_SHORTEST_FIRST), ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_SHORTEST_UPLOADS_FIRST, s.GetBool("shortestfirst"), _target))
 		.Add(NewCheck(str(STR_ST_AUTOCLEAR), ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_AUTOCLEAR_COMPLETED_DOWNLOADS, s.GetBool("autoclear"), _target))
 		.Add(NewCheck(str(STR_ST_RETAIN_PATHS), ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_RETAIN_FILE_PATHS, s.GetBool("retainpaths"), _target))
+		.Add(NewCheck(str(STR_ST_SEVERAL_SENDERS), ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_SEVERAL_SENDERS, s.GetBool("severalsenders", true), _target))
 		.AddGlue()
 		.SetInsets(0);
 	return Card(str(STR_ST_CARD_TRANSFERS), v);

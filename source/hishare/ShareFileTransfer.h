@@ -35,8 +35,8 @@ class ServerConnection;
 class OffsetAndPath
 { 
 public:
-   OffsetAndPath() : _offset(0), _maxBytes(-1) {/* empty */}
-   OffsetAndPath(off_t offset, const String & path, off_t maxBytes = -1) : _offset(offset), _path(path), _maxBytes(maxBytes) {/* empty */}
+   OffsetAndPath() : _offset(0), _maxBytes(-1), _unchecked(false), _wantMD5(false) {/* empty */}
+   OffsetAndPath(off_t offset, const String & path, off_t maxBytes = -1) : _offset(offset), _path(path), _maxBytes(maxBytes), _unchecked(false), _wantMD5(false) {/* empty */}
 
    void SaveToArchive(BMessage & archive) const
    {
@@ -56,6 +56,8 @@ public:
    off_t _offset;
    String _path;
    off_t _maxBytes;   // max bytes to transfer from _offset for this file (-1 = to end-of-file); used for resume/swarming byte-range requests
+   bool _unchecked;   // true iff the downloader wants to start at _offset although he doesn't have what comes before it
+   bool _wantMD5;     // true iff the downloader wants to know the MD5 of the whole file
 };
 
 /*
@@ -127,6 +129,20 @@ public:
    /* For uploads:  if set, we don't send anything to a peer who doesn't use encryption.
     * Must be called before the Init*Session() method. */
    void SetRequireEncryption(bool require) {_requireEncryption = require;}
+
+   /* For downloads:  these users seem to have the same file, so they may help with it.
+    * They have to be known to the ShareWindow under these keys. */
+   void SetHelperCandidates(const char * fileName, const Queue<String> & userKeys);
+
+   /* Makes this a helper of (forWhom):  it only downloads (length) bytes, from (start) on, of a file that
+    * (forWhom) is downloading from somebody else.  Must be called before the Init*Session() method. */
+   void SetHelperOf(ShareFileTransfer * forWhom, const char * fileName, const char * path, off_t start, off_t length);
+
+   /* Returns true iff this is only a part of another download */
+   bool IsHelper() const {return _isHelper;}
+
+   /* Ends all the helpers of this download, and forgets what they have got so far */
+   void StopHelpers();
 
    /* Handles notification BMessages from the BMessageTransceiverThread */
    virtual void MessageReceived(BMessage * msg);
@@ -260,8 +276,11 @@ public:
       TRANSFER_COMMAND_MD5_RECV_READ_DONE, // sent to us by our MD5Looper when it's done
       TRANSFER_COMMAND_PEER_ID,            // just communicates the requester's name & sessionID
       TRANSFER_COMMAND_REJECTED,           // tell wannabe downloader his requested has been denied
+      TRANSFER_COMMAND_FILE_MD5,           // the MD5 of a whole file, for a downloader who asked for it
       // The codes above are part of the protocol:  add new ones only below
-      TRANSFER_COMMAND_DISK_ACCESS_DONE    // sent to us by our TransferDiskLooper when it has results
+      TRANSFER_COMMAND_DISK_ACCESS_DONE,   // sent to us by our TransferDiskLooper when it has results
+      TRANSFER_COMMAND_FILE_MD5_DONE,      // sent to us by our MD5Looper when it has hashed a whole file
+      TRANSFER_COMMAND_CHECK_HELPERS       // sent to us by our helpers when there is something to do
    };
 
 private:
@@ -274,6 +293,45 @@ private:
    bool HasRoomFor(const BDirectory & dir, off_t numBytes) const;
    status_t OpenDownloadFile(const BDirectory & dir, const String & path, off_t startByte);
    void FinishDownloadFile();
+
+   // Downloading a file from several users:  We download it from its beginning on, as usual.  Each helper
+   // gets a part of what is left, always up to where the part of the previous helper starts, and stores it
+   // in a file of its own.  When we have arrived at such a part, it is appended to our file.
+   struct Segment
+   {
+      Segment() : _start(0), _length(0), _helper(NULL), _hasFile(false) {/* empty */}
+      off_t GetSize() const;       // how much of it has arrived
+
+      off_t _start;
+      off_t _length;
+      ShareFileTransfer * _helper; // NULL if he is done
+      String _userKey;
+      String _md5;                 // of the whole file that the helper has
+      bool _hasFile;
+      entry_ref _file;
+      String _claim;
+   };
+   void CheckHelpers();
+   void StartHelpers();
+   void HelperGone(ShareFileTransfer * helper);
+   int32 GetSegmentOf(const ShareFileTransfer * helper) const;
+   bool IsUsable(const Segment & segment) const;
+   bool IsComplete(const Segment & segment) const;
+   void DropSegment(uint32 index);
+   void JoinSegments();
+   void AppendNextPart();
+   void VerifyFile();
+   void FileVerified(const String & md5);
+   status_t OpenSegmentFile(const BDirectory & dir, const String & path);
+   bool HasJoined() const {return ((_joinedFile.HasChars())&&(_joinedFile == _currentRemoteName));}
+   off_t GetBytesFromHelpers() const;
+   off_t GetBytesPerSecond() const;
+   uint32 GetSessionLimit() const {return (_bandwidthLimit > 0) ? muscleMax((uint32)1, _bandwidthLimit/_limitDivisor) : 0;}
+   void SetLimitDivisor(uint32 divisor);
+   void UpdateLimits();
+   void ApplySessionLimit();
+   status_t StartFileMD5(const entry_ref & file, const String & fileName);
+   void DownloadsFinished();
 
    void DrawText(BView * lv, const BRect & r, const BBitmap * b, const char * text, float y, float labelBottom);
    ThreadWorkerSessionRef GetTransferSessionRef() const;
@@ -400,6 +458,25 @@ private:
    uint32 _bandwidthLimit;
 
    uint64 _lastRefreshTime;
+
+   Hashtable<String, Queue<String> > _helperCandidates;   // file name -> keys of the users who seem to have it too
+   Queue<Segment> _segments;                              // sorted, without gaps, up to the end of the file
+   String _currentFileMD5;                                // according to the sender, or empty
+   bool _restartingForSegments;                           // true while we restart after appending segments
+   bool _joining;                                         // true iff we are appending segments or verifying the result
+   String _joinedFile;                                    // what the sender calls the file that we have appended segments to
+   String _joinedMD5;                                     // what its MD5 has to be in the end
+   off_t _rateOffset;                                     // where the current file was at ...
+   bigtime_t _rateSince;                                  // ... this time
+   uint32 _limitDivisor;                                  // how many sessions have to share our bandwidth limit
+
+   bool _isHelper;
+   ShareFileTransfer * _helperOf;                         // NULL when he doesn't need us anymore
+   off_t _segmentStart;
+   off_t _segmentLength;
+
+   Hashtable<MD5Looper *, String> _fileMD5Loopers;        // -> name of the file
+   bool _closeAfterMD5;                                   // true iff everything but an MD5 has been sent
 
    MessageRef _saveFileListMessage;
    uint64 _banEndTime;

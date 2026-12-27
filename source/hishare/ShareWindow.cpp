@@ -1024,6 +1024,7 @@ public:
       if (r && (CountItems() == 1)) Invalidate();
       return r;
    }
+   virtual bool AddItem(BListItem * item, int32 index) {return BListView::AddItem(item, index);}
    virtual bool RemoveItem(BListItem * item)
    {
       bool r = BListView::RemoveItem(item);
@@ -1794,6 +1795,12 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
    _retainFilePaths = new BMenuItem(str(STR_RETAIN_FILE_PATHS), new BMessage(SHAREWINDOW_COMMAND_TOGGLE_RETAIN_FILE_PATHS), 0);
    if (settingsMsg.FindBool("retainfilepaths", &lu) == B_NO_ERROR) _retainFilePaths->SetMarked(lu);
    settingsMenu->AddItem(_retainFilePaths);
+
+   bool severalSenders;
+   if (settingsMsg.FindBool("severalsenders", &severalSenders) != B_NO_ERROR) severalSenders = true;
+   _severalSenders = new BMenuItem(str(STR_ST_SEVERAL_SENDERS), new BMessage(SHAREWINDOW_COMMAND_TOGGLE_SEVERAL_SENDERS), 0);
+   _severalSenders->SetMarked(severalSenders);
+   settingsMenu->AddItem(_severalSenders);
 
    _loginOnStartup = new BMenuItem(str(STR_LOGIN_ON_STARTUP), new BMessage(SHAREWINDOW_COMMAND_TOGGLE_LOGIN_ON_STARTUP), 0);
    if (settingsMsg.FindBool("loginonstartup", &lu) == B_NO_ERROR) _loginOnStartup->SetMarked(lu);
@@ -2584,6 +2591,9 @@ ShareWindow :: ~ShareWindow()
       if (AreMessagesEqual(temp, _stateMessage) == false) ((ShareApplication*)be_app)->SaveSettings(temp);
    }
 
+   // Don't leave the files of our helpers behind
+   for (int32 i=_transferList->CountItems()-1; i>=0; i--) ((ShareFileTransfer *) _transferList->ItemAt(i))->StopHelpers();
+
    if (_colorPicker->Lock()) _colorPicker->Quit();
 
    for (uint32 i=0; i<_connections.GetNumItems(); i++) ResetAutoReconnectState(_connections[i], true);  // make sure no autoreconnect runner survives us
@@ -2654,7 +2664,7 @@ GenerateSettingsMessage(BMessage & settingsMsg)
    for (int i=_transferList->CountItems()-1; i>=0; i--)
    {
       ShareFileTransfer * next = (ShareFileTransfer *) _transferList->ItemAt(i);
-      if ((next->GetRemoteInstallID() > 0)&&(next->IsUploadSession() == false)&&((next->IsFinished() == false)||(next->GetOriginalFileSet().GetNumItems() > 0)))
+      if ((next->GetRemoteInstallID() > 0)&&(next->IsUploadSession() == false)&&(next->IsHelper() == false)&&((next->IsFinished() == false)||(next->GetOriginalFileSet().GetNumItems() > 0)))
       {
          BMessage xfrMsg;
          next->SaveToArchive(xfrMsg);
@@ -2716,6 +2726,7 @@ GenerateSettingsMessage(BMessage & settingsMsg)
    settingsMsg.AddBool("shortestfirst", _shortestUploadsFirst->IsMarked());
    settingsMsg.AddBool("autoclear", _autoClearCompletedDownloads->IsMarked());
    settingsMsg.AddBool("retainfilepaths", _retainFilePaths->IsMarked());
+   settingsMsg.AddBool("severalsenders", _severalSenders->IsMarked());
    settingsMsg.AddBool("loginonstartup", _loginOnStartup->IsMarked());
    settingsMsg.AddBool("autoupdateservers", _autoUpdateServers->IsMarked());
    
@@ -3027,6 +3038,7 @@ RequestDownloads(const BMessage & filelistMsg, const BDirectory & downloadDir, B
                newTransferSessions.Put(owner, xfer);
             }
             xfer->AddRequestedFileName(item->GetFileName(), 0LL, _retainFilePaths->IsMarked() ? item->GetPath() : "", droppoint);
+            FindHelpers(xfer, item, filelistMsg);
             if (droppoint) droppoint->y += 50;
          }
          else 
@@ -3057,6 +3069,78 @@ RequestDownloads(const BMessage & filelistMsg, const BDirectory & downloadDir, B
    }
    DequeueTransferSessions();
 }
+
+bool
+ShareWindow ::
+CanDownloadFrom(const RemoteUserItem * user) const
+{
+   ServerConnection * conn = user->GetConn() ? user->GetConn() : PrimaryConnection();
+   const ShareNetClient * nc = conn ? conn->Client() : NetClient();
+   if ((user->GetHostName()[0] == '\0')||((_requireTLS->IsMarked())&&(user->GetKeyFingerprint().IsEmpty()))) return false;
+   return user->GetFirewalled() ? (nc->GetFirewalled() == false) : (user->GetPort() > 0);
+}
+
+
+// Tells (xfer) who else seems to have the file (item).  Only those are of use who can tell the MD5 of
+// their file, as the name and size alone don't mean much.
+void
+ShareWindow ::
+FindHelpers(ShareFileTransfer * xfer, const RemoteFileItem * item, const BMessage & filelistMsg)
+{
+   const RemoteUserItem * owner = item->GetOwner();
+   int64 size;
+   if ((_severalSenders->IsMarked() == false)||(owner->GetSupportsFileMD5() == false)||(item->GetAttributes().FindInt64("beshare:File Size", size) != B_NO_ERROR)) return;
+
+   Queue<String> found;
+   Hashtable<uint64, bool> installIDs;   // somebody may be there twice, on different servers
+   (void) installIDs.Put(owner->GetInstallID(), true);
+
+   HashtableIterator<const char *, RemoteUserItem *> iter = _users.GetIterator();
+   RemoteUserItem * user;
+   while(iter.GetNextValue(user) == B_NO_ERROR)
+   {
+      const RemoteFileItem * file = user->GetFile(item->GetFileName());
+      int64 hisSize;
+      if ((file == NULL)||(user->GetSupportsFileMD5() == false)||(installIDs.ContainsKey(user->GetInstallID()))||
+          (file->GetAttributes().FindInt64("beshare:File Size", hisSize) != B_NO_ERROR)||(hisSize != size)||(CanDownloadFrom(user) == false)) continue;
+
+      // If his file was selected too, then it gets a download of its own
+      bool selected = false;
+      const RemoteFileItem * next;
+      for (int32 i=0; filelistMsg.FindPointer("item", i, (void **)&next) == B_NO_ERROR; i++) if (next == file) selected = true;
+      if (selected) continue;
+
+      (void) installIDs.Put(user->GetInstallID(), true);
+      (void) found.AddTail(user->GetUserKey());
+   }
+   if (found.HasItems()) xfer->SetHelperCandidates(item->GetFileName(), found);
+}
+
+
+ShareFileTransfer *
+ShareWindow ::
+StartHelper(ShareFileTransfer * forWhom, const String & userKey, const BDirectory & dir, const char * fileName, const char * path, off_t start, off_t length)
+{
+   RemoteUserItem * user;
+   if ((_severalSenders->IsMarked() == false)||(_users.Get(userKey(), user) != B_NO_ERROR)||(CanDownloadFrom(user) == false)||
+       (CountActiveSessions(false, NULL) >= _maxSimultaneousDownloadSessions)||
+       (CountActiveSessions(false, user->GetSessionID()) >= _maxSimultaneousDownloadSessionsPerUser)) return NULL;
+
+   ServerConnection * conn = user->GetConn() ? user->GetConn() : PrimaryConnection();
+   ShareFileTransfer * xfer = new ShareFileTransfer(dir, (conn ? conn->Client() : NetClient())->GetLocalSessionID(), user->GetInstallID(), 0, forWhom->GetBandwidthLimit());
+   xfer->SetHelperOf(forWhom, fileName, path, start, length);
+   AddHandler(xfer);
+   if (SetupNewDownload(user, xfer, false) != B_NO_ERROR)
+   {
+      RemoveHandler(xfer);
+      delete xfer;
+      return NULL;
+   }
+   _transferList->AddItem(xfer, _transferList->IndexOf(forWhom)+1);
+   xfer->BeginTransfer();
+   return xfer;
+}
+
 
 status_t ShareWindow :: SetupNewDownload(const RemoteUserItem * user, ShareFileTransfer * xfer, bool forceRemoteIsFirewalled)
 {
@@ -3818,6 +3902,7 @@ void ShareWindow :: MessageReceived(BMessage * msg)
          st.AddBool("shortestfirst",     _shortestUploadsFirst->IsMarked());
          st.AddBool("autoclear",         _autoClearCompletedDownloads->IsMarked());
          st.AddBool("retainpaths",       _retainFilePaths->IsMarked());
+         st.AddBool("severalsenders",    _severalSenders->IsMarked());
          st.AddBool("notifications",     _showNotifications->IsMarked());
          st.AddBool("customcolors",      GetCustomColorsEnabled());
          st.AddBool("fulluserqueries",   _fullUserQueries->IsMarked());
@@ -4074,6 +4159,10 @@ void ShareWindow :: MessageReceived(BMessage * msg)
          _autoClearCompletedDownloads->SetMarked(!_autoClearCompletedDownloads->IsMarked());
       break;
 
+      case SHAREWINDOW_COMMAND_TOGGLE_SEVERAL_SENDERS:
+         _severalSenders->SetMarked(!_severalSenders->IsMarked());
+      break;
+
       case SHAREWINDOW_COMMAND_TOGGLE_RETAIN_FILE_PATHS:
          _retainFilePaths->SetMarked(!_retainFilePaths->IsMarked());
       break;
@@ -4224,7 +4313,7 @@ void ShareWindow :: MessageReceived(BMessage * msg)
       case SHAREWINDOW_COMMAND_REMOVE_SESSION:
       {
          ShareFileTransfer * who;
-         if (msg->FindPointer("who", (void **) &who) == B_NO_ERROR)
+         if ((msg->FindPointer("who", (void **) &who) == B_NO_ERROR)&&(_transferList->HasItem(who)))
          {
             RemoveHandler(who);
             _transferList->RemoveItem(who);
@@ -5206,7 +5295,7 @@ QuitRequested()
       for (int i=_transferList->CountItems()-1; i>=0; i--)
       {
          ShareFileTransfer * next = (ShareFileTransfer *)_transferList->ItemAt(i);
-         if (next->IsFinished() == false) numInProgress++;
+         if ((next->IsFinished() == false)&&(next->IsHelper() == false)) numInProgress++;
       }
       
       if (numInProgress > 0)
@@ -5445,7 +5534,7 @@ RemoveUsersForConnection(ServerConnection * conn)
 
 void
 ShareWindow ::
-PutUser(ServerConnection * conn, const char * sessionID, const char * userName, const char * hostName, int port, bool * isBot, uint64 installID, const char * client, bool * supportsPartialHash, const String * keyFingerprint, bool * supportsRanges)
+PutUser(ServerConnection * conn, const char * sessionID, const char * userName, const char * hostName, int port, bool * isBot, uint64 installID, const char * client, bool * supportsPartialHash, const String * keyFingerprint, bool * supportsRanges, bool * supportsFileMD5)
 {
    const String userKey = MakeUserKey(conn, sessionID);
    bool addName = true;
@@ -5485,6 +5574,7 @@ PutUser(ServerConnection * conn, const char * sessionID, const char * userName, 
    if (supportsPartialHash) user->SetSupportsPartialHash(*supportsPartialHash);
    if (keyFingerprint) user->SetKeyFingerprint(*keyFingerprint);
    if (supportsRanges) user->SetSupportsRanges(*supportsRanges);
+   if (supportsFileMD5) user->SetSupportsFileMD5(*supportsFileMD5);
 
    bool isReadyForRestart = ((user->GetInstallID() > 0)&&((user->GetPort() > 0)||(user->GetFirewalled())));
 
@@ -5513,12 +5603,17 @@ RestartDownloadsFor(const RemoteUserItem * user, const ShareFileTransfer * optOn
    {
       ShareFileTransfer * next = (ShareFileTransfer *) _transferList->ItemAt(i);
       uint64 nrid = next->GetRemoteInstallID();
+
+      // Later sessions have higher IDs.  So this one still tries to reach a session that is gone.
+      const bool isOutdated = (((next->IsConnecting())||(next->IsAccepting()))&&(next->GetConn() == userConn)&&
+                               (atoi(user->GetSessionID()) > atoi(next->GetRemoteSessionID())));
       if (((optOnlyThis == NULL)||(optOnlyThis == next))&&
           ((nrid > 0)&&(nrid == user->GetInstallID()))&&
           (next->IsUploadSession() == false)&&
+          (next->IsHelper() == false)&&
           (next->IsConnected() == false)&&
-          (next->IsConnecting() == false)&&
-          (next->ErrorOccurred())&&
+          ((next->IsConnecting() == false)||(isOutdated))&&
+          ((next->ErrorOccurred())||(isOutdated))&&
           (next->SetLocalSessionID(nc->GetLocalSessionID()) == B_NO_ERROR)&&
           (SetupNewDownload(user, next, next->IsAcceptSession()) == B_NO_ERROR)) next->RestartSession();
    }
@@ -5622,12 +5717,16 @@ PutResult(ServerConnection * conn, const char * sessionID, const char * fileName
 
 void
 ShareWindow ::
-DownloadAllResults()
+DownloadAllResults(const char * optUserName)
 {
    int32 numItems = _resultsView->CountItems();
    if (numItems > 0)
    {
       _resultsView->Select(0, numItems-1);
+      if (optUserName)
+      {
+         for (int32 i=0; i<numItems; i++) if (strcmp(((RemoteFileItem *)_resultsView->ItemAt(i))->GetOwner()->GetDisplayHandle(), optUserName)) _resultsView->Deselect(i);
+      }
       PostMessage(SHAREWINDOW_COMMAND_BEGIN_DOWNLOADS);
    }
 }

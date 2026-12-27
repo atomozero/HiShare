@@ -18,8 +18,24 @@
   stops with a message instead of filling the disk, and isn't tried over and over.
 - Fixed: a download wasn't continued if its sender came back just while HiShare was
   still trying to reach him.
+- Fixed: when a sender came back with a new address, a download could go on trying the
+  old one for minutes.
 - Fixed: if the unfinished file changed while the download was being resumed, only
   the rest was saved, as if it were the whole file.
+
+### Downloading from several users at once
+- **Large files are downloaded from up to four users at the same time**, if the results
+  of the query show that others have the same file too. Select it from one of them; the
+  others appear below it in the list of transfers, each with his part.
+- The name and size alone say little, so only parts are used of which the MD5 of the
+  whole file is the same as the one of the user you have chosen. In the end the
+  complete file is verified again.
+- Whoever is slower, leaves or has another file never holds up the download. Others are
+  not asked for files that are done in less than ten seconds anyway.
+- The limit for the download speed applies to all of them together.
+- This works between users of HiShare 1.3 or later, and can be switched off (Settings,
+  Transfers). If you cancel the download or quit, only what came from the chosen user is
+  kept, plus the parts that have been appended already.
 
 ### Encryption
 - **File transfers between HiShare 1.3 and later are encrypted (TLS 1.3).** Every user
@@ -38,6 +54,10 @@
   removed ones are updated. Since the update to MUSCLE 6.11 the changes were only
   noticed after a restart.
 - Unfinished downloads are never shared.
+
+### Other
+- With a data directory of its own (`BESHARE_HOME`) a copy of HiShare now has its own
+  install ID too. Before, others took such copies for one and the same.
 
 ### Build
 - A changed header rebuilds everything that includes it.

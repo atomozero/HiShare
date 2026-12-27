@@ -483,6 +483,10 @@ static const char * _englishStrings[NUM_STRINGS] = {
    "Download stopped, the encryption key is not the one that belongs to ",                 // STR_WRONG_ENCRYPTION_KEY
    "Refused to send files without encryption to ",                                         // STR_REFUSED_UNENCRYPTED_UPLOAD
    " because this user can't encrypt transfers.",                                         // STR_BECAUSE_NO_ENCRYPTION
+   "Download large files from several users at once",                                      // STR_ST_SEVERAL_SENDERS
+   "part of the file, from ",                                                              // STR_PART_OF_THE_FILE_FROM
+   "Putting the parts together",                                                           // STR_JOINING_PARTS
+   "The parts from different users didn't fit together, starting again: ",                 // STR_PARTS_DONT_FIT
 };
 
 static const char _spanishShortcuts[NUM_SHORTCUTS] = {
@@ -2544,6 +2548,10 @@ static const char * _italianStrings[NUM_STRINGS] = {
    "Download fermato, la chiave di cifratura non è quella di ",                            // STR_WRONG_ENCRYPTION_KEY
    "Rifiutato l'invio di file senza cifratura a ",                                         // STR_REFUSED_UNENCRYPTED_UPLOAD
    " perché questo utente non può cifrare i trasferimenti.",                              // STR_BECAUSE_NO_ENCRYPTION
+   "Scarica i file grandi da più utenti insieme",                                          // STR_ST_SEVERAL_SENDERS
+   "parte del file, da ",                                                                  // STR_PART_OF_THE_FILE_FROM
+   "Unione delle parti",                                                                   // STR_JOINING_PARTS
+   "Le parti ricevute da utenti diversi non combaciano, si ricomincia: ",                  // STR_PARTS_DONT_FIT
 };
 
 static const char _russianShortcuts[NUM_SHORTCUTS] = {

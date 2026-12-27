@@ -32,7 +32,6 @@
 
 #include "md5.h"
 
-#define CACHED_MD5_HASH_NAME "BeShare:HashMD5"
 
 #if B_HOST_IS_BENDIAN
 void

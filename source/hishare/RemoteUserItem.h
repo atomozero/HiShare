@@ -30,6 +30,7 @@ public:
    void SetSupportsPartialHash(bool sph) {_supportsPartialHash = sph;}
    void SetKeyFingerprint(const String & f) {_keyFingerprint = f;}
    void SetSupportsRanges(bool s) {_supportsRanges = s;}
+   void SetSupportsFileMD5(bool s) {_supportsFileMD5 = s;}
 
    virtual void DrawItemColumn(BView* owner, BRect item_column_rect, int32 column_index, bool complete);
 
@@ -37,6 +38,7 @@ public:
    void RemoveFile(const char * fileName);
    void ClearFiles();
 
+   const RemoteFileItem * GetFile(const char * fileName) const {return _files.GetWithDefault(fileName, NULL);}
    int GetNumFiles() const {return _files.GetNumItems();}
 
    const char * GetSessionID() const {return _sessionID();}
@@ -53,6 +55,7 @@ public:
    bool GetSupportsPartialHash() const {return _supportsPartialHash;}
    const String & GetKeyFingerprint() const {return _keyFingerprint;}   // empty if he can't encrypt what he sends
    bool GetSupportsRanges() const {return _supportsRanges;}
+   bool GetSupportsFileMD5() const {return _supportsFileMD5;}   // and to start anywhere in a file
 
    int Compare(const RemoteUserItem * i2, int32 sortKey) const;
 
@@ -105,6 +108,7 @@ private:
    bool _supportsPartialHash;
    String _keyFingerprint;
    bool _supportsRanges;
+   bool _supportsFileMD5;
 
    Hashtable<const char *, RemoteFileItem *> _files;
 

@@ -849,7 +849,11 @@ MessageReceived(const MessageRef & msgRef)
                               bool ranges = false;
                               (void) pmsg->FindBool("supports_ranges", &ranges);
 
-                              ((ShareWindow *)Looper())->PutUser(_owner, sessionID(), name, hostName(), port, &isBot, installID, (clientStr.Length()>0)?clientStr():NULL,&sph,&fingerprint,&ranges);
+                              // See if he can help others with a part of a file
+                              bool fileMD5 = false;
+                              (void) pmsg->FindBool("supports_file_md5", &fileMD5);
+
+                              ((ShareWindow *)Looper())->PutUser(_owner, sessionID(), name, hostName(), port, &isBot, installID, (clientStr.Length()>0)?clientStr():NULL,&sph,&fingerprint,&ranges,&fileMD5);
                            }
                         }
                         else if (strncmp(nodeName, "userstatus", 9) == 0)
@@ -1246,6 +1250,7 @@ SetLocalUserName(const char * name)
          nameMessage()->AddString("version_name", "HiShare");
          nameMessage()->AddString("version_num", VERSION_STRING);
          nameMessage()->AddBool("supports_partial_hashing", true);  // as of 2.07, we support this feature
+         nameMessage()->AddBool("supports_file_md5", true);  // this build honors "unchecked" and "wantmd5", so others can download a part of a file from us
          nameMessage()->AddBool("supports_ranges", true);  // this build honors "maxbytes" byte-range requests (resume/swarming)
          if (GetTransferKeyFingerprint().HasChars()) nameMessage()->AddString("tls_fingerprint", GetTransferKeyFingerprint());  // so that others can encrypt what they download from us (see TransferSecurity.h)
          SetDataNodeValue("beshare/name", nameMessage);

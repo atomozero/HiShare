@@ -52,4 +52,7 @@ void MD5Transform(UWORD32 buf[4], UWORD32 const in[16]);
  */
 status_t HashFileMD5(const BEntry & file, off_t & len, off_t offset, off_t & retBytesHashed, uint8 *returnDigest, volatile bool * optShutdownFlag);
 
+// The attribute that HashFileMD5() keeps the MD5 of whole files in
+#define CACHED_MD5_HASH_NAME "BeShare:HashMD5"
+
 #endif /* !MD5_H */
