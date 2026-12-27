@@ -4,6 +4,7 @@
 // keep these AFTER the MUSCLE includes, or Windows throws a fit
 #include <openssl/bio.h>
 #include <openssl/err.h>
+#include <errno.h>
 #include <openssl/ssl.h>
 
 namespace muscle {
@@ -168,7 +169,9 @@ int32 SSLSocketDataIO :: Read(void *buffer, uint32 size)
    if (_ssl == NULL) return -1;
 
    ERR_clear_error();  // or SSL_get_error() might tell us about an older problem
+   errno = 0;
    int32 bytes = SSL_read(CAST_SSL, buffer, size);
+   if ((bytes < 0)&&(errno == ENOTCONN)) return -1;  // OpenSSL would try this again and again
         if (bytes > 0) _sslState &= ~(SSL_STATE_READ_WANTS_READABLE_SOCKET | SSL_STATE_READ_WANTS_WRITEABLE_SOCKET);
    else if (bytes == 0) return -1;  // connection was terminated
    else
@@ -218,7 +221,9 @@ int32 SSLSocketDataIO :: Write(const void *buffer, uint32 size)
    }
 
    ERR_clear_error();
+   errno = 0;
    int32 bytes = SSL_write(CAST_SSL, _unfinishedWrite, _unfinishedWriteSize);
+   if ((bytes < 0)&&(errno == ENOTCONN)) return -1;  // OpenSSL would try this again and again
    if (bytes > 0)
    {
       _sslState &= ~(SSL_STATE_WRITE_WANTS_READABLE_SOCKET | SSL_STATE_WRITE_WANTS_WRITEABLE_SOCKET);

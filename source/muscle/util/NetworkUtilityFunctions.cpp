@@ -995,7 +995,9 @@ status_t FinalizeAsyncConnect(const ConstSocketRef & sock)
       memset(&junk, 0, sizeof(junk));
       return (connect(fd, (struct sockaddr *) &junk, sizeof(junk)) == 0) ? B_NO_ERROR : B_ERROR;
    }
-#elif defined(__FreeBSD__) || defined(BSD)
+#elif defined(__FreeBSD__) || defined(BSD) || defined(__HAIKU__)
+   // Under Haiku, sending nothing always works, even if the connection was refused.
+   //
    // Nathan Whitehorn reports that send() doesn't do this trick under FreeBSD 7,
    // so for BSD we'll call getpeername() instead.  -- jaf
    struct sockaddr_in junk;
