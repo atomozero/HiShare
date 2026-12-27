@@ -2157,7 +2157,7 @@ DownloadsFinished()
    ((ShareWindow*)Looper())->DoBeep(SYSTEM_SOUND_DOWNLOAD_FINISHED);
    String detail = (_currentFileName.Length() > 0) ? _currentFileName : String("File transfer");
    if (_remoteUserName.Length() > 0) { detail += " ("; detail += _remoteUserName; detail += ")"; }
-   ShowNotification("HiShare Downloads", "Download complete", detail.Cstr());
+   ShowNotification(str(STR_NOTIFY_DOWNLOADS), str(STR_NOTIFY_DOWNLOAD_COMPLETE), detail.Cstr());
 }
 
 

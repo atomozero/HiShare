@@ -324,10 +324,10 @@ ChatTextReceivedBeep(bool isPersonal, bool mentionsName)
       // Only pop a desktop notification when this window isn't the active one,
       // so we don't distract the user while they're already reading the chat.
       if (IsActive() == false)
-         ShowNotification("HiShare Chat",
-                          isPersonal ? "Private message" : "You were mentioned",
-                          isPersonal ? "You received a private message in HiShare."
-                                     : "Your name was mentioned in HiShare chat.");
+         ShowNotification(str(STR_NOTIFY_CHAT),
+                          isPersonal ? str(STR_NOTIFY_PRIVATE_TITLE) : str(STR_NOTIFY_MENTION_TITLE),
+                          isPersonal ? str(STR_NOTIFY_PRIVATE)
+                                     : str(STR_NOTIFY_MENTION));
    }
 }
 

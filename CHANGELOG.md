@@ -56,6 +56,11 @@
 - Unfinished downloads are never shared.
 
 ### Other
+- The remaining menu entries, messages and notifications can be translated, and are in
+  Italian.
+- New users connect to beshare.tycomsystems.com first; coquilletkd.com didn't answer
+  anymore. It is still in the list.
+- The window with a file's information says HiShare now, not BeShare.
 - With a data directory of its own (`BESHARE_HOME`) a copy of HiShare now has its own
   install ID too. Before, others took such copies for one and the same.
 

@@ -49,7 +49,7 @@ struct InfoPanel : public BWindow {
 
 
 InfoPanel::InfoPanel(BRect frame)
-				: BWindow(frame, "BeShare - Remote File Info", B_DOCUMENT_WINDOW, 0)
+				: BWindow(frame, str(STR_REMOTE_FILE_INFO), B_DOCUMENT_WINDOW, 0)
 {
 	frame.InsetBy(B_V_SCROLL_BAR_WIDTH/2, B_H_SCROLL_BAR_HEIGHT/2);
 	frame.OffsetTo(0, 0);
@@ -96,7 +96,7 @@ ShowInfo(const BMessage & filelistMsg)
 		else {
 			DPRINTF(("No Info for %s:\n", item->GetFileName());)
 			panel->text->SetFontAndColor(&panel->boldfont);
-			panel->text->Insert("No info for ");
+			panel->text->Insert(str(STR_NO_INFO_FOR));
 			panel->text->Insert(item->GetFileName());
 			panel->text->Insert("...\n\n");
 		}

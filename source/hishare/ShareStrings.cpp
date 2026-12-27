@@ -487,6 +487,39 @@ static const char * _englishStrings[NUM_STRINGS] = {
    "part of the file, from ",                                                              // STR_PART_OF_THE_FILE_FROM
    "Putting the parts together",                                                           // STR_JOINING_PARTS
    "The parts from different users didn't fit together, starting again: ",                 // STR_PARTS_DONT_FIT
+   "Settings\xE2\x80\xA6",                                                                 // STR_SETTINGS_MENU
+   "Test external reachability",                                                           // STR_TEST_REACHABILITY
+   "Testing whether you are reachable from the internet...",                               // STR_TESTING_REACHABILITY
+   "Could not start the reachability test.",                                               // STR_CANT_TEST_REACHABILITY
+   "Reachable from the internet",                                                          // STR_NOTIFY_REACHABLE
+   "Not reachable (behind NAT)",                                                           // STR_NOTIFY_NOT_REACHABLE
+   "Reachability unknown",                                                                 // STR_NOTIFY_REACHABILITY_UNKNOWN
+   "Automatic port forwarding skipped: no local port is available for incoming transfers.",// STR_NO_PORT_TO_FORWARD
+   "Couldn't start the automatic port forwarding.",                                        // STR_CANT_START_PORT_FORWARDING
+   "\"I'm behind a firewall\" was switched on automatically: you are not reachable from the internet. Users who are not behind a firewall can still download from you.",// STR_FIREWALLED_ENABLED
+   "\"I'm behind a firewall\" was switched off automatically: you are reachable from the internet, so others can download from you directly.",// STR_FIREWALLED_DISABLED
+   "\"I'm behind a firewall\" was switched on again: the router doesn't forward the port anymore, so direct downloads may not work.",// STR_FIREWALLED_ENABLED_AGAIN
+   "Added one item to your shared folder.",                                                // STR_ADDED_ONE_TO_SHARED
+   "Added %ld items to your shared folder.",                                               // STR_ADDED_TO_SHARED
+   "Those items are already in your shared folder.",                                       // STR_ALREADY_SHARED
+   "There is already a connection to that server.",                                        // STR_ALREADY_CONNECTED_TO_SERVER
+   "Removed the connection to ",                                                           // STR_REMOVED_CONNECTION_TO
+   "(no server)",                                                                          // STR_NO_SERVER
+   " (primary)",                                                                           // STR_PRIMARY_CONNECTION
+   "  - connecting",                                                                       // STR_CONNECTION_IS_CONNECTING
+   "  - offline",                                                                          // STR_CONNECTION_IS_OFFLINE
+   "Remove",                                                                               // STR_REMOVE_CONNECTION
+   "Couldn't connect directly to ",                                                        // STR_COULDNT_CONNECT_DIRECTLY_TO
+   ", asking for a connection from the other side instead.",                               // STR_RETRYING_VIA_CONNECT_BACK
+   "HiShare Downloads",                                                                    // STR_NOTIFY_DOWNLOADS
+   "Download complete",                                                                    // STR_NOTIFY_DOWNLOAD_COMPLETE
+   "HiShare Chat",                                                                         // STR_NOTIFY_CHAT
+   "Private message",                                                                      // STR_NOTIFY_PRIVATE_TITLE
+   "You received a private message in HiShare.",                                           // STR_NOTIFY_PRIVATE
+   "You were mentioned",                                                                   // STR_NOTIFY_MENTION_TITLE
+   "Your name was mentioned in HiShare chat.",                                             // STR_NOTIFY_MENTION
+   "HiShare: file information",                                                            // STR_REMOTE_FILE_INFO
+   "No information about ",                                                                // STR_NO_INFO_FOR
 };
 
 static const char _spanishShortcuts[NUM_SHORTCUTS] = {
@@ -2552,6 +2585,39 @@ static const char * _italianStrings[NUM_STRINGS] = {
    "parte del file, da ",                                                                  // STR_PART_OF_THE_FILE_FROM
    "Unione delle parti",                                                                   // STR_JOINING_PARTS
    "Le parti ricevute da utenti diversi non combaciano, si ricomincia: ",                  // STR_PARTS_DONT_FIT
+   "Impostazioni\xE2\x80\xA6",                                                             // STR_SETTINGS_MENU
+   "Verifica la raggiungibilità dall'esterno",                                             // STR_TEST_REACHABILITY
+   "Verifica se sei raggiungibile da internet...",                                         // STR_TESTING_REACHABILITY
+   "Impossibile avviare la verifica di raggiungibilità.",                                  // STR_CANT_TEST_REACHABILITY
+   "Raggiungibile da internet",                                                            // STR_NOTIFY_REACHABLE
+   "Non raggiungibile (dietro NAT)",                                                       // STR_NOTIFY_NOT_REACHABLE
+   "Raggiungibilità sconosciuta",                                                          // STR_NOTIFY_REACHABILITY_UNKNOWN
+   "Apertura automatica della porta saltata: nessuna porta locale disponibile per i trasferimenti in arrivo.",// STR_NO_PORT_TO_FORWARD
+   "Impossibile avviare l'apertura automatica della porta.",                               // STR_CANT_START_PORT_FORWARDING
+   "\"Sono dietro un firewall\" è stato attivato automaticamente: non sei raggiungibile da internet. Gli utenti che non sono dietro un firewall possono comunque scaricare da te.",// STR_FIREWALLED_ENABLED
+   "\"Sono dietro un firewall\" è stato disattivato automaticamente: sei raggiungibile da internet, quindi gli altri possono scaricare direttamente da te.",// STR_FIREWALLED_DISABLED
+   "\"Sono dietro un firewall\" è stato riattivato: il router non inoltra più la porta, quindi i download diretti potrebbero non funzionare.",// STR_FIREWALLED_ENABLED_AGAIN
+   "Aggiunto un elemento alla cartella condivisa.",                                        // STR_ADDED_ONE_TO_SHARED
+   "Aggiunti %ld elementi alla cartella condivisa.",                                       // STR_ADDED_TO_SHARED
+   "Quegli elementi sono già nella cartella condivisa.",                                   // STR_ALREADY_SHARED
+   "C'è già una connessione a quel server.",                                               // STR_ALREADY_CONNECTED_TO_SERVER
+   "Rimossa la connessione a ",                                                            // STR_REMOVED_CONNECTION_TO
+   "(nessun server)",                                                                      // STR_NO_SERVER
+   " (principale)",                                                                        // STR_PRIMARY_CONNECTION
+   "  - connessione in corso",                                                             // STR_CONNECTION_IS_CONNECTING
+   "  - non connesso",                                                                     // STR_CONNECTION_IS_OFFLINE
+   "Rimuovi",                                                                              // STR_REMOVE_CONNECTION
+   "Impossibile collegarsi direttamente a ",                                               // STR_COULDNT_CONNECT_DIRECTLY_TO
+   ", si chiede di collegarsi dall'altra parte.",                                          // STR_RETRYING_VIA_CONNECT_BACK
+   "Download di HiShare",                                                                  // STR_NOTIFY_DOWNLOADS
+   "Download completato",                                                                  // STR_NOTIFY_DOWNLOAD_COMPLETE
+   "Chat di HiShare",                                                                      // STR_NOTIFY_CHAT
+   "Messaggio privato",                                                                    // STR_NOTIFY_PRIVATE_TITLE
+   "Hai ricevuto un messaggio privato in HiShare.",                                        // STR_NOTIFY_PRIVATE
+   "Qualcuno ti ha nominato",                                                              // STR_NOTIFY_MENTION_TITLE
+   "Il tuo nome è stato scritto nella chat di HiShare.",                                   // STR_NOTIFY_MENTION
+   "HiShare: informazioni sul file",                                                       // STR_REMOTE_FILE_INFO
+   "Nessuna informazione su ",                                                             // STR_NO_INFO_FOR
 };
 
 static const char _russianShortcuts[NUM_SHORTCUTS] = {

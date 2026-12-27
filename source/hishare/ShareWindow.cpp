@@ -867,9 +867,9 @@ private:
 // add them at run time based on the servers.txt file it downloads
 static const char * _defaultServers[] =
 {
-   "coquilletkd.com",    // bbjimmy's server
-   "beshare.tycomsystems.com", // Minox's Server
+   "beshare.tycomsystems.com", // Minox's Server.  The first one is what new users connect to
    "beshare.agmsmith.ca", // Alexander G. M. Smith's server
+   "coquilletkd.com",    // bbjimmy's server (didn't answer in December 2026)
 };
 
 // Resolve the host part of a "host" or "host:port" server string to an IPv4 address
@@ -1827,12 +1827,12 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
    // rather than a str() token: the per-language string arrays are positional.)
    if (settingsMsg.FindBool("autoportforward", &_autoPortForwardEnabled) != B_NO_ERROR)
       _autoPortForwardEnabled = true;
-   _autoPortForward = new BMenuItem("Auto-Forward Port (UPnP/NAT-PMP)", new BMessage(SHAREWINDOW_COMMAND_TOGGLE_AUTO_PORT_FORWARD));
+   _autoPortForward = new BMenuItem(str(STR_ST_AUTO_PORT), new BMessage(SHAREWINDOW_COMMAND_TOGGLE_AUTO_PORT_FORWARD));
    _autoPortForward->SetMarked(_autoPortForwardEnabled);
    settingsMenu->AddItem(_autoPortForward);
 
    // Actively test whether we are reachable from the internet (catches CGNAT/double-NAT).
-   settingsMenu->AddItem(new BMenuItem("Test External Reachability", new BMessage(SHAREWINDOW_COMMAND_TEST_REACHABILITY)));
+   settingsMenu->AddItem(new BMenuItem(str(STR_TEST_REACHABILITY), new BMessage(SHAREWINDOW_COMMAND_TEST_REACHABILITY)));
 
    if (_autoPortForwardEnabled) StartPortMapper();
 
@@ -1841,7 +1841,7 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
    if (settingsMsg.FindBool("shownotifications", &showNotifications) != B_NO_ERROR)
       showNotifications = true;
    SetNotificationsEnabled(showNotifications);
-   _showNotifications = new BMenuItem("Show Desktop Notifications", new BMessage(SHAREWINDOW_COMMAND_TOGGLE_NOTIFICATIONS));
+   _showNotifications = new BMenuItem(str(STR_ST_SHOW_NOTIF), new BMessage(SHAREWINDOW_COMMAND_TOGGLE_NOTIFICATIONS));
    _showNotifications->SetMarked(showNotifications);
    settingsMenu->AddItem(_showNotifications);
 
@@ -1854,7 +1854,7 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
 
    // Finish the File menu: the categorised Settings window, then Quit, at the bottom.
    fileMenu->AddItem(new BSeparatorItem);
-   fileMenu->AddItem(new BMenuItem("Settings" B_UTF8_ELLIPSIS, new BMessage(SHAREWINDOW_COMMAND_OPEN_SETTINGS), ','));
+   fileMenu->AddItem(new BMenuItem(str(STR_SETTINGS_MENU), new BMessage(SHAREWINDOW_COMMAND_OPEN_SETTINGS), ','));
    fileMenu->AddItem(new BSeparatorItem);
    fileMenu->AddItem(new BMenuItem(str(STR_QUIT), new BMessage(B_QUIT_REQUESTED), shortcut(SHORTCUT_QUIT)));
 
@@ -2486,7 +2486,7 @@ StartPortMapper()
    uint16 port = _acceptThread.GetPort();
    if (port == 0)
    {
-      LogMessage(LOG_WARNING_MESSAGE, "Automatic port forwarding skipped: no local accept port is available.");
+      LogMessage(LOG_WARNING_MESSAGE, str(STR_NO_PORT_TO_FORWARD));
       return;
    }
 
@@ -2495,7 +2495,7 @@ StartPortMapper()
    {
       delete _portMapper;
       _portMapper = NULL;
-      LogMessage(LOG_ERROR_MESSAGE, "Couldn't start the automatic port-forwarding thread.");
+      LogMessage(LOG_ERROR_MESSAGE, str(STR_CANT_START_PORT_FORWARDING));
    }
 }
 
@@ -2544,10 +2544,11 @@ AddDroppedRefsToShared(const BMessage * msg)
    if (added > 0)
    {
       char buf[128];
-      snprintf(buf, sizeof(buf), "Added %ld item%s to your shared folder.", (long)added, (added == 1) ? "" : "s");
+      if (added == 1) strlcpy(buf, str(STR_ADDED_ONE_TO_SHARED), sizeof(buf));
+                 else snprintf(buf, sizeof(buf), str(STR_ADDED_TO_SHARED), (long)added);
       LogMessage(LOG_INFORMATION_MESSAGE, buf);
    }
-   else if (skipped > 0) LogMessage(LOG_INFORMATION_MESSAGE, "Those items are already in your shared folder.");
+   else if (skipped > 0) LogMessage(LOG_INFORMATION_MESSAGE, str(STR_ALREADY_SHARED));
 }
 
 void
@@ -3876,10 +3877,10 @@ void ShareWindow :: MessageReceived(BMessage * msg)
       break;
 
       case SHAREWINDOW_COMMAND_TEST_REACHABILITY:
-         LogMessage(LOG_INFORMATION_MESSAGE, "Testing whether you are reachable from the internet...");
+         LogMessage(LOG_INFORMATION_MESSAGE, str(STR_TESTING_REACHABILITY));
          if (_portMapper == NULL) StartPortMapper();  // spin up the worker (it also attempts a mapping)
          if (_portMapper) _portMapper->ProbeReachability();
-         else LogMessage(LOG_WARNING_MESSAGE, "Could not start the reachability probe.");
+         else LogMessage(LOG_WARNING_MESSAGE, str(STR_CANT_TEST_REACHABILITY));
       break;
 
       case SHAREWINDOW_COMMAND_PROMPT_USER_STATUS:
@@ -3988,9 +3989,9 @@ void ShareWindow :: MessageReceived(BMessage * msg)
                UpdateTitleBar();
             }
             ShowNotification("HiShare",
-                             (reachable == 1) ? "Reachable from the internet"
-                           : (reachable == 0) ? "Not reachable (behind NAT)"
-                                              : "Reachability unknown",
+                             (reachable == 1) ? str(STR_NOTIFY_REACHABLE)
+                           : (reachable == 0) ? str(STR_NOTIFY_NOT_REACHABLE)
+                                              : str(STR_NOTIFY_REACHABILITY_UNKNOWN),
                              text ? text : "");
 
             // Refresh the Settings window's status line, if one is open (a dead
@@ -4020,8 +4021,8 @@ void ShareWindow :: MessageReceived(BMessage * msg)
                   _mapperClearedFirewalled = (wantFirewalled == false);
                   LogMessage(wantFirewalled ? LOG_WARNING_MESSAGE : LOG_INFORMATION_MESSAGE,
                      wantFirewalled
-                       ? "Enabled \"I'm Firewalled\" automatically: you are not reachable from the internet (NAT/CGNAT), so others can't connect to you directly — firewalled mode lets non-firewalled peers still download from you."
-                       : "Disabled \"I'm Firewalled\" automatically: you are reachable from the internet, so others can download from you directly.");
+                       ? str(STR_FIREWALLED_ENABLED)
+                       : str(STR_FIREWALLED_DISABLED));
                }
             }
             break;
@@ -4075,7 +4076,7 @@ void ShareWindow :: MessageReceived(BMessage * msg)
                {
                   SetFirewalledMode(_userIntendedFirewalled);
                   if (_userIntendedFirewalled)
-                     LogMessage(LOG_WARNING_MESSAGE, "Re-enabled \"I'm Firewalled\": the router port forwarding was lost, so direct downloads may no longer work.");
+                     LogMessage(LOG_WARNING_MESSAGE, str(STR_FIREWALLED_ENABLED_AGAIN));
                }
             }
          }
@@ -4341,7 +4342,7 @@ void ShareWindow :: MessageReceived(BMessage * msg)
                // An offline connection to that server (e.g. restored from the
                // last session) just gets brought back online; only complain if
                // it's already up.
-               if ((existing->IsConnected())||(existing->IsConnecting())) LogMessage(LOG_WARNING_MESSAGE, "There is already a connection to that server.");
+               if ((existing->IsConnected())||(existing->IsConnecting())) LogMessage(LOG_WARNING_MESSAGE, str(STR_ALREADY_CONNECTED_TO_SERVER));
                else
                {
                   ResetAutoReconnectState(existing, true);
@@ -4491,7 +4492,7 @@ void ShareWindow :: MessageReceived(BMessage * msg)
             if (conn == PrimaryConnection()) PostMessage(SHAREWINDOW_COMMAND_DISCONNECT_FROM_SERVER);
             else
             {
-               String s("Removed server connection to ");
+               String s(str(STR_REMOVED_CONNECTION_TO));
                s += conn->GetServerName();
                RemoveConnection(conn);
                UpdateServerColumnVisibility();
@@ -4546,9 +4547,9 @@ void ShareWindow :: MessageReceived(BMessage * msg)
                if ((who->SetLocalSessionID(nc->GetLocalSessionID()) == B_NO_ERROR)&&
                    (SetupNewDownload(user, who, true) == B_NO_ERROR))
                {
-                  String s("Couldn't connect directly to ");
+                  String s(str(STR_COULDNT_CONNECT_DIRECTLY_TO));
                   s += user->GetUserString();
-                  s += "; retrying the download via a connect-back request.";
+                  s += str(STR_RETRYING_VIA_CONNECT_BACK);
                   LogMessage(LOG_INFORMATION_MESSAGE, s());
                   who->RestartSession();
                   RefreshTransferItem(who);
@@ -4912,23 +4913,23 @@ ShareWindow :: MenusBeginning()
       for (uint32 i=0; i<_connections.GetNumItems(); i++)
       {
          ServerConnection * conn = _connections[i];
-         String label = (conn->GetServerName().Length() > 0) ? conn->GetServerName() : String("(no server)");
-         if (i == 0) label += " (primary)";
-              if (conn->IsConnecting())         label += "  - connecting";
-         else if (conn->IsConnected() == false) label += "  - offline";
+         String label = (conn->GetServerName().Length() > 0) ? conn->GetServerName() : String(str(STR_NO_SERVER));
+         if (i == 0) label += str(STR_PRIMARY_CONNECTION);
+              if (conn->IsConnecting())         label += str(STR_CONNECTION_IS_CONNECTING);
+         else if (conn->IsConnected() == false) label += str(STR_CONNECTION_IS_OFFLINE);
 
          BMenu * sub = new BMenu(label());
 
          const bool online = ((conn->IsConnected())||(conn->IsConnecting()));
          BMessage * m = new BMessage(online ? SHAREWINDOW_COMMAND_DISCONNECT_CONNECTION : SHAREWINDOW_COMMAND_CONNECT_CONNECTION);
          m->AddInt32("connid", conn->GetConnID());
-         sub->AddItem(new BMenuItem(online ? str(STR_DISCONNECT) : "Connect", m));
+         sub->AddItem(new BMenuItem(online ? str(STR_DISCONNECT) : str(STR_ST_CONNECT_BTN), m));
 
          if (i > 0)
          {
             BMessage * rm = new BMessage(SHAREWINDOW_COMMAND_REMOVE_CONNECTION);
             rm->AddInt32("connid", conn->GetConnID());
-            sub->AddItem(new BMenuItem("Remove", rm));
+            sub->AddItem(new BMenuItem(str(STR_REMOVE_CONNECTION), rm));
          }
 
          BMenuItem * subItem = new BMenuItem(sub);   // the submenu supplies the label
