@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## HiShare 1.2-3 (December 2026)
+
+Interface fixes.
 
 ### Interface
 - **The transfers no longer disappear** (#2). Dragging the divider to the right
