@@ -1,4 +1,4 @@
-1	Dutch	application/x-vnd.HiShare	4117287388
+1	Dutch	application/x-vnd.HiShare	3894390659
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Weiger Gebruiker Voor
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -120,6 +120,7 @@ Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned i
 Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		Aktie
 Startup commands cleared.	ShareStrings		Opstart commando's opgeschoond.
+Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
 Transferred this session:  %s down, %s up.	ShareStrings		Overdracht deze sessie:  %s down, %s up.
 set font	ShareStrings		set font
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
@@ -224,11 +225,13 @@ File Size	ShareStrings		Bestands Grootte
 Revert	ShareStrings		Herstel
 Auto Away	ShareStrings		Automatisch Weg
 Network & reachability	ShareStrings		Network & reachability
+No users online	ShareStrings		No users online
 Disabled	ShareStrings		Uitgeschakeld
 No information about 	ShareStrings		No information about 
 Switch to Page	ShareStrings		Ga naar Pagina
 An Error Occurred.	ShareStrings		Er is een fout opgetreden.
 Connecting to server...	ShareStrings		Verbinden met server...
+No files to show â connect and run a query	ShareStrings		No files to show â connect and run a query
 Connection established.	ShareStrings		Verbinding opgebouwd.
 Clear Finished/Failed Transfers	ShareStrings		Maak beeindigde/mislukte Transmissies schoon
 bytes/second	ShareStrings		bytes/seconde

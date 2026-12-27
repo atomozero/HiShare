@@ -1,4 +1,4 @@
-1	Korean	application/x-vnd.HiShare	4117287388
+1	Korean	application/x-vnd.HiShare	3894390659
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Ban User For
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -120,6 +120,7 @@ Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned i
 Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		행동
 Startup commands cleared.	ShareStrings		시작시 명령을 지웠음.
+Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
 Transferred this session:  %s down, %s up.	ShareStrings		Transferred this session:  %s down, %s up.
 set font	ShareStrings		set font
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
@@ -224,11 +225,13 @@ File Size	ShareStrings		파일 크기
 Revert	ShareStrings		Revert
 Auto Away	ShareStrings		자동으로 자리비움
 Network & reachability	ShareStrings		Network & reachability
+No users online	ShareStrings		No users online
 Disabled	ShareStrings		사용 불능
 No information about 	ShareStrings		No information about 
 Switch to Page	ShareStrings		페이지로 전환
 An Error Occurred.	ShareStrings		에러가 발생했음.
 Connecting to server...	ShareStrings		서버에 접속중...
+No files to show â connect and run a query	ShareStrings		No files to show â connect and run a query
 Connection established.	ShareStrings		Connection established.
 Clear Finished/Failed Transfers	ShareStrings		완료/실패한 전송 삭제
 bytes/second	ShareStrings		bytes/second

@@ -1,4 +1,4 @@
-1	Chinese	application/x-vnd.HiShare	4117287388
+1	Chinese	application/x-vnd.HiShare	3894390659
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		禁用用户
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -120,6 +120,7 @@ Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned i
 Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		动作
 Startup commands cleared.	ShareStrings		启动命令已清除。
+Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
 Transferred this session:  %s down, %s up.	ShareStrings		该传输对话状态： %s 已下载， %s 已上传。
 set font	ShareStrings		set font
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
@@ -224,11 +225,13 @@ File Size	ShareStrings		文件大小
 Revert	ShareStrings		恢复
 Auto Away	ShareStrings		自动离开
 Network & reachability	ShareStrings		Network & reachability
+No users online	ShareStrings		No users online
 Disabled	ShareStrings		禁用
 No information about 	ShareStrings		No information about 
 Switch to Page	ShareStrings		切换到页
 An Error Occurred.	ShareStrings		未知错误
 Connecting to server...	ShareStrings		服务器连接中...
+No files to show â connect and run a query	ShareStrings		No files to show â connect and run a query
 Connection established.	ShareStrings		连接成功。
 Clear Finished/Failed Transfers	ShareStrings		清空已完成或错误下载任务
 bytes/second	ShareStrings		比特/秒

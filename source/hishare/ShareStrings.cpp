@@ -520,6 +520,9 @@ static const char * _englishStrings[NUM_STRINGS] = {
    "Your name was mentioned in HiShare chat.",                                             // STR_NOTIFY_MENTION
    "HiShare: file information",                                                            // STR_REMOTE_FILE_INFO
    "No information about ",                                                                // STR_NO_INFO_FOR
+   "No files to show \xE2\x80\x94 connect and run a query",                                // STR_NO_FILES_TO_SHOW
+   "No users online",                                                                      // STR_NO_USERS_ONLINE
+   "Connection limit reached (%d servers).",                                               // STR_CONNECTION_LIMIT_REACHED
 };
 
 static const char _spanishShortcuts[NUM_SHORTCUTS] = {
@@ -2618,6 +2621,9 @@ static const char * _italianStrings[NUM_STRINGS] = {
    "Il tuo nome è stato scritto nella chat di HiShare.",                                   // STR_NOTIFY_MENTION
    "HiShare: informazioni sul file",                                                       // STR_REMOTE_FILE_INFO
    "Nessuna informazione su ",                                                             // STR_NO_INFO_FOR
+   "Nessun file da mostrare \xE2\x80\x94 collegati e avvia una ricerca",                   // STR_NO_FILES_TO_SHOW
+   "Nessun utente collegato",                                                              // STR_NO_USERS_ONLINE
+   "Raggiunto il limite di connessioni (%d server).",                                      // STR_CONNECTION_LIMIT_REACHED
 };
 
 static const char _russianShortcuts[NUM_SHORTCUTS] = {

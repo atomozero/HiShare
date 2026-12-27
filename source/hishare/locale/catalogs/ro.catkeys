@@ -1,4 +1,4 @@
-1	Romanian	application/x-vnd.HiShare	4117287388
+1	Romanian	application/x-vnd.HiShare	3894390659
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Restrictioneza User Pentru
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -120,6 +120,7 @@ Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned i
 Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		Actiune
 Startup commands cleared.	ShareStrings		Comenzile startup sterse.
+Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
 Transferred this session:  %s down, %s up.	ShareStrings		Transferred this session:  %s down, %s up.
 set font	ShareStrings		set font
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
@@ -224,11 +225,13 @@ File Size	ShareStrings		Marime Fisier
 Revert	ShareStrings		Revert
 Auto Away	ShareStrings		Auto Away
 Network & reachability	ShareStrings		Network & reachability
+No users online	ShareStrings		No users online
 Disabled	ShareStrings		Dezactivat
 No information about 	ShareStrings		No information about 
 Switch to Page	ShareStrings		Comuteaza la Pagina
 An Error Occurred.	ShareStrings		O Eroare A Avut Loc.
 Connecting to server...	ShareStrings		Conectare la server...
+No files to show â connect and run a query	ShareStrings		No files to show â connect and run a query
 Connection established.	ShareStrings		Conexiune facuta.
 Clear Finished/Failed Transfers	ShareStrings		Inlatura Transferurile Terminate/Esuate
 bytes/second	ShareStrings		bytes/secunda

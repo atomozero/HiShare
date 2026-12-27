@@ -1,4 +1,4 @@
-1	Spanish	application/x-vnd.HiShare	4117287388
+1	Spanish	application/x-vnd.HiShare	3894390659
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Prohibir Usuario Para
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -120,6 +120,7 @@ Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned i
 Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		Acción
 Startup commands cleared.	ShareStrings		Comandos de inicio borrados
+Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
 Transferred this session:  %s down, %s up.	ShareStrings		Transferencias durante esta sesión:  %s descargado, %s subido.
 set font	ShareStrings		establecer fuente
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
@@ -224,11 +225,13 @@ File Size	ShareStrings		Tamaño
 Revert	ShareStrings		Deshacer
 Auto Away	ShareStrings		Estado Ausente Automático
 Network & reachability	ShareStrings		Network & reachability
+No users online	ShareStrings		No users online
 Disabled	ShareStrings		Deshabilitado
 No information about 	ShareStrings		No information about 
 Switch to Page	ShareStrings		Mueva a Pagina
 An Error Occurred.	ShareStrings		se produjo un error.
 Connecting to server...	ShareStrings		Conectando a servidor...
+No files to show â connect and run a query	ShareStrings		No files to show â connect and run a query
 Connection established.	ShareStrings		Conexión establecida.
 Clear Finished/Failed Transfers	ShareStrings		Limpiar Transferencias Terminadas/Erróneas
 bytes/second	ShareStrings		bytes/segundo

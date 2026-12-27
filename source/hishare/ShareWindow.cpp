@@ -670,7 +670,7 @@ public:
          font_height fh; f.GetHeight(&fh);
          SetHighColor(HeaderBanner::Blend(ui_color(B_LIST_ITEM_TEXT_COLOR), ui_color(B_LIST_BACKGROUND_COLOR), 0.58f));
          SetLowColor(ViewColor());
-         const char * msg = "No files to show \xE2\x80\x94 connect and run a query";
+         const char * msg = str(STR_NO_FILES_TO_SHOW);
          float tw = f.StringWidth(msg);
          DrawString(msg, BPoint((b.left + b.right - tw) / 2.0f, (b.top + b.bottom) / 2.0f + (fh.ascent - fh.descent) / 2.0f));
       }
@@ -756,7 +756,7 @@ public:
          BFont f(be_plain_font); SetFont(&f);
          font_height fh; f.GetHeight(&fh);
          SetHighColor(HeaderBanner::Blend(ui_color(B_LIST_ITEM_TEXT_COLOR), ui_color(B_LIST_BACKGROUND_COLOR), 0.58f));
-         const char * msg = "No users online";
+         const char * msg = str(STR_NO_USERS_ONLINE);
          float tw = f.StringWidth(msg);
          DrawString(msg, BPoint((b.left + b.right - tw) / 2.0f, (b.top + b.bottom) / 2.0f + (fh.ascent - fh.descent) / 2.0f));
       }
@@ -4360,7 +4360,7 @@ void ShareWindow :: MessageReceived(BMessage * msg)
                else
                {
                   char buf[80];
-                  snprintf(buf, sizeof(buf), "Connection limit reached (%d servers).", (int) MAX_SERVER_CONNECTIONS);
+                  snprintf(buf, sizeof(buf), str(STR_CONNECTION_LIMIT_REACHED), (int) MAX_SERVER_CONNECTIONS);
                   LogMessage(LOG_ERROR_MESSAGE, buf);
                }
             }
