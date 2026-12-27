@@ -26,6 +26,7 @@ enum {
 };
 
 class MD5Looper;
+class TransferDiskLooper;
 class ShareNetClient;
 class ServerConnection;
 
@@ -256,7 +257,9 @@ public:
       TRANSFER_COMMAND_MD5_SEND_READ_DONE, // sent to us by our MD5Looper when it's done
       TRANSFER_COMMAND_MD5_RECV_READ_DONE, // sent to us by our MD5Looper when it's done
       TRANSFER_COMMAND_PEER_ID,            // just communicates the requester's name & sessionID
-      TRANSFER_COMMAND_REJECTED            // tell wannabe downloader his requested has been denied
+      TRANSFER_COMMAND_REJECTED,           // tell wannabe downloader his requested has been denied
+      // The codes above are part of the protocol:  add new ones only below
+      TRANSFER_COMMAND_DISK_ACCESS_DONE    // sent to us by our TransferDiskLooper when it has results
    };
 
 private:
@@ -280,7 +283,13 @@ private:
    void UpdateTransferTime();
    void ResetTransferTime();
 
-   uint32 CalculateChecksum(const uint8 * data, size_t bufSize) const;
+   // The contents of the files are read and written in another thread
+   TransferDiskLooper * GetDiskLooper();
+   void CancelDiskAccess();
+   status_t ReadNextChunk();
+   void AdjustChunkSize();
+   void HandleDiskResults();
+   status_t GetNextTransceiverEvent(uint32 & retCode, MessageRef & retMsg);
 
    const BDirectory _dir;
 
@@ -292,7 +301,7 @@ private:
 
    Hashtable<MD5Looper *, bool> _md5Loopers;
 
-   BFile _currentFile;
+   BFile _currentFile;                                     // while the disk looper has something to do, it is the only one to use this
    entry_ref _currentFileEntry;
    String _currentFileName;
    String _currentRemoteName;                              // what the sender calls the current file
@@ -320,6 +329,19 @@ private:
    off_t _currentFileBytesDone;
    off_t _currentFileStartOffset;   // byte offset this file's upload started at (for byte-range bounding)
    off_t _currentFileMaxBytes;      // max bytes to send from _currentFileStartOffset (-1 = to EOF)
+   TransferDiskLooper * _diskLooper;
+   size_t _chunkSize;               // how much we read at once when uploading
+   off_t _bytesRead;                // how much of the current file has been read so far
+   MessageRef _nextChunk;           // has been read, but not sent yet
+   ssize_t _nextChunkSize;
+   bool _readPending;               // true iff the next chunk is being read
+   bool _readAtEnd;                 // true iff there is nothing left to read
+   bool _sendWhenRead;              // true iff the next chunk should be sent as soon as it has been read
+   bigtime_t _lastChunkSentAt;
+   int32 _pendingWrites;            // how many chunks of our download still have to be written
+   bool _hasHeldEvent;              // true iff there is an event that has to wait for them
+   uint32 _heldEventCode;
+   MessageRef _heldEvent;
    off_t _saveLastFileSize;
    off_t _saveLastFileBytesDone;
    bool _autoRestart;

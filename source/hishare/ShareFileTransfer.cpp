@@ -3,6 +3,7 @@
 #include "ShareStrings.h"
 #include "ShareWindow.h"
 #include <app/Roster.h>
+#include <support/Autolock.h>
 #include <kernel/OS.h>
 #include <kernel/fs_attr.h>
 #include <interface/ListView.h>
@@ -99,6 +100,10 @@ namespace beshare {
 #define ANIM_RECT_WIDTH   16
 
 #define MAX_TRANSFER_STAMP_QUEUE_SIZE 30
+#define MIN_CHUNK_SIZE     ((size_t)(8*1024))    // how much of a file we send at once
+#define MAX_CHUNK_SIZE     ((size_t)(128*1024))
+#define MAX_PENDING_WRITES 16                   // don't take more data until the disk has kept up
+
 #define OPTIONAL_REFRESH_INTERVAL 100000  // 100ms max update rate
 
 static rgb_color ModifyColor(rgb_color col, int delta)
@@ -335,6 +340,196 @@ public:
    }
 };
 
+// A little paranoia, because of downloads that couldn't be resumed (TCP should handle this BUT...)
+static uint32 CalculateChecksum(const uint8 * data, size_t bufSize)
+{
+   uint32 sum = 0L;
+   for (size_t i=0; i<bufSize; i++) sum += (*(data++)<<(i%24));
+   return sum;
+}
+
+
+/* Background thread that reads and writes the contents of a transfer's files, so that the
+ * window never has to wait for the disk.  The transfer must not touch a file that it has
+ * passed to us until it got all the results, or has called Cancel().
+ */
+class TransferDiskLooper : public BLooper
+{
+public:
+   TransferDiskLooper(const BMessenger & replyTo) : BLooper("transfer disk access"), _replyTo(replyTo), _generation(0), _failed(false) {/* empty */}
+
+   struct Result
+   {
+      enum {OKAY, FILE_ERROR, BAD_CHECKSUM, UNKNOWN_FORMAT};
+
+      Result() : _isRead(false), _status(OKAY), _numBytes(0), _myChecksum(0), _hisChecksum(0) {/* empty */}
+
+      bool _isRead;
+      int _status;
+      ssize_t _numBytes;     // after reading, 0 means the end of the file
+      MessageRef _msg;       // the message to send, after reading
+      uint32 _myChecksum;
+      uint32 _hisChecksum;
+   };
+
+   // Reads up to (maxBytes) from (file) and makes a TRANSFER_COMMAND_FILE_DATA Message of them
+   status_t Read(BFile * file, size_t maxBytes, int32 mungeMode) {return AddJob(Job(file, MessageRef(), maxBytes, mungeMode));}
+
+   // Writes the contents of (msg), a TRANSFER_COMMAND_FILE_DATA Message, to (file)
+   status_t Write(BFile * file, const MessageRef & msg) {return AddJob(Job(file, msg, 0, 0));}
+
+   status_t GetNextResult(Result & retResult)
+   {
+      BAutolock a(_queueLock);
+      return _results.RemoveHead(retResult);
+   }
+
+   // Forgets everything there is still to do, and all results.  Waits for the access that is going on.
+   void Cancel()
+   {
+      BAutolock w(_workLock);
+      BAutolock a(_queueLock);
+      _generation++;
+      _jobs.Clear();
+      _results.Clear();
+      _failed = false;
+   }
+
+   virtual void MessageReceived(BMessage * msg)
+   {
+      if (msg->what != 'work') {BLooper::MessageReceived(msg); return;}
+
+      if (DoNextJob()) _replyTo.SendMessage(ShareFileTransfer::TRANSFER_COMMAND_DISK_ACCESS_DONE);
+   }
+
+private:
+   // Returns true iff the transfer has to be told that there are results
+   bool DoNextJob()
+   {
+      BAutolock w(_workLock);
+      Job job;
+      uint32 generation;
+      {
+         BAutolock a(_queueLock);
+         if (_jobs.RemoveHead(job) != B_NO_ERROR) return false;   // it was cancelled
+         if (_failed) return false;   // or there would be a hole in the file
+         generation = _generation;
+      }
+
+      Result result;
+      if (job._msg()) DoWrite(job, result);
+                 else DoRead(job, result);
+
+      BAutolock a(_queueLock);
+      if (generation != _generation) return false;
+
+      const bool wasEmpty = _results.IsEmpty();
+      _results.AddTail(result);
+      if (result._status != Result::OKAY) _failed = true;
+      return wasEmpty;   // otherwise he knows already
+   }
+
+   struct Job
+   {
+      Job() : _file(NULL), _maxBytes(0), _mungeMode(0) {/* empty */}
+      Job(BFile * file, const MessageRef & msg, size_t maxBytes, int32 mungeMode) : _file(file), _msg(msg), _maxBytes(maxBytes), _mungeMode(mungeMode) {/* empty */}
+
+      BFile * _file;
+      MessageRef _msg;
+      size_t _maxBytes;
+      int32 _mungeMode;
+   };
+
+   status_t AddJob(const Job & job)
+   {
+      BAutolock a(_queueLock);
+      if (_jobs.AddTail(job) != B_NO_ERROR) return B_NO_MEMORY;
+      return PostMessage('work');
+   }
+
+   void DoRead(const Job & job, Result & result)
+   {
+      result._isRead = true;
+      result._status = Result::FILE_ERROR;
+
+      MessageRef msg = GetMessageFromPool(ShareFileTransfer::TRANSFER_COMMAND_FILE_DATA);
+      uint8 * data;
+      if ((msg() == NULL)||(msg()->AddData("data", B_RAW_TYPE, NULL, job._maxBytes) != B_NO_ERROR)||
+          (msg()->FindDataPointer("data", B_RAW_TYPE, (void **) &data, NULL) != B_NO_ERROR))
+      {
+         WARN_OUT_OF_MEMORY;
+         return;
+      }
+
+      result._numBytes = job._file->Read(data, job._maxBytes);
+      if (result._numBytes < 0) return;
+      result._status = Result::OKAY;
+      if (result._numBytes == 0) return;
+
+      // Optional data-munging to fool censorious routers and such.
+      // If it's a munge we don't know, we leave the data as-is.
+      if (job._mungeMode == MUNGE_MODE_XOR)
+      {
+         for (ssize_t x=0; x<result._numBytes; x++) data[x] ^= 0xFF;
+         msg()->AddInt32("mm", job._mungeMode);  // so remote peer will know how we're encoding the data
+      }
+      msg()->AddInt32("chk", CalculateChecksum(data, result._numBytes));
+
+      if ((size_t)result._numBytes < job._maxBytes)
+      {
+         // oops!  Better chop the extra bytes out of the field!
+         msg()->AddData("temp", B_RAW_TYPE, data, result._numBytes);  // copy just the valid bytes
+         msg()->Rename("temp", "data");                               // and replace the old buffer
+      }
+      result._msg = msg;
+   }
+
+   void DoWrite(const Job & job, Result & result)
+   {
+      Message * msg = job._msg();
+      uint8 * data;
+      uint32 numBytes;
+      result._status = Result::FILE_ERROR;
+      if (msg->FindDataPointer("data", B_RAW_TYPE, (void **) &data, &numBytes) != B_NO_ERROR) return;
+      result._numBytes = numBytes;
+
+      if (msg->FindInt32("chk", (int32*)&result._hisChecksum) == B_NO_ERROR)
+      {
+         result._myChecksum = CalculateChecksum(data, numBytes);
+         if (result._myChecksum != result._hisChecksum)
+         {
+            result._status = Result::BAD_CHECKSUM;
+            return;
+         }
+      }
+
+      // See if the sender has munged the data.  He should only have done this
+      // if we asked him to, of course... so hopefully we'll never see
+      // unknown munge code here
+      int32 mungeMode;
+      if (msg->FindInt32("mm", &mungeMode) == B_NO_ERROR)
+      {
+         if (mungeMode == MUNGE_MODE_XOR) for (uint32 x=0; x<numBytes; x++) data[x] ^= 0xFF;
+         else if (mungeMode != MUNGE_MODE_NONE)
+         {
+            result._status = Result::UNKNOWN_FORMAT;
+            return;
+         }
+      }
+
+      if (job._file->Write(data, numBytes) == (ssize_t) numBytes) result._status = Result::OKAY;
+   }
+
+   const BMessenger _replyTo;
+   BLocker _workLock;    // held while we use a file
+   BLocker _queueLock;   // protects everything below
+   Queue<Job> _jobs;
+   Queue<Result> _results;
+   uint32 _generation;
+   bool _failed;
+};
+
+
 ShareFileTransfer ::
 ShareFileTransfer(const BDirectory & fileDir, const char * localSessionID, uint64 remoteInstallID, uint64 partialHashSize, uint32 bandwidthLimit) :
    _conn(NULL),
@@ -343,6 +538,17 @@ ShareFileTransfer(const BDirectory & fileDir, const char * localSessionID, uint6
    _currentFileBytesDone(-1),
    _currentFileStartOffset(0),
    _currentFileMaxBytes(-1),
+   _diskLooper(NULL),
+   _chunkSize(MIN_CHUNK_SIZE),
+   _bytesRead(0),
+   _nextChunkSize(0),
+   _readPending(false),
+   _readAtEnd(false),
+   _sendWhenRead(false),
+   _lastChunkSentAt(0),
+   _pendingWrites(0),
+   _hasHeldEvent(false),
+   _heldEventCode(0),
    _saveLastFileSize(-1),
    _saveLastFileBytesDone(-1),
    _autoRestart(false),
@@ -393,6 +599,11 @@ ShareFileTransfer ::
 ~ShareFileTransfer()
 {
    _shutdownFlag = true;  // get all child loopers to stop immediately
+   if (_diskLooper)
+   {
+      _diskLooper->Cancel();
+      if (_diskLooper->Lock()) _diskLooper->Quit();
+   }
    ReleasePartialFiles();
 
    // Clean up any MD5 loopers still in progress
@@ -540,6 +751,8 @@ InitConnectSession(const char * hostName, uint16 port, uint32 remoteIP, const ch
    _uploadSession = (_origFileSetSize == 0);
    if (_uploadSession) ((ShareWindow*)Looper())->DoBeep(SYSTEM_SOUND_UPLOAD_STARTED);
 
+   CancelDiskAccess();   // whatever is left is of the previous connection
+
    BMessenger toMe(this);
    if (_mtt)
    {
@@ -566,6 +779,8 @@ InitAcceptSession(const char * remoteSessionID)
    _transferStamps.Clear();
    _uploadSession = (_origFileSetSize == 0);
    if (_uploadSession) ((ShareWindow*)Looper())->DoBeep(SYSTEM_SOUND_UPLOAD_STARTED);
+
+   CancelDiskAccess();   // whatever is left is of the previous connection
 
    BMessenger toMe(this);
    if (_mtt)
@@ -611,6 +826,8 @@ InitSocketUploadSession(const ConstSocketRef & socket, uint32 remoteIP, bool sen
 
    ((ShareWindow*)Looper())->DoBeep(SYSTEM_SOUND_UPLOAD_STARTED);
    _origFileSetSize = -1;  // we'll know this when we get the TRANSFER_COMMAND_FILE_LIST message
+
+   CancelDiskAccess();   // whatever is left is of the previous connection
 
    BMessenger toMe(this);
 
@@ -723,13 +940,17 @@ MessageReceived(BMessage * msg)
       }
       break;
 
+      case TRANSFER_COMMAND_DISK_ACCESS_DONE:
+         HandleDiskResults();
+      break;
+
       case MUSCLE_THREAD_SIGNAL:
       {
          if (_mtt)
          {
             uint32 code;
             MessageRef next;
-            while((_mtt)&&(_mtt->GetNextEventFromInternalThread(code, &next) >= 0))
+            while((_mtt)&&(GetNextTransceiverEvent(code, next) == B_NO_ERROR))
             {
                switch(code)
                {
@@ -797,6 +1018,7 @@ MessageReceived(BMessage * msg)
 
                   case MTT_EVENT_SESSION_DISCONNECTED:
                   {
+                     CancelDiskAccess();
                      _currentFile.Unset();  // to free up the file descriptor
                      ReleasePartialFiles();
                      _shutdownFlag = true;  // no sense reading any more md5 data if we're no longer connected!
@@ -862,7 +1084,11 @@ MessageReceived(BMessage * msg)
                            AbortSession(false);
                            ((ShareWindow*)Looper())->DoBeep(SYSTEM_SOUND_UPLOAD_FINISHED);
                         }
-                        else DoUpload();
+                        else
+                        {
+                           AdjustChunkSize();
+                           DoUpload();
+                        }
                      }
                   break;
                }
@@ -871,15 +1097,6 @@ MessageReceived(BMessage * msg)
       }
       break;            
    }
-}
-
-uint32
-ShareFileTransfer ::
-CalculateChecksum(const uint8 * data, size_t bufSize) const
-{
-   uint32 sum = 0L;
-   for (size_t i=0; i<bufSize; i++) sum += (*(data++)<<(i%24));
-   return sum;
 }
 
 void
@@ -902,83 +1119,48 @@ DoUploadAux()
    {
       if (_currentFileBytesDone >= 0)
       {
-         // Byte-range bound (resume/swarming): once we've sent the requested number of bytes
-         // from the start offset, treat it as end-of-file and move on to the next file.
-         if ((_currentFileMaxBytes >= 0LL)&&((_currentFileBytesDone - _currentFileStartOffset) >= _currentFileMaxBytes))
-         {
-            _currentFileBytesDone = _currentFileSize = -1;
-            return true;  // advance to the next file in the set
-         }
-
-         MessageRef msg = GetMessageFromPool(TRANSFER_COMMAND_FILE_DATA);
-         const size_t bufferSize = 8 * 1024;  // 8k buffers chosen to minimize overhead while keeping a nice GUI update rate
-         uint8 * scratchBuffer;
-
-         if ((msg())&&(msg()->AddData("data", B_RAW_TYPE, NULL, bufferSize) == B_NO_ERROR)&&
-                      (msg()->FindDataPointer("data", B_RAW_TYPE, (void **) &scratchBuffer, NULL) == B_NO_ERROR))
+         if (_nextChunk())
          {
             UpdateTransferTime();  // postpone the moribund-connection-reaper, since we're uploading some now
-            // Don't read past the requested byte-range end.
-            size_t toRead = bufferSize;
-            if (_currentFileMaxBytes >= 0LL)
-            {
-               off_t remaining = _currentFileMaxBytes - (_currentFileBytesDone - _currentFileStartOffset);
-               if ((off_t)toRead > remaining) toRead = (size_t)remaining;
-            }
-            ssize_t numBytes = _currentFile.Read(scratchBuffer, toRead);
-            if (numBytes > 0) 
-            {
-               // Optional data-munging to fool censorious routers and such
-               if (_mungeMode != MUNGE_MODE_NONE)
-               {
-                  bool unknownMungeMode = false;  // optimistic default
-                  switch(_mungeMode)
-                  {
-                     case MUNGE_MODE_XOR:
-                        for (ssize_t x=0; x<numBytes; x++) scratchBuffer[x] ^= 0xFF;
-                     break;
-  
-                     default:  
-                        unknownMungeMode = true;  // oops, we don't how to do that that munge.  We'll leave the data as-is.
-                     break;
-                  }
-                  if (unknownMungeMode == false) msg()->AddInt32("mm", _mungeMode);  // so remote peer will know how we're encoding the data
-               }
 
-               msg()->AddInt32("chk", CalculateChecksum(scratchBuffer, numBytes));  // a little paranoioa, due to file-resumes not working.... (TCP should handle this BUT...)
+            _transferStamps.AddTail(TransferStamp(system_time(), _nextChunkSize));
+            if (_transferStamps.GetNumItems() > MAX_TRANSFER_STAMP_QUEUE_SIZE) _transferStamps.RemoveHead();
 
-               if ((size_t)numBytes < bufferSize)
-               {
-                  // oops!  Better chop the extra bytes out of the field!
-                  msg()->AddData("temp", B_RAW_TYPE, scratchBuffer, numBytes);  // copy just the valid bytes
-                  msg()->Rename("temp", "data");                                // and replace the old buffer
-               }
+            _mtt->SendMessageToSessions(_nextChunk);
+            _mtt->RequestOutputQueuesDrainedNotification(MessageRef());  // so we will know when it has been sent
+            _lastChunkSentAt = system_time();
+            _currentFileBytesDone += _nextChunkSize;
+            _saveLastFileBytesDone = _currentFileBytesDone;
+            ((ShareWindow*)Looper())->AddToTransferCounts(true, (uint32) _nextChunkSize);
+            if (OnceEvery(OPTIONAL_REFRESH_INTERVAL, _lastRefreshTime)) ((ShareWindow *)Looper())->RefreshTransferItem(this);
 
-               _transferStamps.AddTail(TransferStamp(system_time(), numBytes));
-               if (_transferStamps.GetNumItems() > MAX_TRANSFER_STAMP_QUEUE_SIZE) _transferStamps.RemoveHead();
-
-               _mtt->SendMessageToSessions(msg);
-               _mtt->RequestOutputQueuesDrainedNotification(MessageRef());  // so we will know when it has been sent
-               _currentFileBytesDone += numBytes;
-               _saveLastFileBytesDone = _currentFileBytesDone;
-               ((ShareWindow*)Looper())->AddToTransferCounts(true, (uint32) numBytes);
-               if (OnceEvery(OPTIONAL_REFRESH_INTERVAL, _lastRefreshTime)) ((ShareWindow *)Looper())->RefreshTransferItem(this);
-               return false;  
-            }
-
-            if (numBytes == 0)
-            {
-               // move to the next file
-               _currentFileBytesDone = _currentFileSize = -1;
-               return true;
-            }
+            _nextChunk.Reset();
+            if (ReadNextChunk() != B_NO_ERROR) AbortSession(true);  // have it ready when this one has been sent
+            return false;
          }
-         else
+
+         if (_readPending)
          {
-            WARN_OUT_OF_MEMORY;
+            _sendWhenRead = true;
+            return false;
+         }
+
+         if (_readAtEnd)
+         {
+            // move to the next file
+            _currentFileBytesDone = _currentFileSize = -1;
+            return true;
+         }
+
+         _sendWhenRead = true;
+         if (ReadNextChunk() != B_NO_ERROR)
+         {
             AbortSession(true);
             return false;
          }
+         if (_readPending) return false;
+         _sendWhenRead = false;
+         return true;   // nothing left to read
       }
       else 
       {
@@ -1006,7 +1188,10 @@ DoUploadAux()
             _saveLastFileBytesDone = _currentFileBytesDone = value->_offset;  // get the starting byte to read from...
             _currentFileStartOffset = value->_offset;   // remember it so we can bound a byte-range request
             _currentFileMaxBytes    = value->_maxBytes; // -1 = send to EOF; >=0 = send at most this many bytes
+            _bytesRead              = 0;
+            _readAtEnd              = false;
             _currentFileEntry = ((ShareWindow*)Looper())->FindSharedFile(_currentFileName());
+            CancelDiskAccess();
             if (_currentFile.SetTo(&_currentFileEntry, B_READ_ONLY) == B_NO_ERROR)
             {
                MessageRef header = GetMessageFromPool(TRANSFER_COMMAND_FILE_HEADER);
@@ -1288,88 +1473,189 @@ MessageReceived(const MessageRef & msgRef)
 
       case TRANSFER_COMMAND_FILE_DATA:
       {
-         uint8 * data;
-         uint32 numBytes;
-         if ((_uploadSession == false)&&(msg->FindDataPointer("data", B_RAW_TYPE, (void **) &data, &numBytes) == B_NO_ERROR))
+         if ((_uploadSession == false)&&(msg->HasName("data", B_RAW_TYPE)))
          {
-            bool abortSession = false;
-
-            // paranoia!!!  This shouldn't be necessary, since TCP is supposed to handle this sort of thing.  But I want to check anyway, just in case.
-            uint32 checksum;
-            if (msg->FindInt32("chk", (int32*)&checksum) == B_NO_ERROR)
-            {
-               uint32 myChecksum = CalculateChecksum(data, numBytes);  // a little paranoioa (people keep getting munged data -> download-resume failures, why?)
-               if (myChecksum != checksum)
-               {
-                  String errStr("Data Checksum mismatch in file [");
-                  errStr += _currentFileName;
-
-                  char temp[256];
-                  sprintf(temp, "] (mine=%lu, his=%lu, %lu bytes)", (unsigned long) myChecksum, (unsigned long) checksum, (unsigned long) numBytes);
-                  errStr += temp;
-
-                  errStr += " This shouldn't ever happen... looks like something is garbling your incoming TCP stream!?!?";
-
-                  ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
-                  abortSession = true;
-               }
-            }
-
-            // See if the sender has munged the data.  He should only have done this
-            // if we asked him to, of course... so hopefully we'll never see
-            // unknown munge code here
-            int32 mungeMode;
-            if (msg->FindInt32("mm", &mungeMode) == B_NO_ERROR)
-            {
-               switch(mungeMode)
-               {
-                  case MUNGE_MODE_NONE:
-                     // no need to do anything!  It's in "plaintext" already
-                  break;
-
-                  case MUNGE_MODE_XOR:
-                     for (size_t x=0; x<numBytes; x++) data[x] ^= 0xFF;
-                  break;
- 
-                  default:  
-                  {
-                     // Oh dear.  This should never happen....
-                     String errStr(str(STR_ERROR_UNKNOWN_DATA_FORMAT));
-                     ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
-                     abortSession = true;
-                  }
-                  break;
-               }
-            }
-
             _isWaitingOnRemote = false;  // obviously....
-            if (abortSession == false)
-            {
-               _transferStamps.AddTail(TransferStamp(system_time(), numBytes));
-               if (_transferStamps.GetNumItems() > MAX_TRANSFER_STAMP_QUEUE_SIZE) _transferStamps.RemoveHead();
-
-               if (_currentFile.Write(data, numBytes) == (ssize_t) numBytes) 
-               {
-                  _autoRestart = true;  // mark to restart on error only if we got something (to avoid endless cycling)
-                  _currentFileBytesDone += numBytes;
-                  _saveLastFileBytesDone = _currentFileBytesDone;
-                  ((ShareWindow*)Looper())->AddToTransferCounts(false, (uint32) numBytes);
-                  if (_currentFileBytesDone >= _currentFileSize) FinishDownloadFile();
-                  if (OnceEvery(OPTIONAL_REFRESH_INTERVAL, _lastRefreshTime)) ((ShareWindow*)Looper())->RefreshTransferItem(this);
-               }
-               else 
-               {
-                  String errStr(str(STR_ERROR_WRITING_TO_FILE));
-                  errStr += _currentFileName;
-                  ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
-                  AbortSession(true, true);  // most likely the disk is full:  don't try again at once
-               }
-            }
-            if (abortSession) AbortSession(true);
+            if (GetDiskLooper()->Write(&_currentFile, msgRef) == B_NO_ERROR) _pendingWrites++;
+                                                                         else AbortSession(true);
          }
       }
       break;
    }
+}
+
+
+// Like GetNextEventFromInternalThread(), but leaves the events for later that may only be handled
+// when all data that came before them has been written.
+status_t
+ShareFileTransfer ::
+GetNextTransceiverEvent(uint32 & retCode, MessageRef & retMsg)
+{
+   if (_hasHeldEvent == false)
+   {
+      if (_pendingWrites >= MAX_PENDING_WRITES) return B_WOULD_BLOCK;
+      if (_mtt->GetNextEventFromInternalThread(_heldEventCode, &_heldEvent) < 0) return B_ERROR;
+      _hasHeldEvent = true;
+   }
+
+   const bool isData = ((_heldEventCode == MTT_EVENT_INCOMING_MESSAGE)&&(_heldEvent())&&(_heldEvent()->what == TRANSFER_COMMAND_FILE_DATA));
+   if ((_pendingWrites > 0)&&(isData == false)) return B_WOULD_BLOCK;
+
+   retCode = _heldEventCode;
+   retMsg  = _heldEvent;
+   _hasHeldEvent = false;
+   _heldEvent.Reset();
+   return B_NO_ERROR;
+}
+
+
+TransferDiskLooper *
+ShareFileTransfer ::
+GetDiskLooper()
+{
+   if (_diskLooper == NULL)
+   {
+      _diskLooper = new TransferDiskLooper(BMessenger(this));
+      _diskLooper->Run();
+   }
+   return _diskLooper;
+}
+
+
+// Forgets what is still to be read or written.  Afterwards, nobody but us uses _currentFile.
+void
+ShareFileTransfer ::
+CancelDiskAccess()
+{
+   if (_diskLooper) _diskLooper->Cancel();
+   _pendingWrites = 0;
+   _readPending = _sendWhenRead = false;
+   _nextChunk.Reset();
+   _hasHeldEvent = false;
+   _heldEvent.Reset();
+}
+
+
+// Starts to read the next part of the file we are uploading, unless there is nothing left to read.
+status_t
+ShareFileTransfer ::
+ReadNextChunk()
+{
+   size_t size = _chunkSize;
+   if (_currentFileMaxBytes >= 0LL)
+   {
+      // Don't read past the requested byte-range end (resume/swarming).
+      const off_t remaining = _currentFileMaxBytes-_bytesRead;
+      if (remaining <= 0)
+      {
+         _readAtEnd = true;
+         return B_NO_ERROR;
+      }
+      if ((off_t)size > remaining) size = (size_t)remaining;
+   }
+
+   const status_t ret = GetDiskLooper()->Read(&_currentFile, size, _mungeMode);
+   if (ret == B_NO_ERROR) _readPending = true;
+   return ret;
+}
+
+
+// Called when a chunk of our upload is on its way.  Big chunks are faster, but on a slow
+// connection the progress would only be updated now and then.
+void
+ShareFileTransfer ::
+AdjustChunkSize()
+{
+   const bigtime_t elapsed = system_time()-_lastChunkSentAt;
+        if ((elapsed < 50000)&&(_chunkSize < MAX_CHUNK_SIZE)) _chunkSize *= 2;
+   else if ((elapsed > 500000)&&(_chunkSize > MIN_CHUNK_SIZE)) _chunkSize /= 2;
+}
+
+
+void
+ShareFileTransfer ::
+HandleDiskResults()
+{
+   TransferDiskLooper::Result result;
+   while((_diskLooper)&&(_diskLooper->GetNextResult(result) == B_NO_ERROR))
+   {
+      if (result._isRead)
+      {
+         _readPending = false;
+         if (result._status != TransferDiskLooper::Result::OKAY)
+         {
+            AbortSession(true);
+            return;
+         }
+
+         if (result._numBytes > 0)
+         {
+            _nextChunk = result._msg;
+            _nextChunkSize = result._numBytes;
+            _bytesRead += result._numBytes;
+         }
+         else _readAtEnd = true;
+
+         if (_sendWhenRead)
+         {
+            _sendWhenRead = false;
+            DoUpload();
+         }
+      }
+      else
+      {
+         _pendingWrites--;
+         switch(result._status)
+         {
+            case TransferDiskLooper::Result::OKAY:
+            {
+               _transferStamps.AddTail(TransferStamp(system_time(), result._numBytes));
+               if (_transferStamps.GetNumItems() > MAX_TRANSFER_STAMP_QUEUE_SIZE) _transferStamps.RemoveHead();
+
+               _autoRestart = true;  // mark to restart on error only if we got something (to avoid endless cycling)
+               _currentFileBytesDone += result._numBytes;
+               _saveLastFileBytesDone = _currentFileBytesDone;
+               ((ShareWindow*)Looper())->AddToTransferCounts(false, (uint32) result._numBytes);
+               if (_currentFileBytesDone >= _currentFileSize) FinishDownloadFile();
+               if (OnceEvery(OPTIONAL_REFRESH_INTERVAL, _lastRefreshTime)) ((ShareWindow*)Looper())->RefreshTransferItem(this);
+            }
+            break;
+
+            case TransferDiskLooper::Result::BAD_CHECKSUM:
+            {
+               String errStr("Data Checksum mismatch in file [");
+               errStr += _currentFileName;
+
+               char temp[256];
+               sprintf(temp, "] (mine=%lu, his=%lu, %lu bytes)", (unsigned long) result._myChecksum, (unsigned long) result._hisChecksum, (unsigned long) result._numBytes);
+               errStr += temp;
+
+               errStr += " This shouldn't ever happen... looks like something is garbling your incoming TCP stream!?!?";
+
+               ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
+               AbortSession(true);
+            }
+            return;
+
+            case TransferDiskLooper::Result::UNKNOWN_FORMAT:
+               ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, str(STR_ERROR_UNKNOWN_DATA_FORMAT));
+               AbortSession(true);
+            return;
+
+            default:
+            {
+               String errStr(str(STR_ERROR_WRITING_TO_FILE));
+               errStr += _currentFileName;
+               ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
+               AbortSession(true, true);  // most likely the disk is full:  don't try again at once
+            }
+            return;
+         }
+      }
+   }
+
+   BMessage signal(MUSCLE_THREAD_SIGNAL);   // there may be events that had to wait for us
+   MessageReceived(&signal);
 }
 
 void ShareFileTransfer :: SharesScanComplete()
@@ -1600,6 +1886,8 @@ AbortSession(bool error, bool forceNoRestart, bool notifyWindow)
    _isConnecting = _isAccepting = _isConnected = _isWaitingOnLocal = _isWaitingOnRemote = false;
    _currentFileBytesDone = _currentFileSize = -1;
    _errorOccurred = error;
+   CancelDiskAccess();
+   _currentFile.Unset();
    ReleasePartialFiles();
    _isFinished = true;
 

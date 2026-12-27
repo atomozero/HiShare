@@ -7,6 +7,11 @@
   `name.hishare-part` until it has arrived completely, and only then gets its real
   name. An interrupted download continues from there, also after a restart of
   HiShare. Files left unfinished by an older version are recognized and continued.
+- **Much faster transfers.** Up to 128 KB are sent at once instead of always 8 KB, as
+  long as the connection is fast enough (7 times faster between two programs in a
+  virtual machine). Older versions understand this too, in both directions.
+- Files are read and written in a separate thread, so a slow disk no longer holds up
+  the window.
 - Two downloads of the same file at the same time never write to the same file.
 - **The free disk space is checked first.** If a file doesn't fit, the download
   stops with a message instead of filling the disk, and isn't tried over and over.
