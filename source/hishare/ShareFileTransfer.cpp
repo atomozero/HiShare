@@ -9,6 +9,8 @@
 #include <interface/Region.h>
 #include <storage/Mime.h>
 #include <storage/NodeInfo.h>
+#include <storage/Path.h>
+#include <storage/Volume.h>
 
 #include "dataio/TCPSocketDataIO.h"
 #include "util/StringTokenizer.h"
@@ -121,6 +123,43 @@ static void CheckPath(String & path)
 
 
 
+// The next name to try when (name) is taken:  "foo" -> "foo 2" -> "foo 3"
+static String NextFileName(const String & name)
+{
+   const int32 lastSpace = name.LastIndexOf(' ');
+   if (lastSpace >= 0)
+   {
+      const String lastWord = name.Substring(lastSpace+1);
+      bool isNumber = ((lastWord.Length() > 0)&&(lastWord.Length() < 9));
+      for (uint32 i=0; i<lastWord.Length(); i++) if ((lastWord[i] < '0')||(lastWord[i] > '9')) isNumber = false;
+      if (isNumber)
+      {
+         char buf[16];
+         sprintf(buf, "%i", atoi(lastWord())+1);
+         return name.Substring(0, lastSpace+1)+buf;
+      }
+   }
+   return name+" 2";
+}
+
+// The name under which (name) is stored until it has arrived completely
+static String PartialFileName(const String & name)
+{
+   const uint32 maxLength = B_FILE_NAME_LENGTH-1-strlen(PARTIAL_FILE_SUFFIX);
+   String ret(name);
+   if (ret.Length() > maxLength)
+   {
+      uint32 len = maxLength;
+      while((len > 0)&&((ret[len] & 0xC0) == 0x80)) len--;  // don't cut a UTF-8 character in two
+      ret = ret.Substring(0, len);
+   }
+   return ret+PARTIAL_FILE_SUFFIX;
+}
+
+// The unfinished files that the running downloads write to, by path, so that two downloads
+// of the same file never share one.  Used by the window's thread only.
+static Hashtable<String, bool> _claimedPartialFiles;
+
 /* Abstract base class */
 class MD5Looper : public BLooper 
 {
@@ -173,7 +212,7 @@ protected:
 class MD5SendLooper : public MD5Looper
 {
 public:
-   MD5SendLooper(const Hashtable<String, OffsetAndPath> & fileSet, const BDirectory & dir, off_t bytesFromBack) : _fileSet(fileSet), _dir(dir), _bytesFromBack(bytesFromBack) {/* empty */}
+   MD5SendLooper(const Hashtable<String, OffsetAndPath> & fileSet, const Hashtable<String, String> & partialNames, const BDirectory & dir, off_t bytesFromBack) : _fileSet(fileSet), _partialNames(partialNames), _dir(dir), _bytesFromBack(bytesFromBack) {/* empty */}
 
    virtual void MessageReceived(BMessage *)
    {
@@ -188,7 +227,9 @@ public:
          msg.AddString("files", next->Cstr());
 
          BDirectory dir(_dir);
-         StringTokenizer tok(nextValue->_path(), "/");
+         String path(nextValue->_path);
+         CheckPath(path);
+         StringTokenizer tok(path(), "/");
          const char * nextDir;
          while((nextDir = tok.GetNextToken()) != NULL)
          {
@@ -201,7 +242,11 @@ public:
             }
          }
 
-         BEntry ent(&dir, next->Cstr(), true);
+         // Resume the unfinished file if there is one.  Otherwise look at the file with the real name:
+         // it may be complete, or left unfinished by a version that didn't mark such files.
+         BEntry ent;
+         const String * partialName = _partialNames.Get(*next);
+         if ((partialName == NULL)||(ent.SetTo(&dir, partialName->Cstr()) != B_NO_ERROR)||(ent.Exists() == false)) ent.SetTo(&dir, next->Cstr(), true);
          entry_ref er;
          (void) ent.GetRef(&er);
          AddEntryRef(er, nextValue->_path(), nextValue->_maxBytes);
@@ -231,6 +276,7 @@ public:
 
 private:
    Hashtable<String, OffsetAndPath> _fileSet;
+   Hashtable<String, String> _partialNames;
    BDirectory _dir;
    off_t _bytesFromBack;
 };
@@ -319,6 +365,7 @@ ShareFileTransfer(const BDirectory & fileDir, const char * localSessionID, uint6
    _isFinished(false),
    _triedConnectBackFallback(false),
    _currentFileIndex(0),
+   _currentFileIsPartial(false),
    _origFileSetSize(0),
    _animShift(0.0f),
    _lastTransferTime(system_time()),
@@ -346,6 +393,7 @@ ShareFileTransfer ::
 ~ShareFileTransfer()
 {
    _shutdownFlag = true;  // get all child loopers to stop immediately
+   ReleasePartialFiles();
 
    // Clean up any MD5 loopers still in progress
    HashtableIterator<MD5Looper *, bool> iter = _md5Loopers.GetIterator();
@@ -382,12 +430,15 @@ void ShareFileTransfer :: SaveToArchive(BMessage & archive) const
       BMessage oapMsg;
       nextValue->SaveToArchive(oapMsg);
       archive.AddMessage("oap", &oapMsg);
+      const String * partialName = _partialNames.Get(*nextKey);
+      archive.AddString("partial", partialName ? partialName->Cstr() : "");
    }
 }
 
 void ShareFileTransfer :: SetFromArchive(const BMessage & archive)
 {
    _origFileSet.Clear();
+   _partialNames.Clear();
    _errorOccurred = true;
 
    if (archive.FindInt64("lastfilesize",      &_saveLastFileSize)       != B_NO_ERROR) _saveLastFileSize  = -1;
@@ -409,6 +460,9 @@ void ShareFileTransfer :: SetFromArchive(const BMessage & archive)
          OffsetAndPath oap;
          oap.SetFromArchive(msg);
          _origFileSet.Put(nextFile, oap);
+
+         const char * partialName;
+         if ((archive.FindString("partial", i, &partialName) == B_NO_ERROR)&&(partialName[0])) _partialNames.Put(nextFile, partialName);
       }
    }
    _displayFileSet = _origFileSet;
@@ -720,7 +774,8 @@ MessageReceived(BMessage * msg)
 
                               // Reading files and calculating md5 hashes could take a long time if there are lots of files, 
                               // or the files are big, so I'll do it all in a background thread instead.
-                              MD5Looper * md5Looper = new MD5SendLooper(_fileSet, _dir, _partialHashSize);
+                              ClaimPartialFiles();
+                              MD5Looper * md5Looper = new MD5SendLooper(_fileSet, _partialNames, _dir, _partialHashSize);
                               if (md5Looper->StartProcessing(TRANSFER_COMMAND_MD5_SEND_READ_DONE, fileRequest, BMessenger(this), &_shutdownFlag) == B_NO_ERROR) 
                               {
                                  _md5Loopers.Put(md5Looper, true);
@@ -743,6 +798,7 @@ MessageReceived(BMessage * msg)
                   case MTT_EVENT_SESSION_DISCONNECTED:
                   {
                      _currentFile.Unset();  // to free up the file descriptor
+                     ReleasePartialFiles();
                      _shutdownFlag = true;  // no sense reading any more md5 data if we're no longer connected!
                      _isFinished = true;
                      _isConnecting = _isConnected = _isAccepting = _isWaitingOnLocal = _isWaitingOnRemote = false;
@@ -1101,14 +1157,16 @@ MessageReceived(const MessageRef & msgRef)
       // When downloading, this indicates the start of the next incoming file
       case TRANSFER_COMMAND_FILE_HEADER:
       {
-         String prevFile(_currentFileName);
+         String prevFile(_currentRemoteName);
+         OffsetAndPath requested;
          String old(_remoteSessionID);
          if ((_uploadSession == false)                                             &&
              (msg->FindString("beshare:File Name", _currentFileName) == B_NO_ERROR)&&
              (msg->FindInt64("beshare:File Size", &_currentFileSize) == B_NO_ERROR)&&
              (msg->FindString("beshare:FromSession", _remoteSessionID) == B_NO_ERROR)&&
-             (_fileSet.Remove(_currentFileName) == B_NO_ERROR))  // note that while downloading we ignore the value of this hashtable entry
+             (_fileSet.Remove(_currentFileName, requested) == B_NO_ERROR))
          {
+            _currentRemoteName = _currentFileName;
             _saveLastFileSize = _currentFileSize;
 
             // so we won't try to get it again on restart...
@@ -1117,41 +1175,36 @@ MessageReceived(const MessageRef & msgRef)
             off_t startByte = 0LL;
 
             BDirectory dlDir(_dir);
+            String path(requested._path);  // empty unless the user wants to keep the paths
+            CheckPath(path);
             {
-               String path;
-               if ((((ShareWindow*)Looper())->GetRetainFilePaths())&&(msg->FindString("beshare:Path", path) == B_NO_ERROR))
+               StringTokenizer tok(path(), "/");
+               const char * nextPart;
+               while((nextPart = tok.GetNextToken()) != NULL)
                {
-                  CheckPath(path);
-                  StringTokenizer tok(path(), "/");
-                  const char * nextPart;
-                  while((nextPart = tok.GetNextToken()) != NULL)
+                  BDirectory subDir(&dlDir, nextPart);
+                  if (subDir.InitCheck() == B_NO_ERROR) dlDir = subDir;
+                  else
                   {
-                     BDirectory subDir(&dlDir, nextPart);
-                     if (subDir.InitCheck() == B_NO_ERROR) dlDir = subDir;
-                     else
-                     {
-                        if (dlDir.CreateDirectory(nextPart, &subDir) == B_NO_ERROR) dlDir = subDir;
-                                                                               else printf("Error creating subdirectory [%s]!\n", nextPart);
-                     }
+                     if (dlDir.CreateDirectory(nextPart, &subDir) == B_NO_ERROR) dlDir = subDir;
+                                                                            else printf("Error creating subdirectory [%s]!\n", nextPart);
                   }
                }
             }
 
-            // Using a BEntry to support symlinks in the downloads dir (apparently some people want this? ;^))
-            BEntry existingFileEntry(&dlDir, _currentFileName(), true);
+            if (msg->FindInt64("beshare:StartOffset", &startByte) != B_NO_ERROR) startByte = 0LL;
+            _saveLastFileBytesDone = startByte;
 
-            bool append = false;
-            if ((msg->FindInt64("beshare:StartOffset", &startByte) == B_NO_ERROR)&&(startByte > 0LL))
+            if (HasRoomFor(dlDir, _currentFileSize-startByte) == false)
             {
-               // Double check:  Do we have a file named _currentFileName that is exactly the right size?
-               // If so, go to append mode; if not, fall back to the old way
-               off_t curFileSize;
-               if ((_currentFile.SetTo(&existingFileEntry, B_READ_WRITE) == B_NO_ERROR)&&
-                   (_currentFile.GetSize(&curFileSize) == B_NO_ERROR)&&(curFileSize == startByte)) append = true;
+               String errStr(str(STR_NOT_ENOUGH_DISK_SPACE));
+               errStr += _currentFileName;
+               ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
+               AbortSession(true, true);  // trying again at once wouldn't help
+               break;
             }
 
-            if (((append)||(GenerateNewFilename(dlDir, existingFileEntry, 15) == B_NO_ERROR))&&
-                (_currentFile.SetTo(&existingFileEntry, B_WRITE_ONLY|B_CREATE_FILE|(append?B_OPEN_AT_END:0)) == B_NO_ERROR))
+            if (OpenDownloadFile(dlDir, path, startByte) == B_NO_ERROR)
             {
                // First thing we need to do after creating the file is set its poseinfo-attribute,
                // otherwise Tracker won't show it in the right location
@@ -1168,7 +1221,7 @@ MessageReceived(const MessageRef & msgRef)
                if (_pointSet.Remove(_currentFileName, pinfo.point) == B_NO_ERROR)
                {
                   // Store the position info, unless the attribute already exists
-                  BNode node(&existingFileEntry);
+                  BNode node(&_currentFileEntry);
                   attr_info attrinfo;
                   const char *attrname = B_HOST_IS_LENDIAN?"_trk/pinfo_le":"_trk/pinfo";
                   if (node.GetAttrInfo(attrname, &attrinfo) != B_NO_ERROR)
@@ -1179,12 +1232,6 @@ MessageReceived(const MessageRef & msgRef)
                   }
                }
                
-               // Make sure our display, etc, all reflect the generated file name
-               char buf[B_FILE_NAME_LENGTH];
-               existingFileEntry.GetName(buf);
-               _currentFileName = buf;
-               (void) existingFileEntry.GetRef(&_currentFileEntry);
-
                _isWaitingOnRemote = false;  // if we're getting data, we must not be waiting anymore!
                UpdateRemoteUserName();
                _currentFileIndex++;
@@ -1225,6 +1272,8 @@ MessageReceived(const MessageRef & msgRef)
                   _bitmap = ((ShareWindow*)Looper())->GetBitmap(mimeString);
                }
                else _bitmap = ((ShareWindow*)Looper())->GetBitmap(NULL);
+
+               if (_currentFileBytesDone >= _currentFileSize) FinishDownloadFile();  // nothing is missing, so no data will follow
 
                ((ShareWindow*)Looper())->RefreshTransferItem(this);
 
@@ -1305,7 +1354,7 @@ MessageReceived(const MessageRef & msgRef)
                   _currentFileBytesDone += numBytes;
                   _saveLastFileBytesDone = _currentFileBytesDone;
                   ((ShareWindow*)Looper())->AddToTransferCounts(false, (uint32) numBytes);
-                  if (_currentFileBytesDone >= _currentFileSize) _origFileSet.Remove(_currentFileName);
+                  if (_currentFileBytesDone >= _currentFileSize) FinishDownloadFile();
                   if (OnceEvery(OPTIONAL_REFRESH_INTERVAL, _lastRefreshTime)) ((ShareWindow*)Looper())->RefreshTransferItem(this);
                }
                else 
@@ -1313,7 +1362,7 @@ MessageReceived(const MessageRef & msgRef)
                   String errStr(str(STR_ERROR_WRITING_TO_FILE));
                   errStr += _currentFileName;
                   ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
-                  abortSession = true;
+                  AbortSession(true, true);  // most likely the disk is full:  don't try again at once
                }
             }
             if (abortSession) AbortSession(true);
@@ -1355,61 +1404,191 @@ void ShareFileTransfer :: SharesScanComplete()
    }
 }
 
-status_t 
-ShareFileTransfer :: 
-GenerateNewFilename(const BDirectory & dir, BEntry & entry, uint32 count) const
+String
+ShareFileTransfer ::
+GetPartialFileKey(const String & path, const String & partialName) const
 {
-   if (count == 0) return B_ERROR;  // avoid infinite recursion on read-only media
+   BEntry entry;
+   BPath dirPath;
+   if ((_dir.GetEntry(&entry) == B_NO_ERROR)&&(entry.GetPath(&dirPath) == B_NO_ERROR)) return String(dirPath.Path())+"/"+path+"/"+partialName;
+   return path+"/"+partialName;
+}
 
-   // don't let BFile's pile up on the stack, they are too expensive
-   bool fileExists = false;
+
+// Makes (partialName) the unfinished file of (fileName), unless another download is using it.
+status_t
+ShareFileTransfer ::
+ClaimPartialFile(const String & fileName, const String & path, const String & partialName)
+{
+   const String key = GetPartialFileKey(path, partialName);
+   const String * oldKey = _partialFileClaims.Get(fileName);
+   if ((oldKey == NULL)||(*oldKey != key))
    {
-      BFile file(&entry, B_READ_WRITE);  // it's gotta be writable as well as readable!
-      if (file.InitCheck() == B_NO_ERROR) fileExists = true;
+      if (_claimedPartialFiles.ContainsKey(key)) return B_BUSY;
+      ReleasePartialFile(fileName);
+      _claimedPartialFiles.Put(key, true);
+      _partialFileClaims.Put(fileName, key);
    }
+   _partialNames.Put(fileName, partialName);
+   return B_NO_ERROR;
+}
 
-   if (fileExists)
+
+// Chooses the unfinished file of every file we are about to ask for.
+void
+ShareFileTransfer ::
+ClaimPartialFiles()
+{
+   HashtableIterator<String, OffsetAndPath> iter = _fileSet.GetIterator();
+   const String * nextKey;
+   const OffsetAndPath * nextValue;
+   while((nextKey = iter.GetNextKey())&&(nextValue = iter.GetNextValue()))
    {
-      // oops, file exists... gotta generate a new file name and try again!
+      String path(nextValue->_path);
+      CheckPath(path);
 
-      // Find last word in name
-      char buf[B_FILE_NAME_LENGTH];
-      if (entry.GetName(buf) == B_NO_ERROR)
+      String partialName;
+      if (_partialNames.Get(*nextKey, partialName) != B_NO_ERROR) partialName = PartialFileName(*nextKey);
+
+      String name(*nextKey);
+      while(ClaimPartialFile(*nextKey, path, partialName) != B_NO_ERROR)
       {
-         const char * lastWord = "";
-         StringTokenizer tok(buf);
-         const char * t;
-         while((t = tok.GetNextToken()) != NULL) lastWord = t;
-
-         // Check last word to make sure it's just a number
-         bool okay = true;
-         for (const char * l = lastWord; *l != '\0'; l++)
-         {
-            if ((*l < '0')||(*l > '9'))
-            {
-               okay = false;
-               break;
-            }
-         }
-
-         String str(buf);
-         if (okay)
-         {
-            int idx = str.LastIndexOf(lastWord);
-            if (idx >= 0) str = str.Substring(0, idx);
-
-            char newSuffix[100];
-            sprintf(newSuffix, "%i", atoi(lastWord)+1);
-            str += newSuffix;
-         }
-         else str += " 2";
-
-         entry = BEntry(&dir, str(), true);
-         if (GenerateNewFilename(dir, entry, count-1) != B_NO_ERROR) return B_ERROR;
+         name = NextFileName(name);
+         partialName = PartialFileName(name);
       }
-      else return B_ERROR;
    }
-   return B_NO_ERROR;  
+}
+
+
+void
+ShareFileTransfer ::
+ReleasePartialFile(const String & fileName)
+{
+   String key;
+   if (_partialFileClaims.Remove(fileName, key) == B_NO_ERROR) (void) _claimedPartialFiles.Remove(key);
+}
+
+
+void
+ShareFileTransfer ::
+ReleasePartialFiles()
+{
+   HashtableIterator<String, String> iter = _partialFileClaims.GetIterator();
+   const String * nextKey;
+   while((nextKey = iter.GetNextValue()) != NULL) (void) _claimedPartialFiles.Remove(*nextKey);
+   _partialFileClaims.Clear();
+}
+
+
+bool
+ShareFileTransfer ::
+HasRoomFor(const BDirectory & dir, off_t numBytes) const
+{
+   node_ref dirNode;
+   if ((numBytes <= 0)||(dir.GetNodeRef(&dirNode) != B_NO_ERROR)) return true;
+
+   BVolume volume(dirNode.device);
+   if ((volume.InitCheck() != B_NO_ERROR)||(volume.Capacity() <= 0)) return true;  // we can't tell, so just try
+   return (volume.FreeBytes() >= numBytes);
+}
+
+
+// Opens the file that the data of (_currentRemoteName) goes to, from (startByte) on.
+status_t
+ShareFileTransfer ::
+OpenDownloadFile(const BDirectory & dir, const String & path, off_t startByte)
+{
+   String partialName;
+   if (_partialNames.Get(_currentRemoteName, partialName) != B_NO_ERROR) partialName = PartialFileName(_currentRemoteName);
+
+   _currentFile.Unset();
+   _currentFileIsPartial = true;
+
+   BEntry entry(&dir, partialName());
+   if (startByte > 0)
+   {
+      // Double check:  The sender starts where the file ended that we told him about.  Is it still
+      // like that?  If not, the bytes in between would be missing.
+      off_t size;
+      if (entry.Exists())
+      {
+         if ((entry.GetSize(&size) != B_NO_ERROR)||(size != startByte)) size = -1;
+      }
+      else
+      {
+         // It was the file with the real name.  If that one isn't complete, mark it as unfinished
+         // now.  A symlink (apparently some people want this? ;^)) stays as it is.
+         BEntry realEntry(&dir, _currentRemoteName());
+         BEntry target(&dir, _currentRemoteName(), true);
+         if ((target.GetSize(&size) != B_NO_ERROR)||(size != startByte)) size = -1;
+         else if ((startByte >= _currentFileSize)||(realEntry.IsSymLink()))
+         {
+            entry = target;
+            _currentFileIsPartial = false;
+         }
+         else
+         {
+            const status_t ret = realEntry.Rename(partialName());
+            if (ret != B_NO_ERROR) return ret;
+            entry = realEntry;
+         }
+      }
+      if (size < 0)
+      {
+         String errStr(str(STR_UNFINISHED_FILE_CHANGED));
+         errStr += _currentFileName;
+         ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
+         return B_MISMATCHED_VALUES;
+      }
+   }
+   else
+   {
+      // We start from the beginning, so an unfinished file with this name is of some other
+      // file.  Leave it alone, and use another name.
+      String name(_currentRemoteName);
+      off_t size;
+      while(((entry.Exists())&&((entry.GetSize(&size) != B_NO_ERROR)||(size > 0)))||(ClaimPartialFile(_currentRemoteName, path, partialName) != B_NO_ERROR))
+      {
+         name = NextFileName(name);
+         partialName = PartialFileName(name);
+         const status_t ret = entry.SetTo(&dir, partialName());
+         if (ret != B_NO_ERROR) return ret;
+      }
+   }
+
+   status_t ret = _currentFile.SetTo(&entry, B_WRITE_ONLY|((startByte > 0)?B_OPEN_AT_END:(B_CREATE_FILE|B_ERASE_FILE)));
+   if (ret == B_NO_ERROR) ret = entry.GetRef(&_currentFileEntry);
+   return ret;
+}
+
+
+// The current file has arrived completely:  Give it its real name.
+void
+ShareFileTransfer ::
+FinishDownloadFile()
+{
+   (void) _origFileSet.Remove(_currentRemoteName);  // so we won't try to get it again on restart...
+   if (_currentFileIsPartial == false) return;
+   _currentFileIsPartial = false;
+
+   BEntry entry(&_currentFileEntry);
+   String name(_currentRemoteName);
+   status_t ret;
+   while((ret = entry.Rename(name())) == B_FILE_EXISTS) name = NextFileName(name);
+
+   if (ret == B_NO_ERROR)
+   {
+      _currentFileName = name;
+      (void) entry.GetRef(&_currentFileEntry);
+      (void) _partialNames.Remove(_currentRemoteName);
+   }
+   else
+   {
+      String errStr(str(STR_ERROR_WRITING_TO_FILE));
+      errStr += _currentFileName;
+      ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
+   }
+   ReleasePartialFile(_currentRemoteName);
 }
 
 
@@ -1421,6 +1600,7 @@ AbortSession(bool error, bool forceNoRestart, bool notifyWindow)
    _isConnecting = _isAccepting = _isConnected = _isWaitingOnLocal = _isWaitingOnRemote = false;
    _currentFileBytesDone = _currentFileSize = -1;
    _errorOccurred = error;
+   ReleasePartialFiles();
    _isFinished = true;
 
    if (_mtt)
@@ -1856,6 +2036,7 @@ RestartSession()
    // Reset our state to the initial state
    _transferStamps.Clear();
    _currentFileName = "";    // gotta reset this!
+   _currentRemoteName = "";
    _fileSet = _origFileSet;  // store this in case we need to restart
    _origFileSetSize = _fileSet.GetNumItems();
    _fileSetIter = _fileSet.GetIterator();  // rewind file set

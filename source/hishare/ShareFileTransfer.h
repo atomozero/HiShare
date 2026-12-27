@@ -260,7 +260,16 @@ public:
    };
 
 private:
-   status_t GenerateNewFilename(const BDirectory & dir, BEntry & getRetEntry, uint32 count) const;
+   // Until it has arrived completely, a file is stored under another name (see PARTIAL_FILE_SUFFIX)
+   String GetPartialFileKey(const String & path, const String & partialName) const;
+   status_t ClaimPartialFile(const String & fileName, const String & path, const String & partialName);
+   void ClaimPartialFiles();
+   void ReleasePartialFile(const String & fileName);
+   void ReleasePartialFiles();
+   bool HasRoomFor(const BDirectory & dir, off_t numBytes) const;
+   status_t OpenDownloadFile(const BDirectory & dir, const String & path, off_t startByte);
+   void FinishDownloadFile();
+
    void DrawText(BView * lv, const BRect & r, const BBitmap * b, const char * text, float y, float labelBottom);
    ThreadWorkerSessionRef GetTransferSessionRef(bool sslServer = false);
    String GetFileSizeDataString(int64 bd, int64 fs) const;
@@ -286,6 +295,9 @@ private:
    BFile _currentFile;
    entry_ref _currentFileEntry;
    String _currentFileName;
+   String _currentRemoteName;                              // what the sender calls the current file
+   Hashtable<String, String> _partialNames;                // remote file name -> name of the unfinished file
+   Hashtable<String, String> _partialFileClaims;           // remote file name -> key in the set of all claimed files
 
    // Used to calculate a running average of the transfer rate
    class TransferStamp
@@ -344,6 +356,7 @@ private:
    bool _triedConnectBackFallback;  // true iff we already retried this download via connect-back
 
    int _currentFileIndex;
+   bool _currentFileIsPartial;   // true iff the current download still has to be given its real name
    int _origFileSetSize;
 
    float _animShift;

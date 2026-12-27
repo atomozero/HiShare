@@ -18,6 +18,10 @@ namespace beshare {
 // once that is fixed.  See memory beshare-tls-ssl (2026-07-09 regression).
 #define BESHARE_TLS_ENABLED 0
 
+// A file that is being downloaded carries this suffix until it has arrived completely.
+// Files with this suffix are never shared.
+#define PARTIAL_FILE_SUFFIX ".hishare-part"
+
 // HiShare 1.0 is the modernized edition of BeShare 3.04.  New app identity (own
 // signature, settings dir and data folder) — it does NOT read old BeShare settings.
 // The MUSCLE wire protocol is unchanged (node paths "beshare/files", the

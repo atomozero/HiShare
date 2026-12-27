@@ -1093,6 +1093,8 @@ status_t
 ShareNetClient ::
 GetFileInfo(MessageRef & infoMessage, const entry_ref & entryRef, const node_ref & /*nodeRef*/, const String & path, off_t & retFileSize)
 {
+   if (String(entryRef.name).EndsWith(PARTIAL_FILE_SUFFIX)) return B_ERROR;  // still being downloaded
+
    BEntry entry(&entryRef, true);
    if (entry.InitCheck() == B_NO_ERROR)
    {

@@ -1,5 +1,27 @@
 # Changelog
 
+## HiShare 1.3 (in development)
+
+### Transfers
+- **Unfinished downloads are easy to tell apart.** A file is called
+  `name.hishare-part` until it has arrived completely, and only then gets its real
+  name. An interrupted download continues from there, also after a restart of
+  HiShare. Files left unfinished by an older version are recognized and continued.
+- Two downloads of the same file at the same time never write to the same file.
+- **The free disk space is checked first.** If a file doesn't fit, the download
+  stops with a message instead of filling the disk, and isn't tried over and over.
+- Fixed: if the unfinished file changed while the download was being resumed, only
+  the rest was saved, as if it were the whole file.
+
+### Sharing
+- **Files added while HiShare is running are shared at once** again, and renamed or
+  removed ones are updated. Since the update to MUSCLE 6.11 the changes were only
+  noticed after a restart.
+- Unfinished downloads are never shared.
+
+### Build
+- A changed header rebuilds everything that includes it.
+
 ## HiShare 1.2-3 (December 2026)
 
 Interface fixes.

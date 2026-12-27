@@ -476,7 +476,9 @@ static const char * _englishStrings[NUM_STRINGS] = {
    "Connection limit reached (%d): %d more known server(s) were not connected.",           // STR_CONNECT_ALL_LIMIT_REACHED
    "Hide my own messages echoed back by servers",                                          // STR_ST_HIDE_OWN_ECHO
    "Auto-detect my connection speed",                                                      // STR_ST_AUTO_SPEED
-   "%s is the same server as %s (already connected); not opening a second session."        // STR_SKIP_DUPLICATE_SERVER
+   "%s is the same server as %s (already connected); not opening a second session.",        // STR_SKIP_DUPLICATE_SERVER
+   "Not enough disk space for ",                                                          // STR_NOT_ENOUGH_DISK_SPACE
+   "The unfinished download has changed on the disk, please start it again: "               // STR_UNFINISHED_FILE_CHANGED
 };
 
 static const char _spanishShortcuts[NUM_SHORTCUTS] = {
@@ -2531,7 +2533,9 @@ static const char * _italianStrings[NUM_STRINGS] = {
    "Limite connessioni raggiunto (%d): %d altri server noti non sono stati collegati.",     // STR_CONNECT_ALL_LIMIT_REACHED
    "Nascondi i miei messaggi rimandati indietro dai server",                               // STR_ST_HIDE_OWN_ECHO
    "Rileva automaticamente la velocità della connessione",                                 // STR_ST_AUTO_SPEED
-   "%s è lo stesso server di %s (già connesso): non apro una seconda sessione."             // STR_SKIP_DUPLICATE_SERVER
+   "%s è lo stesso server di %s (già connesso): non apro una seconda sessione.",             // STR_SKIP_DUPLICATE_SERVER
+   "Spazio su disco insufficiente per ",                                                   // STR_NOT_ENOUGH_DISK_SPACE
+   "Il download incompleto è cambiato sul disco, riavvialo: "                              // STR_UNFINISHED_FILE_CHANGED
 };
 
 static const char _russianShortcuts[NUM_SHORTCUTS] = {
