@@ -8,8 +8,9 @@
   name. An interrupted download continues from there, also after a restart of
   HiShare. Files left unfinished by an older version are recognized and continued.
 - **Much faster transfers.** Up to 128 KB are sent at once instead of always 8 KB, as
-  long as the connection is fast enough (7 times faster between two programs in a
-  virtual machine). Older versions understand this too, in both directions.
+  long as the connection is fast enough. Between two programs in an emulated machine
+  this is about 4 to 7 times faster, and about twice as fast with encryption, that the
+  emulated processor is slow at. Older versions understand this too, in both directions.
 - Files are read and written in a separate thread, so a slow disk no longer holds up
   the window.
 - Two downloads of the same file at the same time never write to the same file.
@@ -27,9 +28,10 @@
 - Transfers with older versions, and with other programs, still work, unencrypted. With
   "Only allow encrypted transfers" (Settings, Network) they are refused instead.
 - The list of transfers shows which ones are encrypted.
-- The key pair that was the same for all users is gone. With a clean build the crash,
-  for which TLS was switched off in 1.0, didn't happen anymore.
-- HiShare now needs OpenSSL, that the system's network kit uses as well.
+- The key pair that was the same for all users is gone. The crash for which TLS
+  was switched off in 1.0 could not be reproduced, not even with the code of 1.2.
+- HiShare now needs OpenSSL, that the system's network kit uses as well. It can still be
+  built without it (`make ENABLE_SSL=0`), and then doesn't encrypt.
 
 ### Sharing
 - **Files added while HiShare is running are shared at once** again, and renamed or
