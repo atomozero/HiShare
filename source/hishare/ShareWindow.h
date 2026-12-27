@@ -57,7 +57,7 @@ public:
 
    void SetConnectStatus(ServerConnection * conn, bool isConnecting, bool isConnected);
 
-   void PutUser(ServerConnection * conn, const char * sessionID, const char * userName, const char * hostName, int userPort, bool * isBot, uint64 installID, const char * client, bool * supportsPartialHash, bool * supportsSSL = NULL, bool * supportsRanges = NULL);
+   void PutUser(ServerConnection * conn, const char * sessionID, const char * userName, const char * hostName, int userPort, bool * isBot, uint64 installID, const char * client, bool * supportsPartialHash, const String * keyFingerprint = NULL, bool * supportsRanges = NULL);
    void RemoveUser(ServerConnection * conn, const char * sessionID);
    
    void PutResult(ServerConnection * conn, const char * sessionID, const char * fileName, bool isFirewalled, const MessageRef & fileInfo);
@@ -123,7 +123,7 @@ public:
 
    // Tells the net client to send a message to another BeShare client, asking it
    // to connect back to us.
-   void SendConnectBackRequestMessage(ServerConnection * conn, const char * remoteSessionID, uint16 port, bool useSSL);
+   void SendConnectBackRequestMessage(ServerConnection * conn, const char * remoteSessionID, uint16 port);
 
    // Returns an entry_ref for the shared file with the given file name.
    entry_ref FindSharedFile(const char * fileName) const {return NetClient()->FindSharedFile(fileName);}
@@ -293,6 +293,7 @@ public:
       SHAREWINDOW_COMMAND_TOGGLE_NOTIFICATIONS,
       SHAREWINDOW_COMMAND_TOGGLE_CUSTOM_COLORS,
       SHAREWINDOW_COMMAND_RETRY_VIA_CONNECT_BACK,
+      SHAREWINDOW_COMMAND_RETRY_IF_SENDER_IS_BACK,
       SHAREWINDOW_COMMAND_CONNECT_ADDITIONAL_SERVER,
       SHAREWINDOW_COMMAND_REMOVE_CONNECTION,
       SHAREWINDOW_COMMAND_CONNECT_CONNECTION,
@@ -311,7 +312,7 @@ protected:
 private:
    status_t SetupNewDownload(const RemoteUserItem * user, ShareFileTransfer * xfer, bool forceRemoteIsFirewalled);
    uint32 ParseRemoteIP(const char * addr) const;
-   void RestartDownloadsFor(const RemoteUserItem * user);
+   void RestartDownloadsFor(const RemoteUserItem * user, const ShareFileTransfer * optOnlyThis = NULL);
 
    static int CompareFunc(const CLVListItem* item1, const CLVListItem* item2, int32 sort_key);
    static int UserCompareFunc(const CLVListItem* item1, const CLVListItem* item2, int32 sort_key);
@@ -395,7 +396,7 @@ private:
    BMenuItem * _firewalled;
    BMenuItem * _autoPortForward;  // "Auto-Forward Port (UPnP/NAT-PMP)" toggle
    BMenuItem * _showNotifications;  // "Show Desktop Notifications" toggle
-   BMenuItem * _requireTLS;  // "Encrypt Transfers (TLS)" toggle
+   BMenuItem * _requireTLS;  // refuse transfers that can't be encrypted
    BMenu * _settingsStateMenu;  // off-screen owner of the settings toggle/state items (the visible UI is now the Settings window)
    BMenuItem * _sharingEnabled;
 

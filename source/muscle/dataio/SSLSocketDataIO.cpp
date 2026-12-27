@@ -11,7 +11,7 @@ namespace muscle {
 #define CAST_SSL ((SSL*)_ssl)
 #define CAST_CTX ((SSL_CTX*)_ctx)
 
-SSLSocketDataIO :: SSLSocketDataIO(const ConstSocketRef & sockfd, bool blocking, bool accept) : TCPSocketDataIO(sockfd, blocking), _sslState(0), _forceReadReady(false)
+SSLSocketDataIO :: SSLSocketDataIO(const ConstSocketRef & sockfd, bool blocking, bool accept) : TCPSocketDataIO(sockfd, blocking), _sslState(0), _forceReadReady(false), _peerCheck(NULL), _peerCheckCookie(NULL), _ctx(NULL), _ssl(NULL)
 {
    bool ok = false;
    ConstSocketRef tempSocket;  // yes, it's intentional that this socket will be closed as soon as we live this scope
@@ -20,7 +20,9 @@ SSLSocketDataIO :: SSLSocketDataIO(const ConstSocketRef & sockfd, bool blocking,
       _ctx = SSL_CTX_new(TLS_method());  // OpenSSL 1.1+/3.x: SSLv3_method() was removed; TLS_method() negotiates the best available TLS version
       if (_ctx)
       {
-         if (!blocking) SSL_CTX_set_mode(CAST_CTX, SSL_MODE_ENABLE_PARTIAL_WRITE);
+         // The gateways may continue a write from another address, when their buffer has moved
+         if (!blocking) SSL_CTX_set_mode(CAST_CTX, SSL_MODE_ENABLE_PARTIAL_WRITE|SSL_MODE_ACCEPT_MOVING_WRITE_BUFFER);
+         (void) SSL_CTX_set_min_proto_version(CAST_CTX, TLS1_2_VERSION);
 
          _ssl = SSL_new(CAST_CTX);
          if (_ssl)
@@ -126,10 +128,29 @@ status_t SSLSocketDataIO :: SetPublicKeyCertificate(const ConstByteBufferRef & b
    return ret;
 }
 
+int SSLSocketDataIO :: VerifyCallback(void * storeContext, void * cookie)
+{
+   const SSLSocketDataIO * me = static_cast<const SSLSocketDataIO *>(cookie);
+   X509 * cert = X509_STORE_CTX_get0_cert(static_cast<X509_STORE_CTX *>(storeContext));
+   return ((cert)&&(me->_peerCheck(me->_peerCheckCookie, cert))) ? 1 : 0;
+}
+
+status_t SSLSocketDataIO :: SetPeerCertificateCheck(PeerCertificateCheck check, void * cookie)
+{
+   if ((_ssl == NULL)||(check == NULL)) return B_ERROR;
+
+   _peerCheck       = check;
+   _peerCheckCookie = cookie;
+   SSL_CTX_set_cert_verify_callback(CAST_CTX, [](X509_STORE_CTX * storeContext, void * arg) {return VerifyCallback(storeContext, arg);}, this);
+   SSL_set_verify(CAST_SSL, SSL_VERIFY_PEER, NULL);
+   return B_NO_ERROR;
+}
+
 int32 SSLSocketDataIO :: Read(void *buffer, uint32 size) 
 {
    if (_ssl == NULL) return -1;
 
+   ERR_clear_error();  // or SSL_get_error() might tell us about an older problem
    int32 bytes = SSL_read(CAST_SSL, buffer, size);
         if (bytes > 0) _sslState &= ~(SSL_STATE_READ_WANTS_READABLE_SOCKET | SSL_STATE_READ_WANTS_WRITEABLE_SOCKET);
    else if (bytes == 0) return -1;  // connection was terminated
@@ -163,6 +184,7 @@ int32 SSLSocketDataIO :: Write(const void *buffer, uint32 size)
 {
    if (_ssl == NULL) return -1;
 
+   ERR_clear_error();
    int32 bytes = SSL_write(CAST_SSL, buffer, size);
         if (bytes > 0) _sslState &= ~(SSL_STATE_WRITE_WANTS_READABLE_SOCKET | SSL_STATE_WRITE_WANTS_WRITEABLE_SOCKET);
    else if (bytes == 0) return -1;  // connection was terminated

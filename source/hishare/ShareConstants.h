@@ -12,12 +12,6 @@ namespace beshare {
 #define LISTEN_PORT_RANGE   50
 #define CLUMP_CHAR          '\1'
 
-// TLS-encrypted transfers are hidden/disabled for HiShare 1.0: real two-peer TLS
-// transfers crash the downloader (abort in muscle's ByteBuffer ObjectPool teardown on
-// the SSL client path).  Set to 1 to restore the feature (and its Settings checkbox)
-// once that is fixed.  See memory beshare-tls-ssl (2026-07-09 regression).
-#define BESHARE_TLS_ENABLED 0
-
 // A file that is being downloaded carries this suffix until it has arrived completely.
 // Files with this suffix are never shared.
 #define PARTIAL_FILE_SUFFIX ".hishare-part"

@@ -79,6 +79,19 @@ public:
      */
    status_t SetPrivateKey(const uint8 * bytes, uint32 numBytes);
 
+   /** Type of the function that SetPeerCertificateCheck() takes.
+     * @param cookie The value that was passed to SetPeerCertificateCheck().
+     * @param x509 The peer's certificate (actually an (X509 *))
+     * @returns true iff the connection should be continued.
+     */
+   typedef bool (*PeerCertificateCheck)(void * cookie, void * x509);
+
+   /** Lets the given function decide if we trust the peer's certificate.  Without this, any certificate is okay.
+     * To be called before the first Read() or Write().
+     * @returns B_NO_ERROR on success, or B_ERROR on failure.
+     */
+   status_t SetPeerCertificateCheck(PeerCertificateCheck check, void * cookie);
+
    /** Overridden to return a dummy (always-ready-for-read) socket when necessary,
      * as there are times when we need gateway->DoInput() to be called when even when there
      * aren't any actual bytes present to be read from our TCP socket. 
@@ -106,6 +119,10 @@ private:
    ConstSocketRef _alwaysReadableSocket;  // this dummy socket will ALWAYS select as ready-for-read!
 
    ConstByteBufferRef _publicKey;
+
+   PeerCertificateCheck _peerCheck;
+   void * _peerCheckCookie;
+   static int VerifyCallback(void * storeContext, void * cookie);
 
    void * _ctx; // actually (SSL_CTX*) but declared (void *) here so I don't have to #include openssl headers 
    void * _ssl; // actually (SSL*)     but declared (void *) here so I don't have to #include openssl headers

@@ -60,7 +60,8 @@ If HiShare saves you time, consider supporting development: [![Buy Me A Coffee](
   system language automatically
 * **MUSCLE 6.11** under the hood (upgraded from 3.20), soak-tested with
   repeated multi-hundred-MB transfers
-* No external dependencies beyond Haiku system libraries — MUSCLE is bundled
+* No external dependencies beyond the libraries of a standard Haiku or RenkuOS
+  installation (OpenSSL included) — MUSCLE is bundled
 
 ## Quick start
 
@@ -131,10 +132,16 @@ connect-back mechanism.
 * A **byte-range transfer extension** (`supports_ranges`) is negotiated per
   peer — the protocol foundation for future multi-source (swarming)
   downloads, with no regression for ordinary transfers.
-* **TLS**: encrypted transfers are present in the codebase but disabled for
-  1.0 (a crash on the SSL client path is still being fixed) and excluded
-  from the build, so the binary has no OpenSSL dependency. Rebuild with
-  `make ENABLE_SSL=1` to experiment. See `CHANGELOG.md`.
+* **Encrypted transfers (TLS)**: every user has a key of his own, made when HiShare
+  is started for the first time. Its fingerprint is published with the user's name
+  (`tls_fingerprint` in the `beshare/name` node). A download from such a user is
+  always encrypted, and stopped if the key is another one. The sender recognizes
+  from the first bytes whether the other side uses encryption, so transfers with
+  older versions and other programs work as before, unencrypted, unless
+  **"Only allow encrypted transfers"** is on. This protects the files on their way
+  between two users; it doesn't protect from the operator of the server, who could
+  publish another fingerprint. Queries, chat and file names go through the server
+  unencrypted.
 
 ## Be careful
 > **Developer's Note**: This software may contain traces of peanuts and LLM. It has been developed with passion for the Haiku platform.

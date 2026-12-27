@@ -15,8 +15,21 @@
 - Two downloads of the same file at the same time never write to the same file.
 - **The free disk space is checked first.** If a file doesn't fit, the download
   stops with a message instead of filling the disk, and isn't tried over and over.
+- Fixed: a download wasn't continued if its sender came back just while HiShare was
+  still trying to reach him.
 - Fixed: if the unfinished file changed while the download was being resumed, only
   the rest was saved, as if it were the whole file.
+
+### Encryption
+- **File transfers between HiShare 1.3 and later are encrypted (TLS 1.3).** Every user
+  has a key of his own, whose fingerprint is published with his name; a download stops
+  if the sender has another key. There is nothing to set up.
+- Transfers with older versions, and with other programs, still work, unencrypted. With
+  "Only allow encrypted transfers" (Settings, Network) they are refused instead.
+- The list of transfers shows which ones are encrypted.
+- The key pair that was the same for all users is gone. With a clean build the crash,
+  for which TLS was switched off in 1.0, didn't happen anymore.
+- HiShare now needs OpenSSL, that the system's network kit uses as well.
 
 ### Sharing
 - **Files added while HiShare is running are shared at once** again, and renamed or

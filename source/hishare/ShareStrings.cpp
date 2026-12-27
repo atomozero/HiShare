@@ -422,8 +422,8 @@ static const char * _englishStrings[NUM_STRINGS] = {
    "Test now",                                                                            // STR_ST_TEST_NOW
    "I'm behind a firewall",                                                               // STR_ST_FIREWALLED
    "PRIVACY & ACCOUNT",                                                                   // STR_ST_PRIVACY_ACCOUNT
-   "Encrypt file transfers (TLS)",                                                        // STR_ST_TLS
-   "Opportunistic encryption with peers that support it; plaintext with older clients.", // STR_ST_TLS_HINT
+   "Only allow encrypted transfers",                                                       // STR_ST_TLS
+   "Transfers between HiShare 1.3 or later are always encrypted; others cannot do it.",    // STR_ST_TLS_HINT
    "Connect on startup",                                                                  // STR_ST_LOGIN_STARTUP
    "Auto-update the server list",                                                         // STR_ST_AUTOUPDATE_SERVERS
    "Max simultaneous uploads:",                                                           // STR_ST_MAX_UP
@@ -478,7 +478,11 @@ static const char * _englishStrings[NUM_STRINGS] = {
    "Auto-detect my connection speed",                                                      // STR_ST_AUTO_SPEED
    "%s is the same server as %s (already connected); not opening a second session.",        // STR_SKIP_DUPLICATE_SERVER
    "Not enough disk space for ",                                                          // STR_NOT_ENOUGH_DISK_SPACE
-   "The unfinished download has changed on the disk, please start it again: "               // STR_UNFINISHED_FILE_CHANGED
+   "The unfinished download has changed on the disk, please start it again: ",              // STR_UNFINISHED_FILE_CHANGED
+   "encrypted",                                                                            // STR_ENCRYPTED
+   "Download stopped, the encryption key is not the one that belongs to ",                 // STR_WRONG_ENCRYPTION_KEY
+   "Refused to send files without encryption to ",                                         // STR_REFUSED_UNENCRYPTED_UPLOAD
+   " because this user can't encrypt transfers.",                                         // STR_BECAUSE_NO_ENCRYPTION
 };
 
 static const char _spanishShortcuts[NUM_SHORTCUTS] = {
@@ -2479,8 +2483,8 @@ static const char * _italianStrings[NUM_STRINGS] = {
    "Prova ora",                                                                            // STR_ST_TEST_NOW
    "Sono dietro un firewall",                                                              // STR_ST_FIREWALLED
    "PRIVACY E ACCOUNT",                                                                    // STR_ST_PRIVACY_ACCOUNT
-   "Cifra i trasferimenti (TLS)",                                                          // STR_ST_TLS
-   "Cifratura opportunistica con i peer che la supportano; in chiaro con i client più vecchi.", // STR_ST_TLS_HINT
+   "Consenti solo trasferimenti cifrati",                                                  // STR_ST_TLS
+   "Tra HiShare 1.3 o successivi i trasferimenti sono sempre cifrati; gli altri non possono.", // STR_ST_TLS_HINT
    "Connetti all'avvio",                                                                   // STR_ST_LOGIN_STARTUP
    "Aggiorna automaticamente la lista server",                                             // STR_ST_AUTOUPDATE_SERVERS
    "Upload simultanei max:",                                                               // STR_ST_MAX_UP
@@ -2535,7 +2539,11 @@ static const char * _italianStrings[NUM_STRINGS] = {
    "Rileva automaticamente la velocità della connessione",                                 // STR_ST_AUTO_SPEED
    "%s è lo stesso server di %s (già connesso): non apro una seconda sessione.",             // STR_SKIP_DUPLICATE_SERVER
    "Spazio su disco insufficiente per ",                                                   // STR_NOT_ENOUGH_DISK_SPACE
-   "Il download incompleto è cambiato sul disco, riavvialo: "                              // STR_UNFINISHED_FILE_CHANGED
+   "Il download incompleto è cambiato sul disco, riavvialo: ",                             // STR_UNFINISHED_FILE_CHANGED
+   "cifrato",                                                                              // STR_ENCRYPTED
+   "Download fermato, la chiave di cifratura non è quella di ",                            // STR_WRONG_ENCRYPTION_KEY
+   "Rifiutato l'invio di file senza cifratura a ",                                         // STR_REFUSED_UNENCRYPTED_UPLOAD
+   " perché questo utente non può cifrare i trasferimenti.",                              // STR_BECAUSE_NO_ENCRYPTION
 };
 
 static const char _russianShortcuts[NUM_SHORTCUTS] = {

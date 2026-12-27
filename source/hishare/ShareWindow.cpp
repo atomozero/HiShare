@@ -1838,26 +1838,12 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
    _showNotifications->SetMarked(showNotifications);
    settingsMenu->AddItem(_showNotifications);
 
-   // TLS-encrypted transfers.  Default OFF so plaintext transfers with any peer keep working;
-   // when ON we advertise "supports_ssl" and encrypt transfers with other TLS-capable peers.
-   //
-   // HIDDEN FOR HiShare 1.0: real two-peer TLS transfers crash the downloader (abort in
-   // muscle's ByteBuffer ObjectPool teardown on the SSL client path).  Until that is fixed,
-   // TLS is force-disabled and its Settings checkbox is removed.  The _requireTLS state item
-   // is still allocated (kept false) so all IsMarked() readers keep working and it persists as
-   // false.  To re-enable in 1.x: set BESHARE_TLS_ENABLED to 1 here and restore the checkbox in
-   // ShareSettingsWindow::_MakeNetworkCard.  BESHARE_TLS_ENABLED lives in ShareConstants.h.
+   // Transfers are encrypted whenever the other side can do it (see TransferSecurity.h).
+   // With this one, those that can't be encrypted are refused.
    bool requireTLS;
    if (settingsMsg.FindBool("requiretls", &requireTLS) != B_NO_ERROR) requireTLS = false;
-#if !BESHARE_TLS_ENABLED
-   requireTLS = false;   // force off regardless of any saved requiretls=1
-#endif
-   _requireTLS = new BMenuItem("Encrypt Transfers (TLS)", new BMessage(SHAREWINDOW_COMMAND_TOGGLE_REQUIRE_TLS));
+   _requireTLS = new BMenuItem(str(STR_ST_TLS), new BMessage(SHAREWINDOW_COMMAND_TOGGLE_REQUIRE_TLS));
    _requireTLS->SetMarked(requireTLS);
-#if BESHARE_TLS_ENABLED
-   settingsMenu->AddItem(_requireTLS);
-#endif
-   if (NetClient()) NetClient()->SetRequireTLS(requireTLS);
 
    // Finish the File menu: the categorised Settings window, then Quit, at the bottom.
    fileMenu->AddItem(new BSeparatorItem);
@@ -2997,11 +2983,7 @@ ConnectBackRequestReceived(ServerConnection * conn, const char * targetSessionID
             xfer->SetConn(conn);
             AddHandler(xfer);
 
-            // The downloader tells us (via "use_ssl" in the connect-back request) whether to
-            // connect back with TLS.  We're the TCP-connecting side here => TLS client.
-            bool useSSL = false;
-            if (optBase()) (void) optBase()->FindBool("use_ssl", &useSSL);
-            xfer->SetUseTLS(useSSL);
+            xfer->SetRequireEncryption(_requireTLS->IsMarked());
 
             if (xfer->InitConnectSession(target->GetHostName(), port, rip, target->GetSessionID()) == B_NO_ERROR)
             {
@@ -3081,6 +3063,15 @@ status_t ShareWindow :: SetupNewDownload(const RemoteUserItem * user, ShareFileT
    ServerConnection * userConn = user->GetConn() ? user->GetConn() : PrimaryConnection();
    ShareNetClient * nc = userConn ? userConn->Client() : NetClient();
    xfer->SetConn(userConn);
+   if ((_requireTLS->IsMarked())&&(user->GetKeyFingerprint().IsEmpty()))
+   {
+      String errStr(str(STR_CANT_DOWNLOAD_FILES_FROM));
+      errStr += user->GetUserString();
+      errStr += str(STR_BECAUSE_NO_ENCRYPTION);
+      LogMessage(LOG_ERROR_MESSAGE, errStr());
+      return B_ERROR;
+   }
+   xfer->SetPeerKeyFingerprint(user->GetKeyFingerprint());
    if ((user->GetFirewalled())||(forceRemoteIsFirewalled))
    {
       if (nc->GetFirewalled())
@@ -3092,9 +3083,6 @@ status_t ShareWindow :: SetupNewDownload(const RemoteUserItem * user, ShareFileT
       }
       else
       {
-         // We accept and the (firewalled) peer connects back => we're the TLS server.
-         // Encrypt if we require it, or if the peer advertises TLS support.
-         xfer->SetUseTLS(nc->GetRequireTLS() || user->GetSupportsSSL());
          if (xfer->InitAcceptSession(user->GetSessionID()) == B_NO_ERROR) return B_NO_ERROR;
          else
          {
@@ -3107,9 +3095,7 @@ status_t ShareWindow :: SetupNewDownload(const RemoteUserItem * user, ShareFileT
    }
    else
    {
-      // He's not firewalled so we can connect to him directly.  We're the TLS client;
-      // follow his advertised "supports_ssl" capability (he's the accepting TLS server).
-      xfer->SetUseTLS(user->GetSupportsSSL());
+      // He's not firewalled so we can connect to him directly.
       if (xfer->InitConnectSession(user->GetHostName(), user->GetPort(), 0, user->GetSessionID()) == B_NO_ERROR) return B_NO_ERROR;
       else
       {
@@ -3125,10 +3111,10 @@ status_t ShareWindow :: SetupNewDownload(const RemoteUserItem * user, ShareFileT
 
 void
 ShareWindow ::
-SendConnectBackRequestMessage(ServerConnection * conn, const char * sessionID, uint16 port, bool useSSL)
+SendConnectBackRequestMessage(ServerConnection * conn, const char * sessionID, uint16 port)
 {
    ShareNetClient * nc = conn ? conn->Client() : NetClient();
-   if (nc) nc->SendConnectBackRequestMessage(sessionID, port, useSSL);
+   if (nc) nc->SendConnectBackRequestMessage(sessionID, port);
 }
 
 static int SortShareFileTransfersBySize(ShareFileTransfer * const & s1, ShareFileTransfer * const & s2, void * cookie)
@@ -3871,12 +3857,7 @@ void ShareWindow :: MessageReceived(BMessage * msg)
       break;
 
       case SHAREWINDOW_COMMAND_TOGGLE_REQUIRE_TLS:
-#if BESHARE_TLS_ENABLED
          _requireTLS->SetMarked(!_requireTLS->IsMarked());
-         // Update our advertised "supports_ssl" capability (re-publishes the name node).
-         if (NetClient()) NetClient()->SetRequireTLS(_requireTLS->IsMarked());
-#endif
-         // else: TLS is hidden/disabled for 1.0 (crash on the SSL client path) — ignore.
       break;
 
       case BESHARE_PORT_MAP_REPORT:
@@ -4208,32 +4189,16 @@ void ShareWindow :: MessageReceived(BMessage * msg)
                            uint64 banTime = IPBanTimeLeft(remoteIP);
                            if (banTime > 0)
                            {
-                              TCPSocketDataIO sockIO(socket, false);  // this will close the socket for us when it goes
+                              // Tell the poor bastard he's banned, before we hang up on him
                               MessageRef banRef = MakeBannedMessage(banTime, MessageRef());
-                              if (banRef())
-                              {
-                                 // Tell the poor bastard he's banned, before we hang up on him
-                                 MessageIOGateway gw;
-                                 gw.SetDataIO(DataIORef(&sockIO, false));
-                                 gw.AddOutgoingMessage(banRef);
-                                 int32 bytesWritten = 0;
-                                 while(1)
-                                 {
-                                    int32 bw = gw.DoOutput();  // we assume that everything will be output in one try; if not, too bad!
-                                    bytesWritten += bw;
-                                    if (bw <= 0) break;
-                                 }
-                                 sockIO.FlushOutput();
-                              }
+                              if (banRef()) SendAndHangUp(socket, *banRef());
                            }
                            else
                            {
                               ShareFileTransfer * newSession = new ShareFileTransfer(_shareDir, NetClient()->GetLocalSessionID(), 0, 0, _maxUploadRate);
                               newSession->SetConn(PrimaryConnection());  // provisional; re-bound to the peer's own connection once it identifies itself (BindConnToRemoteSession)
                               AddHandler(newSession);
-                              // A peer connected to us => we're the TLS server.  If we require TLS the
-                              // peer already saw our "supports_ssl" flag and connected with TLS to match.
-                              newSession->SetUseTLS(NetClient()->GetRequireTLS());
+                              newSession->SetRequireEncryption(_requireTLS->IsMarked());
                               if (newSession->InitSocketUploadSession(socket, remoteIP, CountActiveSessions(true, NULL) >= _maxSimultaneousUploadSessions) == B_NO_ERROR) _transferList->AddItem(newSession);
                               else
                               {
@@ -4442,6 +4407,30 @@ void ShareWindow :: MessageReceived(BMessage * msg)
                RemoveConnection(conn);
                UpdateServerColumnVisibility();
                LogMessage(LOG_INFORMATION_MESSAGE, s());
+            }
+         }
+      }
+      break;
+
+      case SHAREWINDOW_COMMAND_RETRY_IF_SENDER_IS_BACK:
+      {
+         // While a download from someone who had left was still trying, he may have come back.  That
+         // was too early to restart it then, and too late to be noticed now, so we have to look.
+         ShareFileTransfer * who;
+         if ((msg->FindPointer("who", (void **) &who) == B_NO_ERROR)&&(_transferList->HasItem(who))&&(who->IsActive() == false)&&(who->GetRemoteInstallID() > 0))
+         {
+            HashtableIterator<const char *, RemoteUserItem *> iter = _users.GetIterator();
+            RemoteUserItem * user;
+            while(iter.GetNextValue(user) == B_NO_ERROR)
+            {
+               // Later sessions have higher IDs.  An older one may still be listed, but wouldn't help.
+               if ((user->GetInstallID() == who->GetRemoteInstallID())&&
+                   (user->GetConn() == who->GetConn())&&
+                   (atoi(user->GetSessionID()) > atoi(who->GetRemoteSessionID())))
+               {
+                  RestartDownloadsFor(user, who);
+                  break;
+               }
             }
          }
       }
@@ -5456,7 +5445,7 @@ RemoveUsersForConnection(ServerConnection * conn)
 
 void
 ShareWindow ::
-PutUser(ServerConnection * conn, const char * sessionID, const char * userName, const char * hostName, int port, bool * isBot, uint64 installID, const char * client, bool * supportsPartialHash, bool * supportsSSL, bool * supportsRanges)
+PutUser(ServerConnection * conn, const char * sessionID, const char * userName, const char * hostName, int port, bool * isBot, uint64 installID, const char * client, bool * supportsPartialHash, const String * keyFingerprint, bool * supportsRanges)
 {
    const String userKey = MakeUserKey(conn, sessionID);
    bool addName = true;
@@ -5494,7 +5483,7 @@ PutUser(ServerConnection * conn, const char * sessionID, const char * userName, 
    if ((installID > 0)&&(user->GetInstallID() == 0)) user->SetInstallID(installID);
    if (client) user->SetClient(client, SubstituteLabelledURLs(client).Trim()());
    if (supportsPartialHash) user->SetSupportsPartialHash(*supportsPartialHash);
-   if (supportsSSL) user->SetSupportsSSL(*supportsSSL);
+   if (keyFingerprint) user->SetKeyFingerprint(*keyFingerprint);
    if (supportsRanges) user->SetSupportsRanges(*supportsRanges);
 
    bool isReadyForRestart = ((user->GetInstallID() > 0)&&((user->GetPort() > 0)||(user->GetFirewalled())));
@@ -5514,7 +5503,7 @@ PutUser(ServerConnection * conn, const char * sessionID, const char * userName, 
 // the same installID as (user), we'll restart at (user)'s new IP address.
 void 
 ShareWindow ::
-RestartDownloadsFor(const RemoteUserItem * user)
+RestartDownloadsFor(const RemoteUserItem * user, const ShareFileTransfer * optOnlyThis)
 {
    ServerConnection * userConn = user->GetConn() ? user->GetConn() : PrimaryConnection();
    ShareNetClient * nc = userConn ? userConn->Client() : NetClient();
@@ -5524,7 +5513,8 @@ RestartDownloadsFor(const RemoteUserItem * user)
    {
       ShareFileTransfer * next = (ShareFileTransfer *) _transferList->ItemAt(i);
       uint64 nrid = next->GetRemoteInstallID();
-      if (((nrid > 0)&&(nrid == user->GetInstallID()))&&
+      if (((optOnlyThis == NULL)||(optOnlyThis == next))&&
+          ((nrid > 0)&&(nrid == user->GetInstallID()))&&
           (next->IsUploadSession() == false)&&
           (next->IsConnected() == false)&&
           (next->IsConnecting() == false)&&

@@ -22,74 +22,6 @@
 #include "Colors.h"
 #include "ChatWindow.h"
 
-#ifdef MUSCLE_ENABLE_SSL
-# include "util/ByteBuffer.h"
-# include "dataio/SSLSocketDataIO.h"
-# include "iogateway/SSLSocketAdapterGateway.h"
-# include "BeShareSSLKeys.h"
-
-// BeShare's bundled self-signed key pair, loaded into a pooled ByteBuffer on each call.
-// NOTE: do NOT cache these in a function-local static ByteBufferRef -- that Ref would
-// outlive CompleteSetupSystem's teardown of muscle's ByteBuffer ObjectPool and trip an
-// assertion at program exit.  Allocating per-call is cheap (small PEM strings) and the
-// buffer is then owned by the MTT (which is destroyed well before shutdown).
-// The private key ships in the binary, so TLS here is opportunistic encryption
-// (defeats passive eavesdropping) rather than authentication.  See BeShareSSLKeys.h.
-static muscle::ConstByteBufferRef GetTLSPrivateKeyBuffer()
-{
-   return muscle::GetByteBufferFromPool((uint32)strlen(kBeShareTLSPrivateKeyPEM), (const uint8 *)kBeShareTLSPrivateKeyPEM);
-}
-static muscle::ConstByteBufferRef GetTLSPublicKeyBuffer()
-{
-   return muscle::GetByteBufferFromPool((uint32)strlen(kBeShareTLSPublicKeyPEM), (const uint8 *)kBeShareTLSPublicKeyPEM);
-}
-
-// A ThreadWorkerSession that acts as the TLS *server* on its connection.  muscle's MTT only
-// applies a private key to sockets it accepts via its own accept factory (the DoAccept path),
-// NOT to sockets handed in via AddNewSession() -- which is how BeShare feeds the shared accept
-// thread's already-accepted upload connections.  So for the direct-upload path we override
-// CreateDataIO()/CreateGateway() to wrap the socket in server-mode SSL ourselves.
-class SSLServerThreadWorkerSession : public muscle::ThreadWorkerSession
-{
-public:
-   virtual muscle::DataIORef CreateDataIO(const muscle::ConstSocketRef & socket)
-   {
-      muscle::SSLSocketDataIO * ssl = new muscle::SSLSocketDataIO(socket, false /*non-blocking*/, true /*accept => TLS server*/);
-      muscle::ConstByteBufferRef priv = GetTLSPrivateKeyBuffer();
-      muscle::ConstByteBufferRef pub  = GetTLSPublicKeyBuffer();
-      if ((priv())&&(pub()))
-      {
-         (void) ssl->SetPrivateKey(priv()->GetBuffer(), priv()->GetNumBytes());
-         (void) ssl->SetPublicKeyCertificate(pub()->GetBuffer(), pub()->GetNumBytes());
-      }
-      return muscle::DataIORef(ssl);
-   }
-   virtual muscle::AbstractMessageIOGatewayRef CreateGateway()
-   {
-      // Wrap the normal gateway so OpenSSL's non-blocking state machine is driven correctly.
-      muscle::AbstractMessageIOGatewayRef slave = muscle::ThreadWorkerSession::CreateGateway();
-      return muscle::AbstractMessageIOGatewayRef(new muscle::SSLSocketAdapterGateway(slave));
-   }
-};
-#endif
-
-// Installs the bundled TLS keys onto (mtt) so its connection is encrypted.  The TCP-accepting
-// side is the TLS server (needs BOTH private key and certificate); the TCP-connecting side is
-// the TLS client (needs the certificate).  No-op unless the build has MUSCLE_ENABLE_SSL.
-static void ApplyTLSToMTT(muscle::BMessageTransceiverThread * mtt, bool asServer)
-{
-#ifdef MUSCLE_ENABLE_SSL
-   if (mtt == NULL) return;
-   if (asServer)
-   {
-      (void) mtt->SetSSLPrivateKey(GetTLSPrivateKeyBuffer());
-      (void) mtt->SetSSLPublicKeyCertificate(GetTLSPublicKeyBuffer());
-   }
-   else (void) mtt->SetSSLPublicKeyCertificate(GetTLSPublicKeyBuffer());
-#else
-   (void) mtt; (void) asServer;
-#endif
-}
 #include "ShareUtils.h"
 #include "md5.h"
 
@@ -553,7 +485,7 @@ ShareFileTransfer(const BDirectory & fileDir, const char * localSessionID, uint6
    _saveLastFileBytesDone(-1),
    _autoRestart(false),
    _mtt(NULL),
-   _useTLS(false),
+   _requireEncryption(false),
    _uploadSession(false),
    _bitmap(NULL),
    _localSessionID(localSessionID),
@@ -760,7 +692,7 @@ InitConnectSession(const char * hostName, uint16 port, uint32 remoteIP, const ch
       delete _mtt;  // just in case there is an old one around for some reason
    }
    _mtt = new BMessageTransceiverThread(toMe);
-   if (_useTLS) ApplyTLSToMTT(_mtt, false /*we connect => TLS client*/);
+   _security.SetRef(new TransferSecurityState);
    return B_NO_ERROR;
 }
 
@@ -789,11 +721,11 @@ InitAcceptSession(const char * remoteSessionID)
       delete _mtt;  // just in case there is an old one around for some reason
    }
    _mtt = new BMessageTransceiverThread(toMe);
-   if (_useTLS) ApplyTLSToMTT(_mtt, true /*we accept => TLS server*/);
+   _security.SetRef(new TransferSecurityState);
 
    // First try the "standard" ports (to satisfy those firewall-configging guys),
    // if none of those are available, we'll use any old port.
-   ThreadWorkerSessionFactoryRef factoryRef(new ThreadWorkerSessionFactory());
+   ThreadWorkerSessionFactoryRef factoryRef = CreateReceivingSessionFactory(_peerKeyFingerprint, _security);  // we only ever accept connections to download something
    status_t ret = B_ERROR;
    for (int i=DEFAULT_LISTEN_PORT; i<=DEFAULT_LISTEN_PORT+LISTEN_PORT_RANGE; i++)
    {
@@ -837,27 +769,18 @@ InitSocketUploadSession(const ConstSocketRef & socket, uint32 remoteIP, bool sen
       delete _mtt;  // just in case there is an old one around for some reason
    }
    _mtt = new BMessageTransceiverThread(toMe);
-   // The peer connected to us => we act as the TLS server, via a session that wraps the
-   // already-accepted socket in server-mode SSL (see SSLServerThreadWorkerSession).
-   status_t ret = (_mtt->AddNewSession(socket, GetTransferSessionRef(_useTLS)) == B_NO_ERROR) ? _mtt->StartInternalThread() : B_ERROR;
+   _security.SetRef(new TransferSecurityState);
+   status_t ret = (_mtt->AddNewSession(socket, GetTransferSessionRef()) == B_NO_ERROR) ? _mtt->StartInternalThread() : B_ERROR;
    if ((ret == B_NO_ERROR)&&(sendQueuedNotify)) SendNotifyQueuedMessage();
    return ret;
 }
 
 ThreadWorkerSessionRef
-ShareFileTransfer :: GetTransferSessionRef(bool sslServer)
+ShareFileTransfer :: GetTransferSessionRef() const
 {
-   ThreadWorkerSessionRef workerRef;
-#ifdef MUSCLE_ENABLE_SSL
-   // For the direct-upload (accept) path we must supply a session that does server-mode SSL
-   // itself, because the MTT's built-in SSL only covers its own accept-factory sockets.
-   if (sslServer) workerRef.SetRef(new SSLServerThreadWorkerSession);
-#else
-   (void) sslServer;
-#endif
+   ThreadWorkerSessionRef workerRef = _uploadSession ? CreateSendingSession(_requireEncryption, _security) : CreateReceivingSession(_peerKeyFingerprint, _security);
    if (_bandwidthLimit > 0)
    {
-      if (workerRef() == NULL) workerRef.SetRef(new ThreadWorkerSession);
       AbstractSessionIOPolicyRef pref(new RateLimitSessionIOPolicy(_bandwidthLimit));
       if (_uploadSession) workerRef()->SetOutputPolicy(pref);
                      else workerRef()->SetInputPolicy(pref);
@@ -1020,6 +943,13 @@ MessageReceived(BMessage * msg)
                   {
                      CancelDiskAccess();
                      _currentFile.Unset();  // to free up the file descriptor
+                     if ((_security())&&(_security()->Get() == TransferSecurityState::REFUSED))
+                     {
+                        String errStr(str(_uploadSession ? STR_REFUSED_UNENCRYPTED_UPLOAD : STR_WRONG_ENCRYPTION_KEY));
+                        errStr += _uploadSession ? Inet_NtoA(_remoteIP) : _displayRemoteUserName;
+                        ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
+                        _autoRestart = false;  // it would only happen again
+                     }
                      ReleasePartialFiles();
                      _shutdownFlag = true;  // no sense reading any more md5 data if we're no longer connected!
                      _isFinished = true;
@@ -1050,6 +980,13 @@ MessageReceived(BMessage * msg)
                      {
                         _triedConnectBackFallback = true;
                         BMessage retryMsg(ShareWindow::SHAREWINDOW_COMMAND_RETRY_VIA_CONNECT_BACK);
+                        retryMsg.AddPointer("who", this);
+                        Looper()->PostMessage(&retryMsg);
+                     }
+                     else if ((_errorOccurred)&&(_uploadSession == false)&&(_autoRestart == false)&&
+                              ((_security() == NULL)||(_security()->Get() != TransferSecurityState::REFUSED)))
+                     {
+                        BMessage retryMsg(ShareWindow::SHAREWINDOW_COMMAND_RETRY_IF_SENDER_IS_BACK);
                         retryMsg.AddPointer("who", this);
                         Looper()->PostMessage(&retryMsg);
                      }
@@ -2126,6 +2063,11 @@ DrawItem(BView * lv, BRect itemRect, bool /*complete*/)
       line2Str += " (";
       line2Str += _remoteSessionID;
       line2Str += ")";
+      if ((_security())&&(_security()->Get() == TransferSecurityState::ENCRYPTED))
+      {
+         line2Str += ", ";
+         line2Str += str(STR_ENCRYPTED);
+      }
 
       const char * cfn = _currentFileName();
       if (cfn[0] == '\0')
@@ -2230,7 +2172,7 @@ BeginTransfer()
          if (_isAccepting)
          {
             uint16 port = _mtt ? _acceptingOn : 0;
-            if (port > 0) ((ShareWindow*)Looper())->SendConnectBackRequestMessage(_conn, _remoteSessionID(), port, _useTLS);
+            if (port > 0) ((ShareWindow*)Looper())->SendConnectBackRequestMessage(_conn, _remoteSessionID(), port);
                      else ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, str(STR_ERROR_STARTING_DOWNLOAD_NO_ACCEPT_PORT));
          }
          else startConnect = true;

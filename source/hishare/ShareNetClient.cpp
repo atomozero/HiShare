@@ -18,6 +18,7 @@
 #include "zlib/ZLibUtilityFunctions.h"
 
 #include "ShareStrings.h"
+#include "TransferSecurity.h"
 #include "ShareConstants.h"
 #include "ShareFileTransfer.h"
 #include "ShareNetClient.h"
@@ -34,7 +35,6 @@ ShareNetClient(const BDirectory & shareDir, int32 localPort, ServerConnection * 
    _queryActive(false),
    _localSharePort(localPort),
    _firewalled(false),
-   _requireTLS(false),
    _bandwidthLabel("?"),
    _bandwidth(0),
    _pingCount(0),
@@ -840,15 +840,16 @@ MessageReceived(const MessageRef & msgRef)
                               bool sph = false;
                               (void) pmsg->FindBool("supports_partial_hashing", &sph);
 
-                              // See if this client advertises that it requires/accepts TLS-encrypted transfers
-                              bool ssl = false;
-                              (void) pmsg->FindBool("supports_ssl", &ssl);
+                              // See if we can download from this client over an encrypted connection
+                              String fingerprint;
+                              (void) pmsg->FindString("tls_fingerprint", fingerprint);
+                              if (IsTransferKeyFingerprint(fingerprint) == false) fingerprint.Clear();
 
                               // See if this client honors "maxbytes" byte-range requests (resume/swarming)
                               bool ranges = false;
                               (void) pmsg->FindBool("supports_ranges", &ranges);
 
-                              ((ShareWindow *)Looper())->PutUser(_owner, sessionID(), name, hostName(), port, &isBot, installID, (clientStr.Length()>0)?clientStr():NULL,&sph,&ssl,&ranges);
+                              ((ShareWindow *)Looper())->PutUser(_owner, sessionID(), name, hostName(), port, &isBot, installID, (clientStr.Length()>0)?clientStr():NULL,&sph,&fingerprint,&ranges);
                            }
                         }
                         else if (strncmp(nodeName, "userstatus", 9) == 0)
@@ -1246,25 +1247,12 @@ SetLocalUserName(const char * name)
          nameMessage()->AddString("version_num", VERSION_STRING);
          nameMessage()->AddBool("supports_partial_hashing", true);  // as of 2.07, we support this feature
          nameMessage()->AddBool("supports_ranges", true);  // this build honors "maxbytes" byte-range requests (resume/swarming)
-         if (_requireTLS) nameMessage()->AddBool("supports_ssl", true);  // we require/accept TLS-encrypted transfers
+         if (GetTransferKeyFingerprint().HasChars()) nameMessage()->AddString("tls_fingerprint", GetTransferKeyFingerprint());  // so that others can encrypt what they download from us (see TransferSecurity.h)
          SetDataNodeValue("beshare/name", nameMessage);
 
          // Make sure server knows our bandwidth info
          SetUploadBandwidth(_bandwidthLabel(), _bandwidth);
       }
-   }
-}
-
-
-void
-ShareNetClient ::
-SetRequireTLS(bool requireTLS)
-{
-   if (requireTLS != _requireTLS)
-   {
-      _requireTLS = requireTLS;
-      // Re-publish our name node so peers see the updated "supports_ssl" capability.
-      if ((_mtt)&&(_localUserName.Length() > 0)) SetLocalUserName(_localUserName());
    }
 }
 
@@ -1347,7 +1335,7 @@ SetDataNodeValue(const char * nodePath, const MessageRef & nodeValue)
 
 void
 ShareNetClient ::
-SendConnectBackRequestMessage(const char * targetSessionID, uint16 port, bool useSSL)
+SendConnectBackRequestMessage(const char * targetSessionID, uint16 port)
 {
    if (_mtt)
    {
@@ -1360,7 +1348,6 @@ SendConnectBackRequestMessage(const char * targetSessionID, uint16 port, bool us
          reqMsg()->AddString(PR_NAME_KEYS, toString);
          reqMsg()->AddString("session", _localSessionID);
          reqMsg()->AddInt32("port", port);
-         if (useSSL) reqMsg()->AddBool("use_ssl", true);  // ask the peer to connect back with TLS
          SendMessageToSessions(reqMsg, true);
       }
    }

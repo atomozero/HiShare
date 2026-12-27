@@ -92,12 +92,7 @@ public:
    /* Sends a message to the specified session asking him to connect back to
     * us at the specified port so we can download some files from him.  
     */
-   void SendConnectBackRequestMessage(const char * targetSessionID, uint16 port, bool useSSL);
-
-   /* Sets whether we require TLS-encrypted transfers.  This is advertised to peers as the
-    * "supports_ssl" capability and re-publishes our name node so peers see the change. */
-   void SetRequireTLS(bool requireTLS);
-   bool GetRequireTLS() const {return _requireTLS;}
+   void SendConnectBackRequestMessage(const char * targetSessionID, uint16 port);
 
    /* Handles BMessages sent to us by the BMessageTransceiverThread object. */
    virtual void MessageReceived(BMessage *message); 
@@ -295,7 +290,6 @@ private:
    int32 _localSharePort;
 
    bool _firewalled;
-   bool _requireTLS;   // true iff we advertise "supports_ssl" and require TLS on our incoming transfers
   
    String _bandwidthLabel;
    uint32 _bandwidth;

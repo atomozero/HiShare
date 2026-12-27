@@ -43,7 +43,7 @@ All are part of a stock Haiku install:
 
 - Toolchain: `gcc`/`g++` (the default Haiku x86_64 compiler).
 - Libraries linked: `be`, `network`, `bnetapi`, `translation`, `localestub`,
-  and — for the (currently disabled) TLS code — `ssl` / `crypto`.
+  and — for encrypted transfers — `ssl` / `crypto`.
 - Localization tools (only for `make catalogs`): `collectcatkeys`, `linkcatkeys`,
   `python3`.
 
@@ -54,12 +54,10 @@ The Makefile already sets what Haiku needs:
 - `-D_BSD_SOURCE`, and on x86_64 `-DMUSCLE_64_BIT_PLATFORM` (without it MUSCLE
   truncates pointers on 64-bit).
 - `-DMUSCLE_AVOID_IPV6 -DMUSCLE_USE_PTHREADS` (IPv6 is not enabled yet in 1.0).
-- TLS is **off by default** in 1.0: the build omits OpenSSL entirely (no
-  `-DMUSCLE_ENABLE_SSL`, no `-lssl`/`-lcrypto`, SSL objects excluded), so the
-  binary has **no openssl3 dependency** and the package installs on any Haiku.
-  Build with `make ENABLE_SSL=1` to compile the TLS code back in and link OpenSSL
-  (also flip `BESHARE_TLS_ENABLED` to `1` in `ShareConstants.h` to expose the UI)
-  — only worthwhile once the SSL client-path crash is fixed.
+- Encrypted transfers need OpenSSL 3 with its headers (`openssl3_devel`). The library
+  itself is there anyway, as the system's network kit uses it. Build with
+  `make ENABLE_SSL=0` to leave them out; such a build still works with all others,
+  unencrypted.
 
 ## App identity
 

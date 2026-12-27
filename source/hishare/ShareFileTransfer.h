@@ -9,6 +9,7 @@
 #include <interface/Font.h>
 #include <interface/ListItem.h>
 
+#include "TransferSecurity.h"
 #include "util/Hashtable.h"
 #include "util/String.h"
 #include "besupport/BThread.h"
@@ -119,12 +120,13 @@ public:
     */
    status_t InitSocketUploadSession(const ConstSocketRef & socket, uint32 remoteIP, bool sendNotifyQueued);
 
-   /* Enables TLS encryption for this transfer's connection.  Must be called BEFORE the
-    * Init*Session() method.  The TCP-accepting side (InitAcceptSession/InitSocketUploadSession)
-    * acts as the TLS server; the TCP-connecting side (InitConnectSession) as the TLS client.
-    * Both peers must agree (negotiated via the "supports_ssl"/"use_ssl" flags) or the handshake fails. */
-   void SetUseTLS(bool useTLS) {_useTLS = useTLS;}
-   bool GetUseTLS() const {return _useTLS;}
+   /* For downloads:  sets the fingerprint of the sender's key (see TransferSecurity.h), or an empty
+    * string if he can't encrypt.  Must be called before the Init*Session() method. */
+   void SetPeerKeyFingerprint(const String & fingerprint) {_peerKeyFingerprint = fingerprint;}
+
+   /* For uploads:  if set, we don't send anything to a peer who doesn't use encryption.
+    * Must be called before the Init*Session() method. */
+   void SetRequireEncryption(bool require) {_requireEncryption = require;}
 
    /* Handles notification BMessages from the BMessageTransceiverThread */
    virtual void MessageReceived(BMessage * msg);
@@ -274,7 +276,7 @@ private:
    void FinishDownloadFile();
 
    void DrawText(BView * lv, const BRect & r, const BBitmap * b, const char * text, float y, float labelBottom);
-   ThreadWorkerSessionRef GetTransferSessionRef(bool sslServer = false);
+   ThreadWorkerSessionRef GetTransferSessionRef() const;
    String GetFileSizeDataString(int64 bd, int64 fs) const;
 
    void DoUpload();
@@ -348,7 +350,9 @@ private:
 
    BMessageTransceiverThread * _mtt;
 
-   bool _useTLS;             // true iff this transfer's connection should be TLS-encrypted
+   String _peerKeyFingerprint;           // the key that we expect from the sender
+   bool _requireEncryption;
+   TransferSecurityStateRef _security;   // what the network thread found out about the current connection
 
    bool _uploadSession;
  

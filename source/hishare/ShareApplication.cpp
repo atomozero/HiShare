@@ -8,12 +8,14 @@
 
 #include "besupport/ConvertMessages.h"
 #include "ShareApplication.h"
+#include "TransferSecurity.h"
 #include "PirateDemo.h"
 
 namespace beshare {
 
 #define BESHARE_SETTINGS_FILE_NAME "hishare_settings"
 #define BESHARE_USER_KEY_FILE_NAME "hishare_user_key"
+#define TRANSFER_KEY_FILE_NAME "hishare_transfer_key"
 
 ShareApplication :: ShareApplication(const char * optConnectTo) : BApplication(BESHARE_MIME_TYPE), _window(NULL), _optConnectTo(optConnectTo)
 {
@@ -96,6 +98,17 @@ void ShareApplication :: ReadyToRun()
       }
    }
    
+   // Our key for encrypted transfers
+   {
+      BPath keyPath;
+      const char * baseDirName = getenv("BESHARE_HOME");
+      if ((((baseDirName)&&(baseDirName[0])) ? keyPath.SetTo(baseDirName) : find_directory(B_USER_SETTINGS_DIRECTORY, &keyPath)) == B_NO_ERROR)
+      {
+         keyPath.Append(TRANSFER_KEY_FILE_NAME);
+         (void) InitTransferKey(keyPath.Path());
+      }
+   }
+
    // Attempt to load settings...
    BFile settingsFile(&_settingsFileEntry, B_READ_ONLY);
    BMessage settings;

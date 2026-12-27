@@ -28,7 +28,7 @@ public:
    void SetInstallID(uint64 id) {_installID = id;}
    void SetClient(const char * client, const char * displayClient);
    void SetSupportsPartialHash(bool sph) {_supportsPartialHash = sph;}
-   void SetSupportsSSL(bool s) {_supportsSSL = s;}
+   void SetKeyFingerprint(const String & f) {_keyFingerprint = f;}
    void SetSupportsRanges(bool s) {_supportsRanges = s;}
 
    virtual void DrawItemColumn(BView* owner, BRect item_column_rect, int32 column_index, bool complete);
@@ -51,7 +51,7 @@ public:
    const char * GetVerbatimClient() const {return _client();}
    const char * GetDisplayClient() const {return _displayClient();}
    bool GetSupportsPartialHash() const {return _supportsPartialHash;}
-   bool GetSupportsSSL() const {return _supportsSSL;}
+   const String & GetKeyFingerprint() const {return _keyFingerprint;}   // empty if he can't encrypt what he sends
    bool GetSupportsRanges() const {return _supportsRanges;}
 
    int Compare(const RemoteUserItem * i2, int32 sortKey) const;
@@ -103,7 +103,7 @@ private:
    uint32 _curUploads;
    uint32 _maxUploads;
    bool _supportsPartialHash;
-   bool _supportsSSL;
+   String _keyFingerprint;
    bool _supportsRanges;
 
    Hashtable<const char *, RemoteFileItem *> _files;

@@ -97,11 +97,9 @@ else # not beos
       CXXFLAGS += -DMUSCLE_AVOID_IPV6
       # 6.11's ThreadLocalStorage needs a threading backend; Haiku has pthreads.
       CXXFLAGS += -DMUSCLE_USE_PTHREADS
-      # TLS-encrypted file transfers are disabled in HiShare 1.0 (see BESHARE_TLS_ENABLED
-      # in ShareConstants.h), so the OpenSSL dependency is left out by default and the
-      # package installs on any Haiku without openssl3.  Build with "make ENABLE_SSL=1"
-      # to compile the TLS code back in and link OpenSSL.
-      ENABLE_SSL ?= 0
+      # Encrypted file transfers need OpenSSL, that the system's network kit needs as well.
+      # Build with "make ENABLE_SSL=0" to leave them out.
+      ENABLE_SSL ?= 1
       ifeq ($(ENABLE_SSL),1)
          CXXFLAGS += -DMUSCLE_ENABLE_SSL
          SSL_LIBS = -lssl -lcrypto
@@ -139,7 +137,7 @@ savebeos : CFLAGS += -DSAVE_BEOS
 savebeos : RESOURCE = BeShare-sbe.rsrc
 savebeos : all
 
-HiShare : PortMapper.o ReflowingTextView.o ShareNetClient.o ServerConnection.o ShareFileTransfer.o \
+HiShare : PortMapper.o ReflowingTextView.o ShareNetClient.o ServerConnection.o ShareFileTransfer.o TransferSecurity.o \
           ChatWindow.o ShareApplication.o ShareWindow.o PrivateChatWindow.o \
           MessageTransceiverThread.o Thread.o AcceptSocketsThread.o Message.o \
           SetupSystem.o String.o main.o SysLog.o AbstractMessageIOGateway.o \

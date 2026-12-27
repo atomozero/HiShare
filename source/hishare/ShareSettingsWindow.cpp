@@ -244,9 +244,6 @@ ShareSettingsWindow::_MakeNetworkCard(const BMessage & s)
 	     aus = s.GetBool("autoupdateservers");
 	int32 reach = s.GetInt32("reachable", -1), extport = s.GetInt32("extport", 0);
 	const char * ip = s.GetString("internetip", "");
-#if !BESHARE_TLS_ENABLED
-	(void)tls;   // TLS checkbox hidden for 1.0; keep the read to preserve behaviour if re-enabled
-#endif
 
 	char statusText[160];
 	_FormatReachText(reach, ip, extport, statusText, sizeof(statusText));
@@ -267,11 +264,8 @@ ShareSettingsWindow::_MakeNetworkCard(const BMessage & s)
 		.Add(NewCheck(str(STR_ST_FIREWALLED), ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_FIREWALLED, fw, _target))
 		.AddStrut(6)
 		.Add(NewSectionLabel(str(STR_ST_PRIVACY_ACCOUNT)))
-#if BESHARE_TLS_ENABLED
-		// Hidden for HiShare 1.0 — TLS downloads crash (see ShareConstants.h / beshare-tls-ssl).
 		.Add(NewCheck(str(STR_ST_TLS), ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_REQUIRE_TLS, tls, _target))
 		.Add(NewHint(str(STR_ST_TLS_HINT)))
-#endif
 		.Add(NewCheck(str(STR_ST_LOGIN_STARTUP), ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_LOGIN_ON_STARTUP, lo, _target))
 		.Add(NewCheck(str(STR_ST_AUTOUPDATE_SERVERS), ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_AUTOUPDATE_SERVER_LIST, aus, _target))
 		.AddGlue()

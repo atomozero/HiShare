@@ -20,7 +20,7 @@ enum {
 
 RemoteUserItem ::
 RemoteUserItem(ShareWindow * owner, const char * sessionID)
-   : _owner(owner), _conn(NULL), _sessionID(sessionID), _handle(str(STR_ANONYMOUS)), _displayHandle(str(STR_ANONYMOUS)), _port(0), _firewalled(false), _isBot(false), _supportsPartialHash(false), _supportsSSL(false), _supportsRanges(false), _bandwidthLabel(str(STR_UNKNOWN)), _bandwidth(0), _installID(0)
+   : _owner(owner), _conn(NULL), _sessionID(sessionID), _handle(str(STR_ANONYMOUS)), _displayHandle(str(STR_ANONYMOUS)), _port(0), _firewalled(false), _isBot(false), _supportsPartialHash(false), _supportsRanges(false), _bandwidthLabel(str(STR_UNKNOWN)), _bandwidth(0), _installID(0)
 {
  
    String text = GetUserString();
