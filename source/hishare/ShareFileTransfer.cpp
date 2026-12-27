@@ -1834,14 +1834,12 @@ HandleDiskResults()
 
             case TransferDiskLooper::Result::BAD_CHECKSUM:
             {
-               String errStr("Data Checksum mismatch in file [");
+               String errStr(str(STR_BAD_CHECKSUM_IN));
                errStr += _currentFileName;
 
                char temp[256];
-               sprintf(temp, "] (mine=%lu, his=%lu, %lu bytes)", (unsigned long) result._myChecksum, (unsigned long) result._hisChecksum, (unsigned long) result._numBytes);
+               sprintf(temp, " (%lu / %lu, %lu bytes)", (unsigned long) result._myChecksum, (unsigned long) result._hisChecksum, (unsigned long) result._numBytes);
                errStr += temp;
-
-               errStr += " This shouldn't ever happen... looks like something is garbling your incoming TCP stream!?!?";
 
                ((ShareWindow*)Looper())->LogMessage(LOG_ERROR_MESSAGE, errStr());
                AbortSession(true);
@@ -2155,7 +2153,7 @@ ShareFileTransfer ::
 DownloadsFinished()
 {
    ((ShareWindow*)Looper())->DoBeep(SYSTEM_SOUND_DOWNLOAD_FINISHED);
-   String detail = (_currentFileName.Length() > 0) ? _currentFileName : String("File transfer");
+   String detail = _currentFileName;
    if (_remoteUserName.Length() > 0) { detail += " ("; detail += _remoteUserName; detail += ")"; }
    ShowNotification(str(STR_NOTIFY_DOWNLOADS), str(STR_NOTIFY_DOWNLOAD_COMPLETE), detail.Cstr());
 }

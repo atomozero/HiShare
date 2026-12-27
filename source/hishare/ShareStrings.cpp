@@ -523,6 +523,21 @@ static const char * _englishStrings[NUM_STRINGS] = {
    "No files to show \xE2\x80\x94 connect and run a query",                                // STR_NO_FILES_TO_SHOW
    "No users online",                                                                      // STR_NO_USERS_ONLINE
    "Connection limit reached (%d servers).",                                               // STR_CONNECTION_LIMIT_REACHED
+   "Looking for a NAT-PMP or UPnP router...",                                               // STR_LOOKING_FOR_ROUTER
+   "Router port forwarding is active (%s): external port %u, local port %u.",               // STR_FORWARDING_ACTIVE
+   "  The router has confirmed it.",                                                        // STR_FORWARDING_CONFIRMED
+   "  The router did not confirm it, so incoming transfers may still fail.",                // STR_FORWARDING_NOT_CONFIRMED
+   "Router port forwarding was lost (did the router restart?); trying again...",            // STR_FORWARDING_LOST
+   "A UPnP router answered, but its control service does not respond. Restarting the router usually fixes that. Until then, the port has to be forwarded manually.", // STR_ROUTER_IS_STUCK
+   "No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually.",     // STR_NO_ROUTER_FOUND
+   "Router port forwarding removed.",                                                       // STR_FORWARDING_REMOVED
+   "Reachability check: no answer from the service that tells the public address (offline, or HTTP is blocked), so the result is unknown.", // STR_REACH_UNKNOWN
+   "Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep \"I'm behind a firewall\" on.", // STR_REACH_PRIVATE_WAN
+   "Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep \"I'm behind a firewall\" on.", // STR_REACH_DOUBLE_NAT
+   "Reachability check: reachable! Your public address %s:%u is open to the internet; others can download from you.", // STR_REACH_OK
+   "Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if \"I'm behind a firewall\" is off.", // STR_REACH_DIRECT
+   "Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.", // STR_REACH_BEHIND_NAT
+   "Some of the data arrived damaged, so the download was stopped: ",                       // STR_BAD_CHECKSUM_IN
 };
 
 static const char _spanishShortcuts[NUM_SHORTCUTS] = {
@@ -2624,6 +2639,21 @@ static const char * _italianStrings[NUM_STRINGS] = {
    "Nessun file da mostrare \xE2\x80\x94 collegati e avvia una ricerca",                   // STR_NO_FILES_TO_SHOW
    "Nessun utente collegato",                                                              // STR_NO_USERS_ONLINE
    "Raggiunto il limite di connessioni (%d server).",                                      // STR_CONNECTION_LIMIT_REACHED
+   "Ricerca di un router con NAT-PMP o UPnP...",                                            // STR_LOOKING_FOR_ROUTER
+   "Il router inoltra la porta (%s): porta esterna %u, porta locale %u.",                   // STR_FORWARDING_ACTIVE
+   "  Il router l'ha confermato.",                                                          // STR_FORWARDING_CONFIRMED
+   "  Il router non l'ha confermato, quindi i trasferimenti in arrivo potrebbero comunque fallire.", // STR_FORWARDING_NOT_CONFIRMED
+   "Il router non inoltra più la porta (è stato riavviato?); nuovo tentativo...",           // STR_FORWARDING_LOST
+   "Un router UPnP ha risposto, ma il suo servizio di controllo no. Di solito basta riavviare il router. Fino ad allora la porta va aperta a mano.", // STR_ROUTER_IS_STUCK
+   "Nessun router con NAT-PMP, PCP o UPnP trovato; potrebbe essere necessario aprire la porta a mano.", // STR_NO_ROUTER_FOUND
+   "Inoltro della porta sul router rimosso.",                                               // STR_FORWARDING_REMOVED
+   "Verifica di raggiungibilità: nessuna risposta dal servizio che indica l'indirizzo pubblico (non in rete, o HTTP bloccato), quindi l'esito è sconosciuto.", // STR_REACH_UNKNOWN
+   "Verifica di raggiungibilità: NON raggiungibile da internet. L'indirizzo esterno del router (%s) è un indirizzo privato del tuo operatore, quindi inoltrare una porta non serve. Il vero indirizzo pubblico è %s. Chiedi all'operatore un indirizzo pubblico, o lascia attivo \"Sono dietro un firewall\".", // STR_REACH_PRIVATE_WAN
+   "Verifica di raggiungibilità: NON raggiungibile da internet. L'indirizzo esterno del router (%s) non è quello pubblico (%s), quindi in mezzo c'è un altro NAT. Lascia attivo \"Sono dietro un firewall\".", // STR_REACH_DOUBLE_NAT
+   "Verifica di raggiungibilità: raggiungibile! Il tuo indirizzo pubblico %s:%u è aperto a internet; gli altri possono scaricare da te.", // STR_REACH_OK
+   "Verifica di raggiungibilità: sembri collegato direttamente a internet (indirizzo pubblico %s, nessun NAT). Gli altri possono raggiungerti se \"Sono dietro un firewall\" non è attivo.", // STR_REACH_DIRECT
+   "Verifica di raggiungibilità: sei dietro un NAT (locale %s, pubblico %s) e nessuna porta è inoltrata. Probabilmente gli altri non possono raggiungerti, a meno di aprire la porta a mano o attivare UPnP o NAT-PMP.", // STR_REACH_BEHIND_NAT
+   "Una parte dei dati è arrivata danneggiata, quindi il download è stato fermato: ",       // STR_BAD_CHECKSUM_IN
 };
 
 static const char _russianShortcuts[NUM_SHORTCUTS] = {

@@ -1,4 +1,4 @@
-1	Norwegian	application/x-vnd.HiShare	3894390659
+1	Norwegian	application/x-vnd.HiShare	687386533
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Steng ute brukar i
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -20,6 +20,7 @@ Private Messages	ShareStrings		Private meldingar
 Unknown user 	ShareStrings		Ukjend brukar 
 Open Shared Folder	ShareStrings		Opna Shared-mappa
 The name other users see in chat and file listings.	ShareStrings		The name other users see in chat and file listings.
+Some of the data arrived damaged, so the download was stopped: 	ShareStrings		Some of the data arrived damaged, so the download was stopped: 
 Error, couldn't create connect thread! (Try quitting HiShare, then Restarting Networking)	ShareStrings		Feil, kan ikkje laga tilkoplingstråd! (Prøv å avslutta HiShare og starta Netverkstenester på nytt)
 Not connected	ShareStrings		Not connected
 Max Simultaneous Uploads	ShareStrings		Flest opplastingar samstundes
@@ -35,6 +36,7 @@ Queued (Local machine too busy)	ShareStrings		I kø (maskina di er oppteken)
 , because both of us are behind firewalls.	ShareStrings		, fordi me er bak brannmurar båe to.
 File download session to 	ShareStrings		Filnedlasting for 
 Connections	ShareStrings		Connections
+Reachability check: no answer from the service that tells the public address (offline, or HTTP is blocked), so the result is unknown.	ShareStrings		Reachability check: no answer from the service that tells the public address (offline, or HTTP is blocked), so the result is unknown.
 Force away state	ShareStrings		Bruk fråversmelding uansett
 Not reachable (behind NAT)	ShareStrings		Not reachable (behind NAT)
 Couldn't start file-sharing server thread!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Kan ikkje starta tenartråd for fildeling!  (Prøv å starta Netverkstenester på nytt, så HiShare)
@@ -48,6 +50,7 @@ Portuguese	ShareStrings		Portugisisk
 change your user name	ShareStrings		endra brukarnamnet ditt
 Max Simultaneous Downloads Per User	ShareStrings		Flest samstundes nedlastingar for kvar brukar
 Network	ShareStrings		Network
+Looking for a NAT-PMP or UPnP router...	ShareStrings		Looking for a NAT-PMP or UPnP router...
 part of the file, from 	ShareStrings		part of the file, from 
 Timestamps	ShareStrings		Tidsstempel
 Error starting download--no accept port!	ShareStrings		Kan ikkje lasta ned--ingen mottakarport!
@@ -61,6 +64,7 @@ Added one item to your shared folder.	ShareStrings		Added one item to your share
 Unknown	ShareStrings		Ukjent
 Shortest Uploads First	ShareStrings		Shortest Uploads First
 OK	ShareStrings		OK
+  The router has confirmed it.	ShareStrings		  The router has confirmed it.
 %lu files shared	ShareStrings		%lu files shared
 Query:	ShareStrings		Førespurnad:
 Error starting delayed connect!	ShareStrings		Kan ikkje starta forseinka tilkopling!
@@ -119,6 +123,7 @@ User #	ShareStrings		Brukar #
 Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned in HiShare chat.
 Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		Handling
+Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep "I'm behind a firewall" on.
 Startup commands cleared.	ShareStrings		Oppstartskommandoane er sletta.
 Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
 Transferred this session:  %s down, %s up.	ShareStrings		Overført denne økta:  %s ned, %s opp. 
@@ -126,6 +131,7 @@ set font	ShareStrings		set font
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
 specify AutoPriv users	ShareStrings		oppgje AutoPriv-brukarar
 idle command set to	ShareStrings		ledig-kommandoen er sett til
+Router port forwarding is active (%s): external port %u, local port %u.	ShareStrings		Router port forwarding is active (%s): external port %u, local port %u.
 System Uptime	ShareStrings		Maskina di har vore i drift
 Unknown data format!	ShareStrings		Ukjent dataformat!
 Open Private Chat Window	ShareStrings		Opna privat praterute
@@ -140,6 +146,7 @@ Ignore pattern removed.	ShareStrings		Ta bort oversjå-filter.
 Max download rate is	ShareStrings		Største nedlastingsfart er
 Reachability not tested yet.	ShareStrings		Reachability not tested yet.
 Open File	ShareStrings		Opna fil
+A UPnP router answered, but its control service does not respond. Restarting the router usually fixes that. Until then, the port has to be forwarded manually.	ShareStrings		A UPnP router answered, but its control service does not respond. Restarting the router usually fixes that. Until then, the port has to be forwarded manually.
 Medium	ShareStrings		Middels
 Logging Disabled	ShareStrings		Logging av
 System	ShareStrings		System
@@ -174,6 +181,7 @@ is now sharing a screenshot	ShareStrings		Deler no eit skjermbilete
 (Sharing %i files)	ShareStrings		(Deler %i filer på maskina di)
 true	ShareStrings		sann
 Auto-update the server list	ShareStrings		Auto-update the server list
+Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if \"I'm behind a firewall\" is off.	ShareStrings		Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if "I'm behind a firewall" is off.
 from	ShareStrings		frå
 start a new query	ShareStrings		start ein ny førespurnad
 Automatic port forwarding skipped: no local port is available for incoming transfers.	ShareStrings		Automatic port forwarding skipped: no local port is available for incoming transfers.
@@ -223,6 +231,7 @@ Esperanto	ShareStrings		Esperanto
 File Size	ShareStrings		Storleik
  because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
 Revert	ShareStrings		Gjer om fargeendringar
+Router port forwarding removed.	ShareStrings		Router port forwarding removed.
 Auto Away	ShareStrings		Autovarsling om fråver
 Network & reachability	ShareStrings		Network & reachability
 No users online	ShareStrings		No users online
@@ -363,6 +372,7 @@ File download accept session for 	ShareStrings		Godkjenninga av filnedlasting fo
 No Limit	ShareStrings		Ikkje nokor grense
 execute shell command	ShareStrings		utfør skall-kommando
 (no server)	ShareStrings		(no server)
+Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep "I'm behind a firewall" on.
 Login on Startup	ShareStrings		Logg inn ved oppstart
 encrypted	ShareStrings		encrypted
 Type /help for a list of available commands.	ShareStrings		Skriv /help for eit oversyn over mogelege kommandoar.
@@ -373,6 +383,7 @@ Sent ping request to: 	ShareStrings		Sent ping-førespurnad til:
 , no connection information available.	ShareStrings		, det finst ikkje opplysningar om tilkoplinga.
 Quit	ShareStrings		Avslutt
 Status:	ShareStrings		Status:
+Router port forwarding was lost (did the router restart?); trying again...	ShareStrings		Router port forwarding was lost (did the router restart?); trying again...
 High	ShareStrings		Hog
 Hungarian	ShareStrings		Ungarsk
 Information	ShareStrings		Information
@@ -401,6 +412,8 @@ Connected	ShareStrings		Connected
 Unlimited	ShareStrings		Unlimited
  (primary)	ShareStrings		 (primary)
 Transfers	ShareStrings		Transfers
+Reachability check: reachable! Your public address %s:%u is open to the internet; others can download from you.	ShareStrings		Reachability check: reachable! Your public address %s:%u is open to the internet; others can download from you.
+  The router did not confirm it, so incoming transfers may still fail.	ShareStrings		  The router did not confirm it, so incoming transfers may still fail.
 Chat With:	ShareStrings		Prat med:
 Attempting auto-reconnect.	ShareStrings		Prøver å kopla opp att 
 Connect	ShareStrings		Connect
@@ -409,6 +422,8 @@ Customâ¦	ShareStrings		Customâ¦
 Font set to	ShareStrings		Font set to
 <name>	ShareStrings		<namn>
 AutoPriv pattern removed.	ShareStrings		Har fjerna AutoPriv-mønsteret.
+Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.	ShareStrings		Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.
+No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually.	ShareStrings		No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually.
 Max upload rate is	ShareStrings		Største opplastingsfart er
 Can't download files from 	ShareStrings		Kan ikkje lasta ned filer frå 
 Data Compression	ShareStrings		Datakomprimering

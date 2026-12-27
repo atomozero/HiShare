@@ -1,4 +1,4 @@
-1	Japanese	application/x-vnd.HiShare	3894390659
+1	Japanese	application/x-vnd.HiShare	687386533
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		このユーザを禁止する
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -20,6 +20,7 @@ Private Messages	ShareStrings		プライベートメッセージ(M)
 Unknown user 	ShareStrings		未知のユーザ 
 Open Shared Folder	ShareStrings		共有フォルダを開く(S)
 The name other users see in chat and file listings.	ShareStrings		The name other users see in chat and file listings.
+Some of the data arrived damaged, so the download was stopped: 	ShareStrings		Some of the data arrived damaged, so the download was stopped: 
 Error, couldn't create connect thread! (Try quitting HiShare, then Restarting Networking)	ShareStrings		エラー, 接続スレッドを作成できません! (HiShare を終了し、Network の再起動を試みてください)
 Not connected	ShareStrings		Not connected
 Max Simultaneous Uploads	ShareStrings		同時にアップロードする最大値(M)
@@ -35,6 +36,7 @@ Queued (Local machine too busy)	ShareStrings		順番待ち (ローカルマシ�
 , because both of us are behind firewalls.	ShareStrings		, なぜなら双方共ファイアウォールに隠されているからです。
 File download session to 	ShareStrings		ファイルダウンロードセッションは 
 Connections	ShareStrings		Connections
+Reachability check: no answer from the service that tells the public address (offline, or HTTP is blocked), so the result is unknown.	ShareStrings		Reachability check: no answer from the service that tells the public address (offline, or HTTP is blocked), so the result is unknown.
 Force away state	ShareStrings		強制的に不在状態にする
 Not reachable (behind NAT)	ShareStrings		Not reachable (behind NAT)
 Couldn't start file-sharing server thread!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		ファイル共有 サーバ スレッドが開始できません!  (Network の再起動を試みてください。その後 HiShare を開始してください。)
@@ -48,6 +50,7 @@ Portuguese	ShareStrings		Portuguese
 change your user name	ShareStrings		あなたの名前の変更
 Max Simultaneous Downloads Per User	ShareStrings		同時にダウンロードする最大値/人数(R)
 Network	ShareStrings		Network
+Looking for a NAT-PMP or UPnP router...	ShareStrings		Looking for a NAT-PMP or UPnP router...
 part of the file, from 	ShareStrings		part of the file, from 
 Timestamps	ShareStrings		タイムスタンプ(T)
 Error starting download--no accept port!	ShareStrings		エラー ダウンロード開始--ポートを受け取れません!
@@ -61,6 +64,7 @@ Added one item to your shared folder.	ShareStrings		Added one item to your share
 Unknown	ShareStrings		未知
 Shortest Uploads First	ShareStrings		最短アップロード(F)
 OK	ShareStrings		OK
+  The router has confirmed it.	ShareStrings		  The router has confirmed it.
 %lu files shared	ShareStrings		%lu files shared
 Query:	ShareStrings		クエリ:
 Error starting delayed connect!	ShareStrings		エラー 遅延接続が開始できません!
@@ -119,6 +123,7 @@ User #	ShareStrings		ユーザ #
 Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned in HiShare chat.
 Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		アクション
+Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep "I'm behind a firewall" on.
 Startup commands cleared.	ShareStrings		スタートアップコマンドを削除しました。
 Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
 Transferred this session:  %s down, %s up.	ShareStrings		このセッションの転送状況は: ダウンロード %s ,アップロード %s 。
@@ -126,6 +131,7 @@ set font	ShareStrings		フォント設定
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
 specify AutoPriv users	ShareStrings		自動プライベートユーザ指定
 idle command set to	ShareStrings		待機コマンドの設定
+Router port forwarding is active (%s): external port %u, local port %u.	ShareStrings		Router port forwarding is active (%s): external port %u, local port %u.
 System Uptime	ShareStrings		システム アップタイム
 Unknown data format!	ShareStrings		未知のデータ形式です!
 Open Private Chat Window	ShareStrings		プライベートチャットウィンドウを開く(P)
@@ -140,6 +146,7 @@ Ignore pattern removed.	ShareStrings		無視するユーザのパターンを削
 Max download rate is	ShareStrings		最大ダウンロード率
 Reachability not tested yet.	ShareStrings		Reachability not tested yet.
 Open File	ShareStrings		ファイルを開く
+A UPnP router answered, but its control service does not respond. Restarting the router usually fixes that. Until then, the port has to be forwarded manually.	ShareStrings		A UPnP router answered, but its control service does not respond. Restarting the router usually fixes that. Until then, the port has to be forwarded manually.
 Medium	ShareStrings		中
 Logging Disabled	ShareStrings		ログを取らない
 System	ShareStrings		システム
@@ -174,6 +181,7 @@ is now sharing a screenshot	ShareStrings		は今スクリーンショットを�
 (Sharing %i files)	ShareStrings		(共有 %i ローカルファイル)
 true	ShareStrings		true
 Auto-update the server list	ShareStrings		Auto-update the server list
+Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if \"I'm behind a firewall\" is off.	ShareStrings		Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if "I'm behind a firewall" is off.
 from	ShareStrings		from
 start a new query	ShareStrings		新しいクエリを開始します
 Automatic port forwarding skipped: no local port is available for incoming transfers.	ShareStrings		Automatic port forwarding skipped: no local port is available for incoming transfers.
@@ -223,6 +231,7 @@ Esperanto	ShareStrings		Esperanto
 File Size	ShareStrings		サイズ
  because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
 Revert	ShareStrings		復元
+Router port forwarding removed.	ShareStrings		Router port forwarding removed.
 Auto Away	ShareStrings		自動不在設定(T)
 Network & reachability	ShareStrings		Network & reachability
 No users online	ShareStrings		No users online
@@ -363,6 +372,7 @@ File download accept session for 	ShareStrings		ファイルダウンロード�
 No Limit	ShareStrings		無制限
 execute shell command	ShareStrings		シェルコマンドの実行
 (no server)	ShareStrings		(no server)
+Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep "I'm behind a firewall" on.
 Login on Startup	ShareStrings		自動接続(G)
 encrypted	ShareStrings		encrypted
 Type /help for a list of available commands.	ShareStrings		/help と入力するとコマンドリストを参照することができます。
@@ -373,6 +383,7 @@ Sent ping request to: 	ShareStrings		次のユーザへ ping をリクエスト�
 , no connection information available.	ShareStrings		, 接続に関する情報が入手できません。
 Quit	ShareStrings		終了(Q)
 Status:	ShareStrings		Status:
+Router port forwarding was lost (did the router restart?); trying again...	ShareStrings		Router port forwarding was lost (did the router restart?); trying again...
 High	ShareStrings		高い
 Hungarian	ShareStrings		Hungarian
 Information	ShareStrings		Information
@@ -401,6 +412,8 @@ Connected	ShareStrings		Connected
 Unlimited	ShareStrings		Unlimited
  (primary)	ShareStrings		 (primary)
 Transfers	ShareStrings		Transfers
+Reachability check: reachable! Your public address %s:%u is open to the internet; others can download from you.	ShareStrings		Reachability check: reachable! Your public address %s:%u is open to the internet; others can download from you.
+  The router did not confirm it, so incoming transfers may still fail.	ShareStrings		  The router did not confirm it, so incoming transfers may still fail.
 Chat With:	ShareStrings		チャット相手:
 Attempting auto-reconnect.	ShareStrings		自動再接続を試みています。
 Connect	ShareStrings		Connect
@@ -409,6 +422,8 @@ Customâ¦	ShareStrings		Customâ¦
 Font set to	ShareStrings		フォント設定:
 <name>	ShareStrings		<ユーザ名>
 AutoPriv pattern removed.	ShareStrings		自動プライベートのパターンを削除しました。
+Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.	ShareStrings		Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.
+No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually.	ShareStrings		No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually.
 Max upload rate is	ShareStrings		最大アップロード率
 Can't download files from 	ShareStrings		ファイルのダウンロードができません from 
 Data Compression	ShareStrings		データ圧縮(C)

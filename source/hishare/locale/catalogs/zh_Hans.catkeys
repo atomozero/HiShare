@@ -1,4 +1,4 @@
-1	Chinese	application/x-vnd.HiShare	3894390659
+1	Chinese	application/x-vnd.HiShare	687386533
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		禁用用户
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -20,6 +20,7 @@ Private Messages	ShareStrings		密聊信息
 Unknown user 	ShareStrings		未知用户 
 Open Shared Folder	ShareStrings		打开共享文件夹
 The name other users see in chat and file listings.	ShareStrings		The name other users see in chat and file listings.
+Some of the data arrived damaged, so the download was stopped: 	ShareStrings		Some of the data arrived damaged, so the download was stopped: 
 Error, couldn't create connect thread! (Try quitting HiShare, then Restarting Networking)	ShareStrings		错误！无法创建连接线程（请尝试关闭 HiShare，并重新启动网络服务）！
 Not connected	ShareStrings		Not connected
 Max Simultaneous Uploads	ShareStrings		每用户最大同时上传数量
@@ -35,6 +36,7 @@ Queued (Local machine too busy)	ShareStrings		序列等待中（本地计算机�
 , because both of us are behind firewalls.	ShareStrings		， 因为我们两个都在防火墙后面。
 File download session to 	ShareStrings		文件下载对话到 
 Connections	ShareStrings		Connections
+Reachability check: no answer from the service that tells the public address (offline, or HTTP is blocked), so the result is unknown.	ShareStrings		Reachability check: no answer from the service that tells the public address (offline, or HTTP is blocked), so the result is unknown.
 Force away state	ShareStrings		离开状态
 Not reachable (behind NAT)	ShareStrings		Not reachable (behind NAT)
 Couldn't start file-sharing server thread!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		无法开启共享服务器线程！ （请重新启动网络服务并重新启动 HiShare）
@@ -48,6 +50,7 @@ Portuguese	ShareStrings		葡萄牙语
 change your user name	ShareStrings		改变用户名
 Max Simultaneous Downloads Per User	ShareStrings		最大下载速率
 Network	ShareStrings		Network
+Looking for a NAT-PMP or UPnP router...	ShareStrings		Looking for a NAT-PMP or UPnP router...
 part of the file, from 	ShareStrings		part of the file, from 
 Timestamps	ShareStrings		时间戳
 Error starting download--no accept port!	ShareStrings		错误！开始下载于未验证端口！
@@ -61,6 +64,7 @@ Added one item to your shared folder.	ShareStrings		Added one item to your share
 Unknown	ShareStrings		未知
 Shortest Uploads First	ShareStrings		Shortest Uploads First
 OK	ShareStrings		OK
+  The router has confirmed it.	ShareStrings		  The router has confirmed it.
 %lu files shared	ShareStrings		%lu files shared
 Query:	ShareStrings		查询名称:
 Error starting delayed connect!	ShareStrings		错误！开始下载于延时连接！
@@ -119,6 +123,7 @@ User #	ShareStrings		用户 #
 Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned in HiShare chat.
 Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		动作
+Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep "I'm behind a firewall" on.
 Startup commands cleared.	ShareStrings		启动命令已清除。
 Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
 Transferred this session:  %s down, %s up.	ShareStrings		该传输对话状态： %s 已下载， %s 已上传。
@@ -126,6 +131,7 @@ set font	ShareStrings		set font
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
 specify AutoPriv users	ShareStrings		指定自动优先用户
 idle command set to	ShareStrings		空闲命令设置为：
+Router port forwarding is active (%s): external port %u, local port %u.	ShareStrings		Router port forwarding is active (%s): external port %u, local port %u.
 System Uptime	ShareStrings		系统开启时间
 Unknown data format!	ShareStrings		未知数据格式!
 Open Private Chat Window	ShareStrings		打开密聊窗口
@@ -140,6 +146,7 @@ Ignore pattern removed.	ShareStrings		忽略列表已删除。
 Max download rate is	ShareStrings		最高下载速率
 Reachability not tested yet.	ShareStrings		Reachability not tested yet.
 Open File	ShareStrings		打开文件
+A UPnP router answered, but its control service does not respond. Restarting the router usually fixes that. Until then, the port has to be forwarded manually.	ShareStrings		A UPnP router answered, but its control service does not respond. Restarting the router usually fixes that. Until then, the port has to be forwarded manually.
 Medium	ShareStrings		中
 Logging Disabled	ShareStrings		禁用登陆
 System	ShareStrings		系统
@@ -174,6 +181,7 @@ is now sharing a screenshot	ShareStrings		正在共享屏幕截图
 (Sharing %i files)	ShareStrings		（已共享出 %i 个本地文件）
 true	ShareStrings		是
 Auto-update the server list	ShareStrings		Auto-update the server list
+Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if \"I'm behind a firewall\" is off.	ShareStrings		Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if "I'm behind a firewall" is off.
 from	ShareStrings		从
 start a new query	ShareStrings		开始一个新的查询
 Automatic port forwarding skipped: no local port is available for incoming transfers.	ShareStrings		Automatic port forwarding skipped: no local port is available for incoming transfers.
@@ -223,6 +231,7 @@ Esperanto	ShareStrings		世界语
 File Size	ShareStrings		文件大小
  because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
 Revert	ShareStrings		恢复
+Router port forwarding removed.	ShareStrings		Router port forwarding removed.
 Auto Away	ShareStrings		自动离开
 Network & reachability	ShareStrings		Network & reachability
 No users online	ShareStrings		No users online
@@ -363,6 +372,7 @@ File download accept session for 	ShareStrings		允许文件下载对话给
 No Limit	ShareStrings		不限制
 execute shell command	ShareStrings		运行终端命令
 (no server)	ShareStrings		(no server)
+Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep "I'm behind a firewall" on.
 Login on Startup	ShareStrings		启动时登陆
 encrypted	ShareStrings		encrypted
 Type /help for a list of available commands.	ShareStrings		输入 /help 列出所有命令。
@@ -373,6 +383,7 @@ Sent ping request to: 	ShareStrings		发送 Ping 请求给:
 , no connection information available.	ShareStrings		, 无可用连接信息.
 Quit	ShareStrings		退出
 Status:	ShareStrings		Status:
+Router port forwarding was lost (did the router restart?); trying again...	ShareStrings		Router port forwarding was lost (did the router restart?); trying again...
 High	ShareStrings		高
 Hungarian	ShareStrings		匈牙利语
 Information	ShareStrings		Information
@@ -401,6 +412,8 @@ Connected	ShareStrings		Connected
 Unlimited	ShareStrings		Unlimited
  (primary)	ShareStrings		 (primary)
 Transfers	ShareStrings		Transfers
+Reachability check: reachable! Your public address %s:%u is open to the internet; others can download from you.	ShareStrings		Reachability check: reachable! Your public address %s:%u is open to the internet; others can download from you.
+  The router did not confirm it, so incoming transfers may still fail.	ShareStrings		  The router did not confirm it, so incoming transfers may still fail.
 Chat With:	ShareStrings		聊天对象：
 Attempting auto-reconnect.	ShareStrings		尝试重新连接中。
 Connect	ShareStrings		Connect
@@ -409,6 +422,8 @@ Customâ¦	ShareStrings		Customâ¦
 Font set to	ShareStrings		Font set to
 <name>	ShareStrings		<昵称>
 AutoPriv pattern removed.	ShareStrings		自动优先列表已经删除。
+Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.	ShareStrings		Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.
+No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually.	ShareStrings		No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually.
 Max upload rate is	ShareStrings		最高上载速率
 Can't download files from 	ShareStrings		无法下载文件从 
 Data Compression	ShareStrings		数据压缩

@@ -1,4 +1,4 @@
-1	Dutch	application/x-vnd.HiShare	3894390659
+1	Dutch	application/x-vnd.HiShare	687386533
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Weiger Gebruiker Voor
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -20,6 +20,7 @@ Private Messages	ShareStrings		Prive Berichten
 Unknown user 	ShareStrings		Onbekende gebruiker 
 Open Shared Folder	ShareStrings		Open Gedeelde Folder
 The name other users see in chat and file listings.	ShareStrings		The name other users see in chat and file listings.
+Some of the data arrived damaged, so the download was stopped: 	ShareStrings		Some of the data arrived damaged, so the download was stopped: 
 Error, couldn't create connect thread! (Try quitting HiShare, then Restarting Networking)	ShareStrings		Fout, kan geen verbindings draad vinden!
 Not connected	ShareStrings		Not connected
 Max Simultaneous Uploads	ShareStrings		Max Simultane Uploads
@@ -35,6 +36,7 @@ Queued (Local machine too busy)	ShareStrings		Pauze (Lokale machine heeft het te
 , because both of us are behind firewalls.	ShareStrings		, omdat wij beiden achter een firewall zitten.
 File download session to 	ShareStrings		Bestands verzoek sessie naar
 Connections	ShareStrings		Connections
+Reachability check: no answer from the service that tells the public address (offline, or HTTP is blocked), so the result is unknown.	ShareStrings		Reachability check: no answer from the service that tells the public address (offline, or HTTP is blocked), so the result is unknown.
 Force away state	ShareStrings		Forceer weg status.
 Not reachable (behind NAT)	ShareStrings		Not reachable (behind NAT)
 Couldn't start file-sharing server thread!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Kan geen BestandsDelingServerDraad vinden!
@@ -48,6 +50,7 @@ Portuguese	ShareStrings		Portugees
 change your user name	ShareStrings		verander je gebruikersnaam
 Max Simultaneous Downloads Per User	ShareStrings		Max Simultane Downloads per Gebruiker
 Network	ShareStrings		Network
+Looking for a NAT-PMP or UPnP router...	ShareStrings		Looking for a NAT-PMP or UPnP router...
 part of the file, from 	ShareStrings		part of the file, from 
 Timestamps	ShareStrings		Toon Tijd
 Error starting download--no accept port!	ShareStrings		Fout bij het binnenhalen bestand--geen acceptatie poort!
@@ -61,6 +64,7 @@ Added one item to your shared folder.	ShareStrings		Added one item to your share
 Unknown	ShareStrings		onbekend
 Shortest Uploads First	ShareStrings		Shortest Uploads First
 OK	ShareStrings		OK
+  The router has confirmed it.	ShareStrings		  The router has confirmed it.
 %lu files shared	ShareStrings		%lu files shared
 Query:	ShareStrings		Zoek:
 Error starting delayed connect!	ShareStrings		Fout bij vertraagde verbinding!
@@ -119,6 +123,7 @@ User #	ShareStrings		gebruiker #
 Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned in HiShare chat.
 Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		Aktie
+Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep "I'm behind a firewall" on.
 Startup commands cleared.	ShareStrings		Opstart commando's opgeschoond.
 Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
 Transferred this session:  %s down, %s up.	ShareStrings		Overdracht deze sessie:  %s down, %s up.
@@ -126,6 +131,7 @@ set font	ShareStrings		set font
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
 specify AutoPriv users	ShareStrings		Specificeer Autopriv Gebruikers
 idle command set to	ShareStrings		idle opdracht ingesteld op
+Router port forwarding is active (%s): external port %u, local port %u.	ShareStrings		Router port forwarding is active (%s): external port %u, local port %u.
 System Uptime	ShareStrings		Systeem Leeftijd
 Unknown data format!	ShareStrings		Gegevens formaat onbekend!
 Open Private Chat Window	ShareStrings		Open Prive Venster
@@ -140,6 +146,7 @@ Ignore pattern removed.	ShareStrings		Negeer patroon verwijderd.
 Max download rate is	ShareStrings		Max. inkomende bandbreedte is
 Reachability not tested yet.	ShareStrings		Reachability not tested yet.
 Open File	ShareStrings		Open Bestand
+A UPnP router answered, but its control service does not respond. Restarting the router usually fixes that. Until then, the port has to be forwarded manually.	ShareStrings		A UPnP router answered, but its control service does not respond. Restarting the router usually fixes that. Until then, the port has to be forwarded manually.
 Medium	ShareStrings		Gemiddeld
 Logging Disabled	ShareStrings		Logboek Uit
 System	ShareStrings		Systeem
@@ -174,6 +181,7 @@ is now sharing a screenshot	ShareStrings		deelt een schermdump nu
 (Sharing %i files)	ShareStrings		(Delen van %i lokale bestanden)
 true	ShareStrings		waar
 Auto-update the server list	ShareStrings		Auto-update the server list
+Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if \"I'm behind a firewall\" is off.	ShareStrings		Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if "I'm behind a firewall" is off.
 from	ShareStrings		van
 start a new query	ShareStrings		start een nieuwe zoek aktie
 Automatic port forwarding skipped: no local port is available for incoming transfers.	ShareStrings		Automatic port forwarding skipped: no local port is available for incoming transfers.
@@ -223,6 +231,7 @@ Esperanto	ShareStrings		Esperanto
 File Size	ShareStrings		Bestands Grootte
  because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
 Revert	ShareStrings		Herstel
+Router port forwarding removed.	ShareStrings		Router port forwarding removed.
 Auto Away	ShareStrings		Automatisch Weg
 Network & reachability	ShareStrings		Network & reachability
 No users online	ShareStrings		No users online
@@ -363,6 +372,7 @@ File download accept session for 	ShareStrings		Bestand binnenhalen acceptatie v
 No Limit	ShareStrings		Onbegrensd
 execute shell command	ShareStrings		voer shell opdracht uit
 (no server)	ShareStrings		(no server)
+Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep "I'm behind a firewall" on.
 Login on Startup	ShareStrings		Verbind bij Starten
 encrypted	ShareStrings		encrypted
 Type /help for a list of available commands.	ShareStrings		Gebruik /help voor een lijst van beschikbare opdrachten.
@@ -373,6 +383,7 @@ Sent ping request to: 	ShareStrings		Zend ping verzoek naar:
 , no connection information available.	ShareStrings		, geen verbindings informatie beschikbaar.
 Quit	ShareStrings		Einde
 Status:	ShareStrings		Status:
+Router port forwarding was lost (did the router restart?); trying again...	ShareStrings		Router port forwarding was lost (did the router restart?); trying again...
 High	ShareStrings		Hoog
 Hungarian	ShareStrings		Hongaars
 Information	ShareStrings		Information
@@ -401,6 +412,8 @@ Connected	ShareStrings		Connected
 Unlimited	ShareStrings		Unlimited
  (primary)	ShareStrings		 (primary)
 Transfers	ShareStrings		Transfers
+Reachability check: reachable! Your public address %s:%u is open to the internet; others can download from you.	ShareStrings		Reachability check: reachable! Your public address %s:%u is open to the internet; others can download from you.
+  The router did not confirm it, so incoming transfers may still fail.	ShareStrings		  The router did not confirm it, so incoming transfers may still fail.
 Chat With:	ShareStrings		Praat Met:
 Attempting auto-reconnect.	ShareStrings		Probeert opnieuw te verbinden.
 Connect	ShareStrings		Connect
@@ -409,6 +422,8 @@ Customâ¦	ShareStrings		Customâ¦
 Font set to	ShareStrings		Font set to
 <name>	ShareStrings		<eigennaam>
 AutoPriv pattern removed.	ShareStrings		Autopriv patroon verwijderd
+Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.	ShareStrings		Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.
+No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually.	ShareStrings		No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually.
 Max upload rate is	ShareStrings		Max. uitgaande bandbreedte is
 Can't download files from 	ShareStrings		Kan niet binnenhalen van 
 Data Compression	ShareStrings		Data compressie

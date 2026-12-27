@@ -1,4 +1,4 @@
-1	Finnish	application/x-vnd.HiShare	3894390659
+1	Finnish	application/x-vnd.HiShare	687386533
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Käyttäjän Banni aika
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -20,6 +20,7 @@ Private Messages	ShareStrings		Yksityisviestit
 Unknown user 	ShareStrings		Tuntematon käyttäjä 
 Open Shared Folder	ShareStrings		Avaa Jakokansio
 The name other users see in chat and file listings.	ShareStrings		The name other users see in chat and file listings.
+Some of the data arrived damaged, so the download was stopped: 	ShareStrings		Some of the data arrived damaged, so the download was stopped: 
 Error, couldn't create connect thread! (Try quitting HiShare, then Restarting Networking)	ShareStrings		Virhe, säiettä ei voitu yhdistää! (Kokeile sammuttaa HiShare ja käynnistää Networking uudelleen)
 Not connected	ShareStrings		Not connected
 Max Simultaneous Uploads	ShareStrings		Max Yhtäaikaiset Lähetykset
@@ -35,6 +36,7 @@ Queued (Local machine too busy)	ShareStrings		Jonossa (Paikalliskone kiireinen)
 , because both of us are behind firewalls.	ShareStrings		, koska molemmat ovat palomuurin takana.
 File download session to 	ShareStrings		Tiedoston latauksen hyväksymissessio 
 Connections	ShareStrings		Connections
+Reachability check: no answer from the service that tells the public address (offline, or HTTP is blocked), so the result is unknown.	ShareStrings		Reachability check: no answer from the service that tells the public address (offline, or HTTP is blocked), so the result is unknown.
 Force away state	ShareStrings		Pakota poissa tila
 Not reachable (behind NAT)	ShareStrings		Not reachable (behind NAT)
 Couldn't start file-sharing server thread!  (Try Restarting Networking, then restarting HiShare)	ShareStrings		Tiedostonjaon palvelinsäiettä ei voitu käynnistää!  (Yritä käynnistää Networking uudelleen ja sitten uudelleenkäynnistää HiShare)
@@ -48,6 +50,7 @@ Portuguese	ShareStrings		Portugali
 change your user name	ShareStrings		vaihda käyttäjänimesi
 Max Simultaneous Downloads Per User	ShareStrings		Max Yhtäaikaista Latausta Per Käyttäjä
 Network	ShareStrings		Network
+Looking for a NAT-PMP or UPnP router...	ShareStrings		Looking for a NAT-PMP or UPnP router...
 part of the file, from 	ShareStrings		part of the file, from 
 Timestamps	ShareStrings		Aikaleimat
 Error starting download--no accept port!	ShareStrings		Virhe latauksen alussa--ei hyväksyttyä porttia!
@@ -61,6 +64,7 @@ Added one item to your shared folder.	ShareStrings		Added one item to your share
 Unknown	ShareStrings		Tuntematon
 Shortest Uploads First	ShareStrings		Lyhin Lähetys Ensin
 OK	ShareStrings		OK
+  The router has confirmed it.	ShareStrings		  The router has confirmed it.
 %lu files shared	ShareStrings		%lu files shared
 Query:	ShareStrings		Haku:
 Error starting delayed connect!	ShareStrings		Virhe aloitettaessa viivästettyä yhteyttä!
@@ -119,6 +123,7 @@ User #	ShareStrings		Käyttäjä #
 Your name was mentioned in HiShare chat.	ShareStrings		Your name was mentioned in HiShare chat.
 Serve shortest uploads first	ShareStrings		Serve shortest uploads first
 Action	ShareStrings		Toiminta
+Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep "I'm behind a firewall" on.
 Startup commands cleared.	ShareStrings		Aloituskomennot tyhjennetty.
 Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
 Transferred this session:  %s down, %s up.	ShareStrings		Siirretty tässä sessiossa:  %s sisään, %s ulos.
@@ -126,6 +131,7 @@ set font	ShareStrings		aseta fontti
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
 specify AutoPriv users	ShareStrings		määrittele AutoPriv käyttäjät
 idle command set to	ShareStrings		idle-komento asetettu muotoon
+Router port forwarding is active (%s): external port %u, local port %u.	ShareStrings		Router port forwarding is active (%s): external port %u, local port %u.
 System Uptime	ShareStrings		Järjestelmän ylhäälläoloaika
 Unknown data format!	ShareStrings		Tuntematon data muoto!
 Open Private Chat Window	ShareStrings		Avaa Yksityisviestit Ikkuna
@@ -140,6 +146,7 @@ Ignore pattern removed.	ShareStrings		Huomiotta jätetään asetus poistettu.
 Max download rate is	ShareStrings		Max latausvauhti on
 Reachability not tested yet.	ShareStrings		Reachability not tested yet.
 Open File	ShareStrings		Avaa Tedosto
+A UPnP router answered, but its control service does not respond. Restarting the router usually fixes that. Until then, the port has to be forwarded manually.	ShareStrings		A UPnP router answered, but its control service does not respond. Restarting the router usually fixes that. Until then, the port has to be forwarded manually.
 Medium	ShareStrings		Keskisuuri
 Logging Disabled	ShareStrings		Logi Pois Päältä
 System	ShareStrings		Järjestelmä
@@ -174,6 +181,7 @@ is now sharing a screenshot	ShareStrings		jakaa nyt ruudunkaappauksen
 (Sharing %i files)	ShareStrings		(Jaossa %i tiedostoa)
 true	ShareStrings		tosi
 Auto-update the server list	ShareStrings		Auto-update the server list
+Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if \"I'm behind a firewall\" is off.	ShareStrings		Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if "I'm behind a firewall" is off.
 from	ShareStrings		kohteesta
 start a new query	ShareStrings		aloita uusi haku
 Automatic port forwarding skipped: no local port is available for incoming transfers.	ShareStrings		Automatic port forwarding skipped: no local port is available for incoming transfers.
@@ -223,6 +231,7 @@ Esperanto	ShareStrings		Esperanto
 File Size	ShareStrings		Tiedoston Koko
  because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
 Revert	ShareStrings		Palauta
+Router port forwarding removed.	ShareStrings		Router port forwarding removed.
 Auto Away	ShareStrings		Auto Poissa
 Network & reachability	ShareStrings		Network & reachability
 No users online	ShareStrings		No users online
@@ -363,6 +372,7 @@ File download accept session for 	ShareStrings		Tiedoston latauksen hyväksymiss
 No Limit	ShareStrings		Ei Rajoitusta
 execute shell command	ShareStrings		suorita shell-komento
 (no server)	ShareStrings		(no server)
+Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep "I'm behind a firewall" on.
 Login on Startup	ShareStrings		Kirjaudu Käynnistyksessä
 encrypted	ShareStrings		encrypted
 Type /help for a list of available commands.	ShareStrings		Kirjoita /help saadaksesi komentolistan.
@@ -373,6 +383,7 @@ Sent ping request to: 	ShareStrings		Lähetään ping käyttäjälle:
 , no connection information available.	ShareStrings		, yhteystietoa ei ole saatavilla.
 Quit	ShareStrings		Lopeta
 Status:	ShareStrings		Status:
+Router port forwarding was lost (did the router restart?); trying again...	ShareStrings		Router port forwarding was lost (did the router restart?); trying again...
 High	ShareStrings		Suuri
 Hungarian	ShareStrings		Unkari
 Information	ShareStrings		Information
@@ -401,6 +412,8 @@ Connected	ShareStrings		Connected
 Unlimited	ShareStrings		Unlimited
  (primary)	ShareStrings		 (primary)
 Transfers	ShareStrings		Transfers
+Reachability check: reachable! Your public address %s:%u is open to the internet; others can download from you.	ShareStrings		Reachability check: reachable! Your public address %s:%u is open to the internet; others can download from you.
+  The router did not confirm it, so incoming transfers may still fail.	ShareStrings		  The router did not confirm it, so incoming transfers may still fail.
 Chat With:	ShareStrings		Keskustele seuraavien henkilöiden kanssa:
 Attempting auto-reconnect.	ShareStrings		Yritetään automaattista uudelleenyhdistämistä.
 Connect	ShareStrings		Connect
@@ -409,6 +422,8 @@ Customâ¦	ShareStrings		Customâ¦
 Font set to	ShareStrings		Fontiksi asetettu
 <name>	ShareStrings		<nimi>
 AutoPriv pattern removed.	ShareStrings		AutoPriv asetus poistettu.
+Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.	ShareStrings		Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.
+No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually.	ShareStrings		No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually.
 Max upload rate is	ShareStrings		Max lähetysvauhti on
 Can't download files from 	ShareStrings		Ei voida ladata tiedostoja käyttäjältä 
 Data Compression	ShareStrings		Datan Pakkaus

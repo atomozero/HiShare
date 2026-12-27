@@ -27,6 +27,7 @@
 #include <NetworkRoute.h>
 
 #include "PortMapper.h"
+#include "ShareStrings.h"
 
 namespace beshare {
 
@@ -211,7 +212,7 @@ PortMapper::_Report(int32 state, const char* method, const char* message,
 void
 PortMapper::_ThreadLoop()
 {
-	_Report(PORT_MAP_STATE_TRYING, "", "Looking for a NAT-PMP or UPnP router...", "", 0);
+	_Report(PORT_MAP_STATE_TRYING, "", str(STR_LOOKING_FOR_ROUTER), "", 0);
 
 	_DiscoverGatewayAndLocalIP();
 	PMLOG("discovery: gateway=%s localIP=%s internalPort=%u",
@@ -250,12 +251,9 @@ PortMapper::_ThreadLoop()
 				// NAT-PMP/PCP the map response itself is the confirmation.
 				bool verified = (_activeMethod == METHOD_UPNP) ? _UPnPVerify() : true;
 				PMLOG("mapping self-test: %s", verified ? "confirmed on router" : "NOT confirmed");
-				char buf[224];
-				snprintf(buf, sizeof(buf),
-				         "Router port forwarding active (%s): external port %u -> local port %u.%s",
-				         method, extPort, _internalPort,
-				         verified ? "  Mapping confirmed on the router."
-				                  : "  WARNING: the router did not confirm the mapping, incoming transfers may still fail.");
+				char buf[640];
+				snprintf(buf, sizeof(buf), str(STR_FORWARDING_ACTIVE), method, extPort, _internalPort);
+				strlcat(buf, verified ? str(STR_FORWARDING_CONFIRMED) : str(STR_FORWARDING_NOT_CONFIRMED), sizeof(buf));
 				_Report(PORT_MAP_STATE_MAPPED, method, buf, extIP, extPort, verified);
 				if (!currentlyMapped) _probeRequested = true;  // fresh map => check real reachability
 				everMapped = currentlyMapped = true;
@@ -269,16 +267,14 @@ PortMapper::_ThreadLoop()
 				_activeMethod = METHOD_NONE;
 				_mappedExternalPort = 0;
 				_Report(PORT_MAP_STATE_LOST, "",
-				        "Router port forwarding was lost (router reboot?); retrying...", "", 0);
+				        str(STR_FORWARDING_LOST), "", 0);
 				nextAttempt = NowMicros() + (uint64)RETRY_SECONDS * 1000000ULL;
 			} else {
 				if (!everMapped)
 					_Report(PORT_MAP_STATE_FAILED, "",
 					        _upnpRouterResponded
-					          ? "A UPnP router answered the discovery, but its control service is not responding "
-					            "(the router's UPnP daemon may be stuck - rebooting the router usually fixes it). "
-					            "Incoming transfers may need manual forwarding."
-					          : "No NAT-PMP/PCP/UPnP router found; incoming transfers may need manual forwarding.",
+					          ? str(STR_ROUTER_IS_STUCK)
+					          : str(STR_NO_ROUTER_FOUND),
 					        "", 0);
 				nextAttempt = NowMicros() + (uint64)RETRY_SECONDS * 1000000ULL;
 			}
@@ -302,7 +298,7 @@ PortMapper::_ThreadLoop()
 	PMLOG("unmap done");
 
 	if (everMapped)
-		_Report(PORT_MAP_STATE_REMOVED, "", "Router port forwarding removed.", "", 0);
+		_Report(PORT_MAP_STATE_REMOVED, "", str(STR_FORWARDING_REMOVED), "", 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -705,44 +701,34 @@ PortMapper::_RunReachabilityProbe()
 	String localIP = IpToString(_localIP);
 
 	int  reach;
-	char buf[416];
+	char buf[1024];
 
 	if (!gotNet) {
 		reach = -1;
 		snprintf(buf, sizeof(buf),
-		         "Reachability check: could not contact an internet IP-echo service "
-		         "(offline or outbound HTTP blocked); external reachability unknown.");
+		         "%s", str(STR_REACH_UNKNOWN));
 	} else if (routerExt.Length() > 0 && _IsPrivateIPv4(routerExt)) {
 		reach = 0;
 		snprintf(buf, sizeof(buf),
-		         "Reachability check: NOT reachable from the internet. Your router's WAN address "
-		         "(%s) is itself a private / carrier-grade-NAT address, so forwarding a port on it "
-		         "cannot expose you. Your real public IP is %s. Ask your ISP for a public IP, or "
-		         "keep 'I'm Firewalled' on.", routerExt.Cstr(), internetIP.Cstr());
+		         str(STR_REACH_PRIVATE_WAN), routerExt.Cstr(), internetIP.Cstr());
 	} else if (routerExt.Length() > 0 && routerExt != internetIP) {
 		reach = 0;
 		snprintf(buf, sizeof(buf),
-		         "Reachability check: NOT reachable from the internet. Carrier-grade / double NAT "
-		         "detected: your router's WAN IP (%s) is not your real public IP (%s), so the "
-		         "forwarded port isn't reachable from outside. Keep 'I'm Firewalled' on.",
+		         str(STR_REACH_DOUBLE_NAT),
 		         routerExt.Cstr(), internetIP.Cstr());
 	} else if (routerExt.Length() > 0) {   // routerExt == internetIP
 		reach = 1;
 		snprintf(buf, sizeof(buf),
-		         "Reachability check: reachable! Your public address %s:%u is open to the internet; "
-		         "external users can download from you.",
+		         str(STR_REACH_OK),
 		         internetIP.Cstr(), (unsigned)(extPort ? extPort : _internalPort));
 	} else if (internetIP == localIP) {    // no mapping, but we hold a public IP directly
 		reach = 1;
 		snprintf(buf, sizeof(buf),
-		         "Reachability check: you appear to be directly on the internet (public IP %s, no NAT). "
-		         "With 'I'm Firewalled' off, external users can reach you.", internetIP.Cstr());
+		         str(STR_REACH_DIRECT), internetIP.Cstr());
 	} else {                               // no mapping and behind NAT
 		reach = 0;
 		snprintf(buf, sizeof(buf),
-		         "Reachability check: you are behind NAT (local %s, public %s) with no active port "
-		         "forwarding; external users likely cannot reach you unless you forward the port "
-		         "manually or enable UPnP/NAT-PMP.", localIP.Cstr(), internetIP.Cstr());
+		         str(STR_REACH_BEHIND_NAT), localIP.Cstr(), internetIP.Cstr());
 	}
 
 	{
