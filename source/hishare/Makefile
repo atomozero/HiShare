@@ -83,6 +83,8 @@ ifeq ($(OSTYPE),beos)
 else # not beos
     ifeq ($(OSTYPE),Haiku)
       CXXFLAGS += $(GCCFLAGS) $(CCOPTFLAGS)
+      # Write down which headers each object needs (see the include at the end)
+      CXXFLAGS += -MMD -MP
       # _BSD_SOURCE exposes the BSD socket bits PortMapper/muscle need; on 64-bit
       # Haiku muscle must be told the platform is 64-bit or its uintptr/pointer
       # handling truncates (the same flag the HaikuPorts recipe passes).
@@ -181,4 +183,7 @@ filechopper : filechopper.o
 	$(CXX) $(LIBS) $(LFLAGS) -o $@ $^
 
 clean :
-	rm -fv *.o *.xSYM $(EXECUTABLES)
+	rm -fv *.o *.d *.xSYM $(EXECUTABLES)
+
+# A changed header rebuilds everything that includes it
+-include $(wildcard *.d)
