@@ -2634,7 +2634,13 @@ ShareWindow :: ~ShareWindow()
 
    ClearUsers();
 
-   for (uint32 i=0; i<_connections.GetNumItems(); i++) delete _connections[i];
+   // A client that disconnects calls us, and we look at all connections then, so none may be deleted before all are disconnected
+   for (uint32 i=0; i<_connections.GetNumItems(); i++) _connections[i]->Client()->DisconnectFromServer();
+   for (uint32 i=0; i<_connections.GetNumItems(); i++)
+   {
+      RemoveHandler(_connections[i]->Client());
+      delete _connections[i];
+   }
    _connections.Clear();
 
    if (_doubleBufferBitmap)
