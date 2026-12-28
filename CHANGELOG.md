@@ -65,6 +65,7 @@
 - New users connect to beshare.agmsmith.ca first, where most users are.
   coquilletkd.com, which doesn't answer anymore, isn't a built-in server anymore.
 - Fixed: HiShare could crash when it was closed while it was connected to several servers.
+- Fixed: The menu said "connecting" for servers that were connected already.
 
 ### Other
 - The remaining menu entries, messages and notifications can be translated, and are in

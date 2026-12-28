@@ -5195,8 +5195,7 @@ ShareWindow :: MenusBeginning()
          ServerConnection * conn = _connections[i];
          String label = (conn->GetServerName().Length() > 0) ? conn->GetServerName() : String(str(STR_NO_SERVER));
          if (i == 0) label += str(STR_PRIMARY_CONNECTION);
-              if (conn->IsConnecting())         label += str(STR_CONNECTION_IS_CONNECTING);
-         else if (conn->IsConnected() == false) label += str(STR_CONNECTION_IS_OFFLINE);
+         if (conn->IsConnected() == false) label += str(conn->IsConnecting() ? STR_CONNECTION_IS_CONNECTING : STR_CONNECTION_IS_OFFLINE);
 
          BMenu * sub = new BMenu(label());
 
