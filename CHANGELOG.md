@@ -58,8 +58,8 @@
 ### Other
 - The remaining menu entries, messages and notifications can be translated, and are in
   Italian.
-- New users connect to beshare.tycomsystems.com first; coquilletkd.com didn't answer
-  anymore. It is still in the list.
+- New users connect to beshare.agmsmith.ca first, where most users are.
+  coquilletkd.com, which doesn't answer anymore, isn't a built-in server anymore.
 - The window with a file's information says HiShare now, not BeShare.
 - Fixed: HiShare kept the colors that the system had when it was first started. Now it
   follows the system, except for colors that you have chosen yourself.

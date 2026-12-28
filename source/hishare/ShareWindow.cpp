@@ -867,9 +867,8 @@ private:
 // add them at run time based on the servers.txt file it downloads
 static const char * _defaultServers[] =
 {
-   "beshare.tycomsystems.com", // Minox's Server.  The first one is what new users connect to
-   "beshare.agmsmith.ca", // Alexander G. M. Smith's server
-   "coquilletkd.com",    // bbjimmy's server (didn't answer in December 2026)
+   "beshare.agmsmith.ca",      // Alexander G. M. Smith's server.  The first one is what new users connect to
+   "beshare.tycomsystems.com", // Minox's server
 };
 
 // Resolve the host part of a "host" or "host:port" server string to an IPv4 address
