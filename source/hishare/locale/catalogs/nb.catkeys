@@ -1,4 +1,4 @@
-1	Norwegian	application/x-vnd.HiShare	687386533
+1	Norwegian	application/x-vnd.HiShare	4231944196
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Steng ute brukar i
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -7,11 +7,13 @@ toggle custom coloring	ShareStrings		Slå på eige fargeval
 Finnish	ShareStrings		Finnish
 Server memory usage	ShareStrings		Minnebruk hjå tenaren
 Restart Transfer	ShareStrings		Start nedlasting på nytt
+Never ask	ShareStrings		Never ask
 Romanian	ShareStrings		Rumensk
 Warning Messages	ShareStrings		Åtvaringar
 synonym for /action	ShareStrings		synonym for /action
 Your name has been changed to 	ShareStrings		Namnet ditt er endra til 
 Transfers & sharing	ShareStrings		Transfers & sharing
+You don't recommend this server to others anymore: 	ShareStrings		You don't recommend this server to others anymore: 
 <name or session id> <text>	ShareStrings		<namn eller brukarnummer> <tekst>
 Server status requested.	ShareStrings		Spør etter tenarstatus.
 set custom window title	ShareStrings		Gje vindauget ein eigen tittel
@@ -44,6 +46,7 @@ Your status has been changed to: 	ShareStrings		Statusen din erendra til:
 Reachability unknown	ShareStrings		Reachability unknown
 Finished downloads, private messages and name mentions.	ShareStrings		Finished downloads, private messages and name mentions.
 Test external reachability	ShareStrings		Test external reachability
+Don't add	ShareStrings		Don't add
 Forever	ShareStrings		For alltid
 Portuguese	ShareStrings		Portugisisk
 , message \"	ShareStrings		, melding "
@@ -126,6 +129,7 @@ Action	ShareStrings		Handling
 Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep "I'm behind a firewall" on.
 Startup commands cleared.	ShareStrings		Oppstartskommandoane er sletta.
 Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
+Users on your other servers are now told about this server, while you are connected to it: 	ShareStrings		Users on your other servers are now told about this server, while you are connected to it: 
 Transferred this session:  %s down, %s up.	ShareStrings		Overført denne økta:  %s ned, %s opp. 
 set font	ShareStrings		set font
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
@@ -136,6 +140,7 @@ System Uptime	ShareStrings		Maskina di har vore i drift
 Unknown data format!	ShareStrings		Ukjent dataformat!
 Open Private Chat Window	ShareStrings		Opna privat praterute
 Ping returned in %Li milliseconds	ShareStrings		Ping kom att på %Li millisekund
+There is nobody yet who could see the recommendation. Connect to another server too: the users there will see it.	ShareStrings		There is nobody yet who could see the recommendation. Connect to another server too: the users there will see it.
 Limit Bandwidth	ShareStrings		Avgrens bandbreidda
 Query results per page:	ShareStrings		Query results per page:
 When off, windows follow the Haiku system theme. Picking a colour turns this back on.	ShareStrings		When off, windows follow the Haiku system theme. Picking a colour turns this back on.
@@ -227,6 +232,7 @@ Close	ShareStrings		Close
 Scrolled Text Background	ShareStrings		Opprulla tekstbakgrunn
 Bulgarian	ShareStrings		Bulgarsk
 remove an alias	ShareStrings		fjern eit alias
+The user \"%2\" recommends the server %1.\n\nShould it be added to your list of servers? HiShare doesn't log in there until you choose it.\n\nWhoever runs a server can see your IP address, the names of the files that you share, and the chat.	ShareStrings		The user "%2" recommends the server %1.\n\nShould it be added to your list of servers? HiShare doesn't log in there until you choose it.\n\nWhoever runs a server can see your IP address, the names of the files that you share, and the chat.
 Esperanto	ShareStrings		Esperanto
 File Size	ShareStrings		Storleik
  because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
@@ -247,6 +253,7 @@ bytes/second	ShareStrings		bitar i sekundet
 Couldn't start the automatic port forwarding.	ShareStrings		Couldn't start the automatic port forwarding.
 Not enough disk space for 	ShareStrings		Not enough disk space for 
 Results Per Page	ShareStrings		Resultat for kvar side
+Add	ShareStrings		Add
   - offline	ShareStrings		  - offline
 Ignore pattern set to: 	ShareStrings		Oversjå-filteret er sett til: 
 Serbian	ShareStrings		Serbisk
@@ -255,6 +262,7 @@ Current /ignore pattern is: 	ShareStrings		Noverande /ignore-mønster er:
 set user status string	ShareStrings		endrar brukarstatusen
 Dutch	ShareStrings		Nederlandsk
 Name	ShareStrings		Namn
+Others can't reach this server over the internet, as its address isn't a public one: 	ShareStrings		Others can't reach this server over the internet, as its address isn't a public one: 
 Queued (Remote machine too busy)	ShareStrings		I kø (vertsmaskina er oppteken)
 Max Simultaneous Downloads	ShareStrings		Flest nedlastingar samstundes
 Removing %lu upload bans	ShareStrings		Fjernar %lu opplastingsstengsel
@@ -308,6 +316,7 @@ IDENTITY ON THE SERVER	ShareStrings		IDENTITY ON THE SERVER
 until	ShareStrings		til
 Testing whether you are reachable from the internet...	ShareStrings		Testing whether you are reachable from the internet...
 Load	ShareStrings		Last
+This server doesn't answer, or isn't a BeShare server: 	ShareStrings		This server doesn't answer, or isn't a BeShare server: 
 Couldn't connect directly to 	ShareStrings		Couldn't connect directly to 
 Server version	ShareStrings		Tenarversjon
 Set max download rate (per transfer)	ShareStrings		Set fast største nedlastingsfart (per overføring)
@@ -371,6 +380,7 @@ Download Progress	ShareStrings		Nedlasting
 File download accept session for 	ShareStrings		Godkjenninga av filnedlasting for 
 No Limit	ShareStrings		Ikkje nokor grense
 execute shell command	ShareStrings		utfør skall-kommando
+Recommend to other users	ShareStrings		Recommend to other users
 (no server)	ShareStrings		(no server)
 Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep "I'm behind a firewall" on.
 Login on Startup	ShareStrings		Logg inn ved oppstart
@@ -427,4 +437,5 @@ No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually
 Max upload rate is	ShareStrings		Største opplastingsfart er
 Can't download files from 	ShareStrings		Kan ikkje lasta ned filer frå 
 Data Compression	ShareStrings		Datakomprimering
+Ask me when others recommend a server	ShareStrings		Ask me when others recommend a server
 Hide my own messages echoed back by servers	ShareStrings		Hide my own messages echoed back by servers

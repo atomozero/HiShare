@@ -67,6 +67,9 @@ public:
    /* Changes the user's status */
    void SetLocalUserStatus(const char * newStatus);
 
+   /* Tells the other users on this server which other servers our user recommends. */
+   void SetRecommendedServers(const Queue<String> & servers);
+
    /* Changes the port we advertise to peers (e.g. when the router granted an
     * external port different from our local accept port) and re-publishes the
     * name node so peers pick the new value up.  No-op if unchanged. */
@@ -228,6 +231,7 @@ private:
 
    String _localUserName;
    String _localUserStatus;
+   Queue<String> _recommendedServers;   // what we have told this server
 
    ServerConnection * _owner;
 

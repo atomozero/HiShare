@@ -538,6 +538,17 @@ static const char * _englishStrings[NUM_STRINGS] = {
    "Reachability check: you seem to be directly on the internet (public address %s, no NAT). Others can reach you if \"I'm behind a firewall\" is off.", // STR_REACH_DIRECT
    "Reachability check: you are behind a NAT (local %s, public %s) and no port is forwarded. Others probably can't reach you unless you forward the port manually or turn on UPnP or NAT-PMP.", // STR_REACH_BEHIND_NAT
    "Some of the data arrived damaged, so the download was stopped: ",                       // STR_BAD_CHECKSUM_IN
+   "Recommend to other users", // STR_RECOMMEND_SERVER
+   "Users on your other servers are now told about this server, while you are connected to it: ", // STR_SERVER_RECOMMENDED
+   "There is nobody yet who could see the recommendation. Connect to another server too: the users there will see it.", // STR_SERVER_RECOMMENDED_TO_NOBODY
+   "You don't recommend this server to others anymore: ", // STR_SERVER_NOT_RECOMMENDED_ANYMORE
+   "Others can't reach this server over the internet, as its address isn't a public one: ", // STR_SERVER_NOT_PUBLIC
+   "This server doesn't answer, or isn't a BeShare server: ", // STR_SERVER_NO_ANSWER
+   "The user \"%2\" recommends the server %1.\n\nShould it be added to your list of servers? HiShare doesn't log in there until you choose it.\n\nWhoever runs a server can see your IP address, the names of the files that you share, and the chat.", // STR_SERVER_QUESTION
+   "Never ask", // STR_SERVER_NEVER_ASK
+   "Don't add", // STR_SERVER_DONT_ADD
+   "Add", // STR_SERVER_ADD
+   "Ask me when others recommend a server", // STR_ST_ASK_ABOUT_SERVERS
 };
 
 static const char _spanishShortcuts[NUM_SHORTCUTS] = {
@@ -2654,6 +2665,17 @@ static const char * _italianStrings[NUM_STRINGS] = {
    "Verifica di raggiungibilità: sembri collegato direttamente a internet (indirizzo pubblico %s, nessun NAT). Gli altri possono raggiungerti se \"Sono dietro un firewall\" non è attivo.", // STR_REACH_DIRECT
    "Verifica di raggiungibilità: sei dietro un NAT (locale %s, pubblico %s) e nessuna porta è inoltrata. Probabilmente gli altri non possono raggiungerti, a meno di aprire la porta a mano o attivare UPnP o NAT-PMP.", // STR_REACH_BEHIND_NAT
    "Una parte dei dati è arrivata danneggiata, quindi il download è stato fermato: ",       // STR_BAD_CHECKSUM_IN
+   "Consiglia agli altri utenti", // STR_RECOMMEND_SERVER
+   "Finché sei collegato a questo server, gli utenti degli altri tuoi server vedono che lo consigli: ", // STR_SERVER_RECOMMENDED
+   "Per ora nessuno può vedere il consiglio. Collegati anche a un altro server: lo vedranno gli utenti di quello.", // STR_SERVER_RECOMMENDED_TO_NOBODY
+   "Non consigli più agli altri questo server: ", // STR_SERVER_NOT_RECOMMENDED_ANYMORE
+   "Gli altri non possono raggiungere questo server da internet, perché il suo indirizzo non è pubblico: ", // STR_SERVER_NOT_PUBLIC
+   "Questo server non risponde, o non è un server di BeShare: ", // STR_SERVER_NO_ANSWER
+   "L'utente \"%2\" consiglia il server %1.\n\nVuoi aggiungerlo alla tua lista dei server? HiShare non vi accede finché non lo scegli tu.\n\nChi gestisce un server può vedere il tuo indirizzo IP, i nomi dei file che condividi e la chat.", // STR_SERVER_QUESTION
+   "Non chiedere mai", // STR_SERVER_NEVER_ASK
+   "Non aggiungere", // STR_SERVER_DONT_ADD
+   "Aggiungi", // STR_SERVER_ADD
+   "Chiedimi quando altri consigliano un server", // STR_ST_ASK_ABOUT_SERVERS
 };
 
 static const char _russianShortcuts[NUM_SHORTCUTS] = {

@@ -1,4 +1,4 @@
-1	Hungarian	application/x-vnd.HiShare	687386533
+1	Hungarian	application/x-vnd.HiShare	4231944196
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Felhasználó kitiltása
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -7,11 +7,13 @@ toggle custom coloring	ShareStrings		Átkapcsolás saját színekre
 Finnish	ShareStrings		Finnish
 Server memory usage	ShareStrings		Szervermemória használat
 Restart Transfer	ShareStrings		Átvitel újraindítása
+Never ask	ShareStrings		Never ask
 Romanian	ShareStrings		Román
 Warning Messages	ShareStrings		Figyelmeztetõ üzenet
 synonym for /action	ShareStrings		szinonima az /action parancshoz
 Your name has been changed to 	ShareStrings		A nevedet erre változtattad: 
 Transfers & sharing	ShareStrings		Transfers & sharing
+You don't recommend this server to others anymore: 	ShareStrings		You don't recommend this server to others anymore: 
 <name or session id> <text>	ShareStrings		<név vagy folyamat id> <szöveg>
 Server status requested.	ShareStrings		Szerverállapot kérése
 set custom window title	ShareStrings		A megszokott ablakfejléc beállíítása
@@ -44,6 +46,7 @@ Your status has been changed to: 	ShareStrings		Az állapotod erre változott:
 Reachability unknown	ShareStrings		Reachability unknown
 Finished downloads, private messages and name mentions.	ShareStrings		Finished downloads, private messages and name mentions.
 Test external reachability	ShareStrings		Test external reachability
+Don't add	ShareStrings		Don't add
 Forever	ShareStrings		Véglegesen
 Portuguese	ShareStrings		Portugál
 , message \"	ShareStrings		, az üzenet "
@@ -126,6 +129,7 @@ Action	ShareStrings		Akció
 Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep "I'm behind a firewall" on.
 Startup commands cleared.	ShareStrings		Indítási parancs törölve.
 Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
+Users on your other servers are now told about this server, while you are connected to it: 	ShareStrings		Users on your other servers are now told about this server, while you are connected to it: 
 Transferred this session:  %s down, %s up.	ShareStrings		Az átviteli folyamat:  %s lent, %s fent.
 set font	ShareStrings		set font
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
@@ -136,6 +140,7 @@ System Uptime	ShareStrings		Rendszerüzemidõ
 Unknown data format!	ShareStrings		Ismeretlen adatformátum
 Open Private Chat Window	ShareStrings		Privát társalgó ablak megnyitása
 Ping returned in %Li milliseconds	ShareStrings		Visszajelzés %Li ezredmásodpercenként
+There is nobody yet who could see the recommendation. Connect to another server too: the users there will see it.	ShareStrings		There is nobody yet who could see the recommendation. Connect to another server too: the users there will see it.
 Limit Bandwidth	ShareStrings		Sávszélesség határa
 Query results per page:	ShareStrings		Query results per page:
 When off, windows follow the Haiku system theme. Picking a colour turns this back on.	ShareStrings		When off, windows follow the Haiku system theme. Picking a colour turns this back on.
@@ -227,6 +232,7 @@ Close	ShareStrings		Close
 Scrolled Text Background	ShareStrings		Görgetett szöveg háttere
 Bulgarian	ShareStrings		Bolgár
 remove an alias	ShareStrings		Az álnév eltávolítása
+The user \"%2\" recommends the server %1.\n\nShould it be added to your list of servers? HiShare doesn't log in there until you choose it.\n\nWhoever runs a server can see your IP address, the names of the files that you share, and the chat.	ShareStrings		The user "%2" recommends the server %1.\n\nShould it be added to your list of servers? HiShare doesn't log in there until you choose it.\n\nWhoever runs a server can see your IP address, the names of the files that you share, and the chat.
 Esperanto	ShareStrings		Eszperantó
 File Size	ShareStrings		Fájl méret
  because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
@@ -247,6 +253,7 @@ bytes/second	ShareStrings		bájt/másodperc
 Couldn't start the automatic port forwarding.	ShareStrings		Couldn't start the automatic port forwarding.
 Not enough disk space for 	ShareStrings		Not enough disk space for 
 Results Per Page	ShareStrings		Keresési eredmény oldalanként
+Add	ShareStrings		Add
   - offline	ShareStrings		  - offline
 Ignore pattern set to: 	ShareStrings		Ignore pattern set to: 
 Serbian	ShareStrings		Szerb
@@ -255,6 +262,7 @@ Current /ignore pattern is: 	ShareStrings		Current /ignore pattern is:
 set user status string	ShareStrings		felhasználó állapotának beállítása
 Dutch	ShareStrings		Holland
 Name	ShareStrings		Név
+Others can't reach this server over the internet, as its address isn't a public one: 	ShareStrings		Others can't reach this server over the internet, as its address isn't a public one: 
 Queued (Remote machine too busy)	ShareStrings		Sorbanállás (A távoli gép túlterhelt)
 Max Simultaneous Downloads	ShareStrings		Max. egyidejû letöltés
 Removing %lu upload bans	ShareStrings		%lu feltöltési tiltásának megszüntetése
@@ -308,6 +316,7 @@ IDENTITY ON THE SERVER	ShareStrings		IDENTITY ON THE SERVER
 until	ShareStrings		ameddig
 Testing whether you are reachable from the internet...	ShareStrings		Testing whether you are reachable from the internet...
 Load	ShareStrings		Betöltés
+This server doesn't answer, or isn't a BeShare server: 	ShareStrings		This server doesn't answer, or isn't a BeShare server: 
 Couldn't connect directly to 	ShareStrings		Couldn't connect directly to 
 Server version	ShareStrings		Szerver verzió
 Set max download rate (per transfer)	ShareStrings		Max. letöltési arány beállítása (átvitelenként)
@@ -371,6 +380,7 @@ Download Progress	ShareStrings		Letöltési folyamat
 File download accept session for 	ShareStrings		File letöltés elfogadva ehhez a szakaszhoz: 
 No Limit	ShareStrings		Határok nélkül
 execute shell command	ShareStrings		Shell parancs indítása
+Recommend to other users	ShareStrings		Recommend to other users
 (no server)	ShareStrings		(no server)
 Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep "I'm behind a firewall" on.
 Login on Startup	ShareStrings		Bejelentkezés a programindításkor
@@ -427,4 +437,5 @@ No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually
 Max upload rate is	ShareStrings		Max. feltöltési arány: 
 Can't download files from 	ShareStrings		Nem lehet letölteni a fájlokat innen: 
 Data Compression	ShareStrings		Adat tömörítése
+Ask me when others recommend a server	ShareStrings		Ask me when others recommend a server
 Hide my own messages echoed back by servers	ShareStrings		Hide my own messages echoed back by servers

@@ -379,6 +379,7 @@ MessageReceived(BMessage * msg)
                case MTT_EVENT_SESSION_CONNECTED:
                {
                   _lastLoginTime = system_time();
+                  _recommendedServers.Clear();   // this server doesn't know them yet
 
                   // Ask the server to send us our parameters.  The parameters
                   // message it will send contains our machine's hostname and session
@@ -881,6 +882,13 @@ MessageReceived(const MessageRef & msgRef)
                            if (pmsg->FindInt32("filecount", &fc) == B_NO_ERROR)
                               ((ShareWindow *)Looper())->SetUserFileCount(_owner, sessionID(), fc);
                         }
+                        else if (strcmp(nodeName, "servers") == 0)
+                        {
+                           Queue<String> servers;
+                           const char * server;
+                           for (uint32 i=0; (i<10)&&(pmsg->FindString("server", i, &server) == B_NO_ERROR); i++) (void) servers.AddTail(server);
+                           if (sessionID != _localSessionID) ((ShareWindow *)Looper())->ServersRecommended(_owner, sessionID(), servers);
+                        }
                         else if (strncmp(nodeName, "fires", 5) == 0)
                         {
                            ((ShareWindow *)Looper())->SetUserIsFirewalled(_owner, sessionID(), true);
@@ -1275,6 +1283,34 @@ SetLocalUserStatus(const char * status)
       {
          statusMessage()->AddString("userstatus", _localUserStatus());
          SetDataNodeValue("beshare/userstatus", statusMessage);
+      }
+   }
+}
+
+
+void
+ShareNetClient ::
+SetRecommendedServers(const Queue<String> & servers)
+{
+   if ((_mtt == NULL)||(servers == _recommendedServers)) return;
+
+   _recommendedServers = servers;
+   if (servers.HasItems())
+   {
+      MessageRef msg = GetMessageFromPool();
+      if (msg())
+      {
+         for (uint32 i=0; i<servers.GetNumItems(); i++) msg()->AddString("server", servers[i]);
+         SetDataNodeValue("beshare/servers", msg);
+      }
+   }
+   else
+   {
+      MessageRef msg = GetMessageFromPool(PR_COMMAND_REMOVEDATA);
+      if (msg())
+      {
+         msg()->AddString(PR_NAME_KEYS, "beshare/servers");
+         SendMessageToSessions(msg, true);
       }
    }
 }

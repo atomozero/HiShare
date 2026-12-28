@@ -31,6 +31,10 @@ namespace beshare {
 #define SECOND_AUTO_UPDATER_SERVER  "coquillemartialarts.com"
 #define SECOND_AUTO_UPDATER_URL    "http://" SECOND_AUTO_UPDATER_SERVER "/servers.txt"
 
+// HiShare's own list of servers, downloaded over HTTPS.  It is the file servers.txt in our repository.
+#define SERVER_LIST_HOST "raw.githubusercontent.com"
+#define SERVER_LIST_PATH "/atomozero/HiShare/main/servers.txt"
+
 #define BESHARE_BEBITS_URL   "http://www.bebits.com/app/1330/"
 #define BESHARE_HOMEPAGE_URL "https://public.msli.com/lcs/beshare/"
 #define BESHARE_FATELK_URL "http://fatelk.com/repo/"

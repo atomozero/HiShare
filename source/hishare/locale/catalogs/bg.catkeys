@@ -1,4 +1,4 @@
-1	Bulgarian	application/x-vnd.HiShare	687386533
+1	Bulgarian	application/x-vnd.HiShare	4231944196
 HiShare Downloads	ShareStrings		HiShare Downloads
 Ban User For	ShareStrings		Ban User For
 %s is the same server as %s (already connected); not opening a second session.	ShareStrings		%s is the same server as %s (already connected); not opening a second session.
@@ -7,11 +7,13 @@ toggle custom coloring	ShareStrings		toggle custom coloring
 Finnish	ShareStrings		Finnish
 Server memory usage	ShareStrings		Използвана памет от сървъра
 Restart Transfer	ShareStrings		Рестартирай трансфера
+Never ask	ShareStrings		Never ask
 Romanian	ShareStrings		Romanian
 Warning Messages	ShareStrings		Предупреждения
 synonym for /action	ShareStrings		синоним на команда /action
 Your name has been changed to 	ShareStrings		Вашето име бе променено на 
 Transfers & sharing	ShareStrings		Transfers & sharing
+You don't recommend this server to others anymore: 	ShareStrings		You don't recommend this server to others anymore: 
 <name or session id> <text>	ShareStrings		<име или клиентски №> <текст>
 Server status requested.	ShareStrings		Запитване за текущия статус на сървъра.
 set custom window title	ShareStrings		задай различно заглавие на прозореца
@@ -44,6 +46,7 @@ Your status has been changed to: 	ShareStrings		Вашият статус беш
 Reachability unknown	ShareStrings		Reachability unknown
 Finished downloads, private messages and name mentions.	ShareStrings		Finished downloads, private messages and name mentions.
 Test external reachability	ShareStrings		Test external reachability
+Don't add	ShareStrings		Don't add
 Forever	ShareStrings		Завинаги
 Portuguese	ShareStrings		Португалски
 , message \"	ShareStrings		, съобщение "
@@ -126,6 +129,7 @@ Action	ShareStrings		Действие
 Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is a private one of your provider, so forwarding a port does not help. The real public address is %s. Ask your provider for a public address, or keep "I'm behind a firewall" on.
 Startup commands cleared.	ShareStrings		Стартовите команди са изтрити.
 Connection limit reached (%d servers).	ShareStrings		Connection limit reached (%d servers).
+Users on your other servers are now told about this server, while you are connected to it: 	ShareStrings		Users on your other servers are now told about this server, while you are connected to it: 
 Transferred this session:  %s down, %s up.	ShareStrings		Transferred this session:  %s down, %s up.
 set font	ShareStrings		set font
 Max simultaneous uploads:	ShareStrings		Max simultaneous uploads:
@@ -136,6 +140,7 @@ System Uptime	ShareStrings		System Uptime
 Unknown data format!	ShareStrings		Неизвестен формат на данните!
 Open Private Chat Window	ShareStrings		Oтвори прозорец за чат
 Ping returned in %Li milliseconds	ShareStrings		Пакета се връща за %Li милисекунди
+There is nobody yet who could see the recommendation. Connect to another server too: the users there will see it.	ShareStrings		There is nobody yet who could see the recommendation. Connect to another server too: the users there will see it.
 Limit Bandwidth	ShareStrings		Limit Bandwidth
 Query results per page:	ShareStrings		Query results per page:
 When off, windows follow the Haiku system theme. Picking a colour turns this back on.	ShareStrings		When off, windows follow the Haiku system theme. Picking a colour turns this back on.
@@ -227,6 +232,7 @@ Close	ShareStrings		Close
 Scrolled Text Background	ShareStrings		Scrolled Text Background
 Bulgarian	ShareStrings		Български
 remove an alias	ShareStrings		изтрий псевдоним
+The user \"%2\" recommends the server %1.\n\nShould it be added to your list of servers? HiShare doesn't log in there until you choose it.\n\nWhoever runs a server can see your IP address, the names of the files that you share, and the chat.	ShareStrings		The user "%2" recommends the server %1.\n\nShould it be added to your list of servers? HiShare doesn't log in there until you choose it.\n\nWhoever runs a server can see your IP address, the names of the files that you share, and the chat.
 Esperanto	ShareStrings		Есперанто
 File Size	ShareStrings		Размер
  because this user can't encrypt transfers.	ShareStrings		 because this user can't encrypt transfers.
@@ -247,6 +253,7 @@ bytes/second	ShareStrings		bytes/second
 Couldn't start the automatic port forwarding.	ShareStrings		Couldn't start the automatic port forwarding.
 Not enough disk space for 	ShareStrings		Not enough disk space for 
 Results Per Page	ShareStrings		Количество резултати на страница
+Add	ShareStrings		Add
   - offline	ShareStrings		  - offline
 Ignore pattern set to: 	ShareStrings		Маска на команда /ignore: 
 Serbian	ShareStrings		Сръбски
@@ -255,6 +262,7 @@ Current /ignore pattern is: 	ShareStrings		Текущата маска на ко
 set user status string	ShareStrings		задай клиентски статус
 Dutch	ShareStrings		Датски
 Name	ShareStrings		Име
+Others can't reach this server over the internet, as its address isn't a public one: 	ShareStrings		Others can't reach this server over the internet, as its address isn't a public one: 
 Queued (Remote machine too busy)	ShareStrings		На опашката (отдалечената машина е заета в момента)
 Max Simultaneous Downloads	ShareStrings		Макс. число за download
 Removing %lu upload bans	ShareStrings		Removing %lu upload bans
@@ -308,6 +316,7 @@ IDENTITY ON THE SERVER	ShareStrings		IDENTITY ON THE SERVER
 until	ShareStrings		until
 Testing whether you are reachable from the internet...	ShareStrings		Testing whether you are reachable from the internet...
 Load	ShareStrings		Зареден в %
+This server doesn't answer, or isn't a BeShare server: 	ShareStrings		This server doesn't answer, or isn't a BeShare server: 
 Couldn't connect directly to 	ShareStrings		Couldn't connect directly to 
 Server version	ShareStrings		Версия на сървъра
 Set max download rate (per transfer)	ShareStrings		Set max download rate (per transfer)
@@ -371,6 +380,7 @@ Download Progress	ShareStrings		Download Progress
 File download accept session for 	ShareStrings		Не може да се инициализира връзка с
 No Limit	ShareStrings		Без ограничения
 execute shell command	ShareStrings		execute shell command
+Recommend to other users	ShareStrings		Recommend to other users
 (no server)	ShareStrings		(no server)
 Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep \"I'm behind a firewall\" on.	ShareStrings		Reachability check: NOT reachable from the internet. The router's external address (%s) is not the public one (%s), so there is another NAT in between. Keep "I'm behind a firewall" on.
 Login on Startup	ShareStrings		Логин при стартиране
@@ -427,4 +437,5 @@ No NAT-PMP, PCP or UPnP router found; the port may have to be forwarded manually
 Max upload rate is	ShareStrings		Max upload rate is
 Can't download files from 	ShareStrings		Не мога да сваля файловете от 
 Data Compression	ShareStrings		Data Compression
+Ask me when others recommend a server	ShareStrings		Ask me when others recommend a server
 Hide my own messages echoed back by servers	ShareStrings		Hide my own messages echoed back by servers

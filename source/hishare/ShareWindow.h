@@ -122,6 +122,7 @@ public:
    void SetUserStatus(ServerConnection * conn, const char * sessionID, const char * status);
    void SetUserBandwidth(ServerConnection * conn, const char * sessionID, const char * label, uint32 bps);
    void SetUserFileCount(ServerConnection * conn, const char * sessionID, int32 fileCount);
+   void ServersRecommended(ServerConnection * conn, const char * sessionID, const Queue<String> & servers);
    void SetUserIsFirewalled(ServerConnection * conn, const char * sessionID, bool firewalled);
 
    // Tells the net client to send a message to another BeShare client, asking it
@@ -305,7 +306,14 @@ public:
       SHAREWINDOW_COMMAND_CONNECT_ALL_SERVERS,
       SHAREWINDOW_COMMAND_TOGGLE_HIDE_OWN_ECHO,
       SHAREWINDOW_COMMAND_TOGGLE_AUTO_DETECT_SPEED,
-      SHAREWINDOW_COMMAND_SAMPLE_UPLOAD_SPEED
+      SHAREWINDOW_COMMAND_SAMPLE_UPLOAD_SPEED,
+      SHAREWINDOW_COMMAND_SERVER_LIST_DOWNLOADED,
+      SHAREWINDOW_COMMAND_TOGGLE_RECOMMEND_SERVER,
+      SHAREWINDOW_COMMAND_RECOMMENDED_SERVER_CHECKED,
+      SHAREWINDOW_COMMAND_ASK_ABOUT_SERVER,
+      SHAREWINDOW_COMMAND_SERVER_QUESTION_ANSWERED,
+      SHAREWINDOW_COMMAND_PROPOSED_SERVER_CHECKED,
+      SHAREWINDOW_COMMAND_TOGGLE_ASK_ABOUT_SERVERS
    };
 
 protected:
@@ -502,6 +510,13 @@ private:
 
    void AddServerItem(const char * serverName, bool quiet, int index);
    void RemoveServerItem(const char * serverName, bool quiet);
+   bool IsServerInMenu(const char * serverName) const;
+
+   // Finding out about new servers, from the lists and from other users
+   void StartBeShareServerListDownload();
+   bool IsServerWellKnown(const String & serverName) const;
+   void PublishRecommendedServers();
+   void AskAboutNextServer();
    void AddUserNameItem(const char * userName);
    void AddUserStatusItem(const char * userStatus);
 
@@ -624,6 +639,16 @@ private:
 
    BAcceptSocketsThread _acceptThread;  // used to accept incoming connections from peers
    BMessageTransceiverThread _checkServerListThread;
+
+   Queue<String> _listedServers;        // the servers that our lists contain
+   Queue<String> _delistedServers;      // what our own list says that should be removed; other lists can't bring them back
+   Queue<String> _recommendedServers;   // the ones that our user recommends to others
+   Queue<String> _declinedServers;      // recommended to our user, who didn't want them
+   Queue<String> _proposedServers;      // recommended to our user, who wasn't asked yet...
+   Queue<String> _proposedServersBy;    // ...and the keys of the users who did it
+   String _serverInQuestion;            // what our user is being asked about, or empty
+   uint32 _numServerQuestions;          // how often he was asked since we were started
+   bool _askAboutServers;               // false if he doesn't want to be asked
 
    PortMapper * _portMapper;       // asks the router (UPnP/NAT-PMP) to forward our accept port; NULL if disabled
    bool _autoPortForwardEnabled;   // persisted user preference

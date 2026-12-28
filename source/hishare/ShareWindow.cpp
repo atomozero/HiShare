@@ -49,6 +49,7 @@
 #include "SplitPane.h"
 #include "ShareApplication.h"
 #include "ShareStrings.h"
+#include "ServerDirectory.h"
 #include "ShareUtils.h"
 #include "PrivateChatWindow.h"
 
@@ -905,6 +906,12 @@ static bool IsLoopbackIPv4(uint32 netIP)
    return (netIP != 0)&&((ntohl(netIP) >> 24) == 127);
 }
 
+// Limits for the servers that others recommend, so that nobody can bother our user with them
+#define MAX_PROPOSED_SERVERS_PER_USER 3
+#define MAX_PROPOSED_SERVERS          20
+#define MAX_SERVER_QUESTIONS          5    // until we are started again
+#define MAX_DECLINED_SERVERS          200
+
 // Any connection that hasn't transferred data in >= 5 minutes will be cut
 #define MORIBUND_TIMEOUT_SECONDS (5*60)
 
@@ -1430,6 +1437,8 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
    _installID(installID),
    _acceptThread(this),
    _checkServerListThread(this),
+   _numServerQuestions(0),
+   _askAboutServers(true),
    _portMapper(NULL),
    _settingsStateMenu(NULL),
    _autoPortForwardEnabled(true),
@@ -1652,6 +1661,15 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
 
    bool hoe;
    if (settingsMsg.FindBool("hideownecho", &hoe) == B_NO_ERROR) _hideOwnEcho = hoe;  // else keep the default (on)
+
+   {
+      bool ask;
+      if (settingsMsg.FindBool("askaboutservers", &ask) == B_NO_ERROR) _askAboutServers = ask;  // else keep the default (on)
+
+      const char * s;
+      for (int32 i=0; settingsMsg.FindString("recommendedserver", i, &s) == B_NO_ERROR; i++) (void) _recommendedServers.AddTail(s);
+      for (int32 i=0; settingsMsg.FindString("declinedserver",    i, &s) == B_NO_ERROR; i++) (void) _declinedServers.AddTail(s);
+   }
 
    bool ads;
    if (settingsMsg.FindBool("autodetectspeed", &ads) == B_NO_ERROR) _autoDetectSpeed = ads;  // else keep the default (off)
@@ -2365,15 +2383,8 @@ ShareWindow :: ShareWindow(uint64 installID, BMessage & settingsMsg, const char 
    // Start a thread to see if there are any new servers around
    if (_autoUpdateServers->IsMarked())
    {
-      g_servertest = 0;
-      ThreadWorkerSessionRef plainSessionRef(new ThreadWorkerSession());
-      plainSessionRef()->SetGateway(AbstractMessageIOGatewayRef(new PlainTextMessageIOGateway));
-      if (_checkServerListThread.StartInternalThread() == B_NO_ERROR)
-      {
-        if(_checkServerListThread.AddNewConnectSession(AUTO_UPDATER_SERVER, 80, plainSessionRef) != B_NO_ERROR) { 
-            _checkServerListThread.ShutdownInternalThread();
-        }
-      }
+      // Our own list comes first, as it can overrule the other ones
+      if (StartServerListDownload(BMessenger(this), SHAREWINDOW_COMMAND_SERVER_LIST_DOWNLOADED) != B_OK) StartBeShareServerListDownload();
    }
 
    PostMessage(CHATWINDOW_COMMAND_UPDATE_COLORS);
@@ -2442,9 +2453,144 @@ RestoreSplitPane(const BMessage & settingsMsg, SplitPane * sp, const char * name
 
 void
 ShareWindow ::
+StartBeShareServerListDownload()
+{
+   g_servertest = 0;
+   ThreadWorkerSessionRef plainSessionRef(new ThreadWorkerSession());
+   plainSessionRef()->SetGateway(AbstractMessageIOGatewayRef(new PlainTextMessageIOGateway));
+   if (_checkServerListThread.StartInternalThread() == B_NO_ERROR)
+   {
+      if (_checkServerListThread.AddNewConnectSession(AUTO_UPDATER_SERVER, 80, plainSessionRef) != B_NO_ERROR) _checkServerListThread.ShutdownInternalThread();
+   }
+}
+
+static int32 FindServer(const Queue<String> & servers, const String & name)
+{
+   for (uint32 i=0; i<servers.GetNumItems(); i++) if (servers[i].EqualsIgnoreCase(name)) return i;
+   return -1;
+}
+
+// Returns true iff everybody has this server in the list anyway
+bool
+ShareWindow ::
+IsServerWellKnown(const String & serverName) const
+{
+   for (uint32 i=0; i<ARRAYITEMS(_defaultServers); i++) if (serverName.EqualsIgnoreCase(_defaultServers[i])) return true;
+   return (FindServer(_listedServers, serverName) >= 0);
+}
+
+bool
+ShareWindow ::
+IsServerInMenu(const char * serverName) const
+{
+   for (int i=_serverMenu->CountItems()-1; i>=0; i--) if (strcasecmp(_serverMenu->ItemAt(i)->Label(), serverName) == 0) return true;
+   return false;
+}
+
+// Tells the other users about the servers that our user recommends.  Only the ones that we are
+// connected to right now count, so that nobody keeps recommending a server that is gone.
+void
+ShareWindow ::
+PublishRecommendedServers()
+{
+   for (uint32 i=0; i<_connections.GetNumItems(); i++)
+   {
+      ServerConnection * to = _connections[i];
+      if (to->IsConnected() == false) continue;
+
+      Queue<String> servers;
+      for (uint32 j=0; j<_connections.GetNumItems(); j++)
+      {
+         const ServerConnection * c = _connections[j];
+         if ((c != to)&&(c->IsConnected())&&(FindServer(_recommendedServers, c->GetServerName()) >= 0)) (void) servers.AddTail(c->GetServerName());
+      }
+      to->Client()->SetRecommendedServers(servers);
+   }
+}
+
+// Called when we hear from another user which servers he recommends
+void
+ShareWindow ::
+ServersRecommended(ServerConnection * conn, const char * sessionID, const Queue<String> & servers)
+{
+   if (_askAboutServers == false) return;
+
+   const String userKey = MakeUserKey(conn, sessionID);
+   uint32 numByUser = 0;
+   for (uint32 i=0; i<_proposedServersBy.GetNumItems(); i++) if (_proposedServersBy[i] == userKey) numByUser++;
+
+   bool added = false;
+   for (uint32 i=0; i<servers.GetNumItems(); i++)
+   {
+      if ((numByUser >= MAX_PROPOSED_SERVERS_PER_USER)||(_proposedServers.GetNumItems() >= MAX_PROPOSED_SERVERS)) break;
+
+      const String & s = servers[i];
+      if ((IsServerNameValid(s))&&(MayBePublicServer(s))&&(FindServer(_proposedServers, s) < 0)&&(s.EqualsIgnoreCase(_serverInQuestion) == false))
+      {
+         (void) _proposedServers.AddTail(s);
+         (void) _proposedServersBy.AddTail(userKey);
+         numByUser++;
+         added = true;
+      }
+   }
+
+   // Not at once, as we may not know yet who he is, and have just been started
+   if (added)
+   {
+      BMessage ask(SHAREWINDOW_COMMAND_ASK_ABOUT_SERVER);
+      (void) BMessageRunner::StartSending(BMessenger(this), &ask, 3*1000*1000, 1);
+   }
+}
+
+// Asks our user about the next server that was recommended to him, unless there is a question open
+void
+ShareWindow ::
+AskAboutNextServer()
+{
+   while((_serverInQuestion.Length() == 0)&&(_proposedServers.HasItems()))
+   {
+      String server, userKey;
+      (void) _proposedServers.RemoveHead(server);
+      (void) _proposedServersBy.RemoveHead(userKey);
+
+      RemoteUserItem * user;
+      if ((_askAboutServers == false)||(_numServerQuestions >= MAX_SERVER_QUESTIONS)||
+          (IsServerInMenu(server()))||(FindServer(_declinedServers, server) >= 0)||(FindServer(_delistedServers, server) >= 0)||
+          (_users.Get(userKey(), user) != B_NO_ERROR)||   // he has left already
+          ((_ignorePattern.Length() > 0)&&(MatchesUserFilter(user, _ignorePattern())))) continue;
+
+      String name(user->GetDisplayHandle());
+      if (name.Length() > 60) name = name.Substring(0, 60);
+      for (uint32 i=0; i<name.Length(); i++) if (((uint8)name[i]) < ' ') name[i] = ' ';   // he can't write more lines into our question
+      String text(str(STR_SERVER_QUESTION));
+      (void) text.Replace("%1", server);
+      (void) text.Replace("%2", name);   // the last one, as a name can contain anything
+
+      BAlert * alert = new BAlert("HiShare", text(), str(STR_SERVER_NEVER_ASK), str(STR_SERVER_DONT_ADD), str(STR_SERVER_ADD), B_WIDTH_AS_USUAL, B_INFO_ALERT);
+      alert->SetFlags(alert->Flags()|B_CLOSE_ON_ESCAPE);
+      alert->SetFeel(B_NORMAL_WINDOW_FEEL);   // it can wait
+      alert->SetShortcut(1, B_ESCAPE);
+      BMessenger alertMessenger(alert);
+      if (alert->Go(new BInvoker(new BMessage(SHAREWINDOW_COMMAND_SERVER_QUESTION_ANSWERED), this)) == B_OK)
+      {
+         _serverInQuestion = server;
+         _numServerQuestions++;
+
+         // Who is typing when the question appears shouldn't answer it with the Return key
+         if (alertMessenger.LockTarget())
+         {
+            alert->SetDefaultButton(NULL);
+            alert->Unlock();
+         }
+      }
+   }
+}
+
+void
+ShareWindow ::
 AddServerItem(const char * serverName, bool quiet, int index)
 {
-   for (int i=_serverMenu->CountItems()-1; i>=0; i--) if (strcasecmp(_serverMenu->ItemAt(i)->Label(), serverName) == 0) return;
+   if (IsServerInMenu(serverName)) return;
 
    BMessage * msg = new BMessage(SHAREWINDOW_COMMAND_USER_SELECTED_SERVER);
    msg->AddString("server", serverName);
@@ -2605,6 +2751,7 @@ ShareWindow :: ~ShareWindow()
 
    StopPortMapper();  // remove our port-forwarding mapping from the router (best effort)
 
+   StopServerThreads();
    _checkServerListThread.ShutdownInternalThread();
    _acceptThread.ShutdownInternalThread();
 
@@ -2733,6 +2880,9 @@ GenerateSettingsMessage(BMessage & settingsMsg)
 
    settingsMsg.AddBool("fulluserqueries", _fullUserQueries->IsMarked());
    settingsMsg.AddBool("hideownecho", _hideOwnEcho);
+   settingsMsg.AddBool("askaboutservers", _askAboutServers);
+   for (uint32 i=0; i<_recommendedServers.GetNumItems(); i++) settingsMsg.AddString("recommendedserver", _recommendedServers[i]());
+   for (uint32 i=0; i<_declinedServers.GetNumItems();    i++) settingsMsg.AddString("declinedserver",    _declinedServers[i]());
    settingsMsg.AddBool("autodetectspeed", _autoDetectSpeed);
    settingsMsg.AddBool("shortestfirst", _shortestUploadsFirst->IsMarked());
    settingsMsg.AddBool("autoclear", _autoClearCompletedDownloads->IsMarked());
@@ -3919,6 +4069,7 @@ void ShareWindow :: MessageReceived(BMessage * msg)
          st.AddBool("customcolors",      GetCustomColorsEnabled());
          st.AddBool("fulluserqueries",   _fullUserQueries->IsMarked());
          st.AddBool("hideownecho",       _hideOwnEcho);
+         st.AddBool("askaboutservers",   _askAboutServers);
          st.AddBool("autodetectspeed",   _autoDetectSpeed);
          st.AddBool("logging",           _toggleFileLogging->IsMarked());
          st.AddInt32("uploads",          (int32)_maxSimultaneousUploadSessions);
@@ -4185,6 +4336,116 @@ void ShareWindow :: MessageReceived(BMessage * msg)
 
       case SHAREWINDOW_COMMAND_TOGGLE_AUTOUPDATE_SERVER_LIST:
          _autoUpdateServers->SetMarked(!_autoUpdateServers->IsMarked());
+      break;
+
+      case SHAREWINDOW_COMMAND_TOGGLE_ASK_ABOUT_SERVERS:
+      {
+         int32 value;
+         _askAboutServers = (msg->FindInt32("be:value", &value) == B_NO_ERROR) ? (value == B_CONTROL_ON) : (_askAboutServers == false);
+      }
+      break;
+
+      case SHAREWINDOW_COMMAND_SERVER_LIST_DOWNLOADED:
+      {
+         const char * server;
+         for (int32 i=0; msg->FindString("remove", i, &server) == B_NO_ERROR; i++)
+         {
+            (void) _delistedServers.AddTail(server);
+            RemoveServerItem(server, false);
+         }
+         for (int32 i=0; msg->FindString("add", i, &server) == B_NO_ERROR; i++) UpdaterCommandReceived("addserver", server);
+
+         StartBeShareServerListDownload();
+      }
+      break;
+
+      case SHAREWINDOW_COMMAND_TOGGLE_RECOMMEND_SERVER:
+      {
+         int32 connID;
+         ServerConnection * conn;
+         if ((msg->FindInt32("connid", &connID) == B_NO_ERROR)&&((conn = FindConnectionByID(connID)) != NULL))
+         {
+            const String server = conn->GetServerName();
+            const int32 index = FindServer(_recommendedServers, server);
+            if (index >= 0)
+            {
+               (void) _recommendedServers.RemoveItemAt(index);
+               PublishRecommendedServers();
+               LogMessage(LOG_INFORMATION_MESSAGE, (String(str(STR_SERVER_NOT_RECOMMENDED_ANYMORE))+server)());
+            }
+            else
+            {
+               // Make sure that it is of any use to others
+               BMessage reply(SHAREWINDOW_COMMAND_RECOMMENDED_SERVER_CHECKED);
+               reply.AddString("server", server());
+               (void) StartServerCheck(server, BMessenger(this), reply);
+            }
+         }
+      }
+      break;
+
+      case SHAREWINDOW_COMMAND_RECOMMENDED_SERVER_CHECKED:
+      {
+         const char * server;
+         int32 result;
+         if ((msg->FindString("server", &server) == B_NO_ERROR)&&(msg->FindInt32("result", &result) == B_NO_ERROR))
+         {
+            if (result == SERVER_CHECK_OK)
+            {
+               if (FindServer(_recommendedServers, server) < 0) (void) _recommendedServers.AddTail(server);
+               PublishRecommendedServers();
+               LogMessage(LOG_INFORMATION_MESSAGE, (String(str(STR_SERVER_RECOMMENDED))+server)());
+
+               // Its own users know it already
+               uint32 numOthers = 0;
+               for (uint32 i=0; i<_connections.GetNumItems(); i++) if ((_connections[i]->IsConnected())&&(_connections[i]->GetServerName().EqualsIgnoreCase(server) == false)) numOthers++;
+               if (numOthers == 0) LogMessage(LOG_WARNING_MESSAGE, str(STR_SERVER_RECOMMENDED_TO_NOBODY));
+            }
+            else LogMessage(LOG_ERROR_MESSAGE, (String(str((result == SERVER_CHECK_NOT_PUBLIC) ? STR_SERVER_NOT_PUBLIC : STR_SERVER_NO_ANSWER))+server)());
+         }
+      }
+      break;
+
+      case SHAREWINDOW_COMMAND_ASK_ABOUT_SERVER:
+         AskAboutNextServer();
+      break;
+
+      case SHAREWINDOW_COMMAND_SERVER_QUESTION_ANSWERED:
+      {
+         const String server = _serverInQuestion;
+         _serverInQuestion.Clear();
+
+         int32 which;
+         if ((server.Length() > 0)&&(msg->FindInt32("which", &which) == B_NO_ERROR))
+         {
+            if (which == 2)
+            {
+               // Only now, so that nobody can make us connect to anything without our user's consent
+               BMessage reply(SHAREWINDOW_COMMAND_PROPOSED_SERVER_CHECKED);
+               reply.AddString("server", server());
+               (void) StartServerCheck(server, BMessenger(this), reply);
+            }
+            else
+            {
+               if (which == 0) _askAboutServers = false;
+               if (_declinedServers.GetNumItems() >= MAX_DECLINED_SERVERS) (void) _declinedServers.RemoveHead();
+               (void) _declinedServers.AddTail(server);
+            }
+         }
+         AskAboutNextServer();
+      }
+      break;
+
+      case SHAREWINDOW_COMMAND_PROPOSED_SERVER_CHECKED:
+      {
+         const char * server;
+         int32 result;
+         if ((msg->FindString("server", &server) == B_NO_ERROR)&&(msg->FindInt32("result", &result) == B_NO_ERROR))
+         {
+            if (result == SERVER_CHECK_OK) AddServerItem(server, false, -1);
+            else LogMessage(LOG_ERROR_MESSAGE, (String(str((result == SERVER_CHECK_NOT_PUBLIC) ? STR_SERVER_NOT_PUBLIC : STR_SERVER_NO_ANSWER))+server)());
+         }
+      }
       break;
 
       // Called by our BMessageTransceiverThreads when they have generated new events for us to handle.
@@ -4902,7 +5163,15 @@ void ShareWindow :: UpdaterCommandReceived(const char * key, const char * value)
          // helper referenced for when HiShare gets its own update feed.
          (void)&IsVersionNewer;
       }
-      else if (strcmp(key, "addserver")    == 0) AddServerItem(value, false, -1);
+      else if (strcmp(key, "addserver")    == 0)
+      {
+         // Our own list knows better which servers are gone
+         if ((IsServerNameValid(value))&&(FindServer(_delistedServers, value) < 0))
+         {
+            if (FindServer(_listedServers, value) < 0) (void) _listedServers.AddTail(value);
+            AddServerItem(value, false, -1);
+         }
+      }
       else if (strcmp(key, "removeserver") == 0) RemoveServerItem(value, false);
    }
 }
@@ -4935,6 +5204,15 @@ ShareWindow :: MenusBeginning()
          BMessage * m = new BMessage(online ? SHAREWINDOW_COMMAND_DISCONNECT_CONNECTION : SHAREWINDOW_COMMAND_CONNECT_CONNECTION);
          m->AddInt32("connid", conn->GetConnID());
          sub->AddItem(new BMenuItem(online ? str(STR_DISCONNECT) : str(STR_ST_CONNECT_BTN), m));
+
+         if ((conn->IsConnected())&&(IsServerWellKnown(conn->GetServerName()) == false))
+         {
+            BMessage * rec = new BMessage(SHAREWINDOW_COMMAND_TOGGLE_RECOMMEND_SERVER);
+            rec->AddInt32("connid", conn->GetConnID());
+            BMenuItem * recItem = new BMenuItem(str(STR_RECOMMEND_SERVER), rec);
+            recItem->SetMarked(FindServer(_recommendedServers, conn->GetServerName()) >= 0);
+            sub->AddItem(recItem);
+         }
 
          if (i > 0)
          {
@@ -5416,6 +5694,8 @@ SetConnectStatus(ServerConnection * conn, bool isConnecting, bool isConnected)
       SetQueryEnabled(false);
    }
    else if ((wasConnected)&&(isConnected == false)) RemoveUsersForConnection(conn);
+
+   if (wasConnected != isConnected) PublishRecommendedServers();
 
    UpdateConnectStatus(true);
    UpdateQueryEnabledStatus();

@@ -268,6 +268,7 @@ ShareSettingsWindow::_MakeNetworkCard(const BMessage & s)
 		.Add(NewHint(str(STR_ST_TLS_HINT)))
 		.Add(NewCheck(str(STR_ST_LOGIN_STARTUP), ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_LOGIN_ON_STARTUP, lo, _target))
 		.Add(NewCheck(str(STR_ST_AUTOUPDATE_SERVERS), ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_AUTOUPDATE_SERVER_LIST, aus, _target))
+		.Add(NewCheck(str(STR_ST_ASK_ABOUT_SERVERS), ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_ASK_ABOUT_SERVERS, s.GetBool("askaboutservers", true), _target))
 		.AddGlue()
 		.SetInsets(0);
 	return Card(str(STR_ST_CARD_NETWORK), v);

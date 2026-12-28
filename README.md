@@ -30,6 +30,8 @@ If HiShare saves you time, consider supporting development: [![Buy Me A Coffee](
   are published on every connection, duplicate connections to the same box
   are skipped, and **File → Connect to all known servers** joins them all in
   one action.
+* **Finding servers**: HiShare downloads a list of the servers that are known to
+  work, and users can recommend a server that isn't in it to each other
 * **Auto-detect connection speed** (opt-in): passively measures your real
   upload/download throughput during transfers, advertises the upload rate as
   your bandwidth, and shows both in the header (`↓ … ↑ …`).
@@ -85,6 +87,21 @@ Pick a server (a public one is preselected), type a user name and click
 - **File → Connect to additional server…** joins another MUSCLE server on
   top of the current one; **File → Connections** lists every connection
   with per-server Connect/Disconnect/Remove actions
+
+### Servers that aren't in the list
+
+If you use a public server that others may not know, connect to it and to one that
+they use, and choose **File → Connections → (the server) → Recommend to other users**.
+HiShare checks that the server has a public address and answers. While you are
+connected to both, the others are asked whether they want to add it to their list.
+Nothing is added, and nobody's HiShare contacts the server, before they agree. Who
+doesn't want to be asked can say so there, or in the settings (Network).
+
+To get a server into everybody's list, propose it in an
+[issue](https://github.com/atomozero/HiShare/issues/new?template=server.md). The list is
+the file [servers.txt](servers.txt) in this repository. HiShare downloads it over HTTPS
+when it starts, if **"Auto-update the server list"** is on. The list of BeShare is still
+used too, but can't bring back a server that ours has removed.
 
 ### Firewalls and NAT
 
@@ -144,6 +161,8 @@ connect-back mechanism.
   between two users; it doesn't protect from the operator of the server, who could
   publish another fingerprint. Queries, chat and file names go through the server
   unencrypted.
+* **Recommended servers** are published in the node `beshare/servers`, as one or more
+  strings called `server` (`host.name[:port]`). Older versions ignore it.
 
 ## Be careful
 > **Developer's Note**: This software may contain traces of peanuts and LLM. It has been developed with passion for the Haiku platform.

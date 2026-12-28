@@ -1,0 +1,15 @@
+# The servers that HiShare knows.  HiShare 1.3 and later download this list when they start,
+# if "Auto-update the server list" is on.
+#
+# To propose a server, open an issue: https://github.com/atomozero/HiShare/issues
+#
+# beshare_addserver    = host.name[:port]    adds a server to everybody's list
+# beshare_removeserver = host.name[:port]    removes one that is gone, and keeps other lists
+#                                            and other users from bringing it back
+
+beshare_addserver    = beshare.agmsmith.ca            # Alexander G. M. Smith's server
+beshare_addserver    = beshare.tycomsystems.com       # Minox's server
+
+# These didn't answer anymore in December 2026
+beshare_removeserver = coquilletkd.com                # bbjimmy's server
+beshare_removeserver = tunetracker.tycomsystems.com   # TuneTracker's server

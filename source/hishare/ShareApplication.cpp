@@ -210,7 +210,11 @@ void ShareApplication:: MessageReceived(BMessage * msg)
             if      (which == 1) cmd = ShareWindow::SHAREWINDOW_COMMAND_SHOW_COLOR_PICKER;
             else if (which == 2) cmd = ShareWindow::SHAREWINDOW_COMMAND_DISCONNECT_FROM_SERVER;
             else if (which == 3) cmd = ShareWindow::SHAREWINDOW_COMMAND_RECONNECT_TO_SERVER;
-            _window->PostMessage(cmd);
+            else if (which == 4) cmd = ShareWindow::SHAREWINDOW_COMMAND_CONNECT_ADDITIONAL_SERVER;
+            else if (which == 5) cmd = ShareWindow::SHAREWINDOW_COMMAND_TOGGLE_RECOMMEND_SERVER;
+            BMessage forward(*msg);   // with the parameters, if there are any
+            forward.what = cmd;
+            _window->PostMessage(&forward);
          }
       }
       break;

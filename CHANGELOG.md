@@ -55,11 +55,20 @@
   noticed after a restart.
 - Unfinished downloads are never shared.
 
+### Servers
+- **Recommend a server to others.** Who is connected to a public server that isn't in the
+  list can recommend it (File > Connections). The users of the other servers that he is
+  connected to are asked whether they want to add it. This can be switched off.
+- **HiShare has a list of servers of its own**, the file `servers.txt` in the repository.
+  Anybody can propose a server in an issue. Servers that are gone can be removed from
+  everybody's list now.
+- New users connect to beshare.agmsmith.ca first, where most users are.
+  coquilletkd.com, which doesn't answer anymore, isn't a built-in server anymore.
+- Fixed: HiShare could crash when it was closed while it was connected to several servers.
+
 ### Other
 - The remaining menu entries, messages and notifications can be translated, and are in
   Italian.
-- New users connect to beshare.agmsmith.ca first, where most users are.
-  coquilletkd.com, which doesn't answer anymore, isn't a built-in server anymore.
 - The window with a file's information says HiShare now, not BeShare.
 - Fixed: HiShare kept the colors that the system had when it was first started. Now it
   follows the system, except for colors that you have chosen yourself.
